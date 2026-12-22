@@ -32,8 +32,9 @@ const ROUTES = {
   fmlm: { file: 'first-mile-last-mile',     short: 'First mile to last mile' },
   dsg:  { file: 'design-system-governance', short: 'Design system governance' },
   nho:  { file: 'new-hire-onboarding',      short: 'New hire onboarding' },
+  vcd:  { file: 'volta-central-dashboard',  short: 'Volta Central Dashboard' },
 };
-const ORDER = ['apps', 'bus', 'fmlm', 'dsg', 'nho'];
+const ORDER = ['apps', 'bus', 'vcd', 'fmlm', 'dsg', 'nho'];
 
 /* ============================================================
    BLOCK RENDERERS
@@ -191,6 +192,58 @@ ${(rows || []).map(([k, v]) => `    <tr><td>${esc(k)}</td><td>${esc(v)}</td></tr
   </figure>`;
       }).filter(Boolean);
       return figs.length ? `<div class="cs-figs">\n${figs.join('\n')}\n</div>` : '';
+    }
+
+    /* module: ['module', name, heading, imgSlug, caption, [paras], [[feat, body], ...], [bigVal, bigLabel]|null, [[dir, text], ...]] */
+    case 'module': {
+      const [name, heading, slug, cap, paras, feats, big, results] = a;
+      const src = ctx.img && slug ? `${ctx.img}${slug}.jpg` : null;
+      const pic = src && ctx.has(src)
+        ? `  <figure class="cs-fig mod__fig">
+    <img src="${ctx.base}assets/img/${src}" alt="${esc(cap || name)}" loading="lazy" decoding="async">
+    ${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}
+  </figure>` : '';
+      return `<article class="mod">
+  <header class="mod__hd">
+    <p class="mod__n">${esc(name)}</p>
+    <h3>${esc(heading)}</h3>
+  </header>
+${(paras || []).map((x) => `  <p class="cs-p">${esc(x)}</p>`).join('\n')}
+${pic}
+  <div class="mod__grid">
+    <ul class="mod__feats">
+${(feats || []).map(([f, d]) => `      <li><b>${esc(f)}</b><span>${esc(d)}</span></li>`).join('\n')}
+    </ul>
+    <div class="mod__side">
+${big ? `      <p class="mod__big"><b>${esc(big[0])}</b><span>${esc(big[1])}</span></p>` : ''}
+      <ul class="mod__res">
+${(results || []).map(([dir, text]) => `        <li data-dir="${esc(dir)}"><span class="mod__arrow" aria-hidden="true">${dir === 'up' ? '&uarr;' : '&darr;'}</span>${esc(text)}</li>`).join('\n')}
+      </ul>
+    </div>
+  </div>
+</article>`;
+    }
+
+    /* swatches: ['swatches', [[name, hex], ...]] */
+    case 'swatches':
+      return `<ul class="swatches">
+${(a[0] || []).map(([n, hex]) => `  <li><span class="swatch" style="background:${esc(hex)}"></span><b>${esc(n)}</b><code>${esc(hex)}</code></li>`).join('\n')}
+</ul>`;
+
+    /* bars: ['bars', [[label, text, pct], ...]]
+       A magnitude cue, not a precise chart: the figure is always stated in text. */
+    case 'bars': {
+      const rows = a[0] || [];
+      const max = Math.max(...rows.map((r) => Number(r[2]) || 0), 1);
+      return `<table class="bars">
+  <tbody>
+${rows.map(([label, text, pct]) => `    <tr>
+      <th scope="row">${esc(label)}</th>
+      <td>${esc(text)}</td>
+      <td class="bars__cell"><span class="bars__track"><span class="bars__fill" style="inline-size:${Math.round((Number(pct) || 0) / max * 100)}%"></span></span></td>
+    </tr>`).join('\n')}
+  </tbody>
+</table>`;
     }
 
     /* screens: ['screens', [[slug, label, body], ...]] */

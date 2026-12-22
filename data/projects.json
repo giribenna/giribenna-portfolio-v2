@@ -53,7 +53,7 @@
   "team": "Two-person design team, PMs, engineers",
   "dur": "2025 · Internal web app",
   "kind": "table",
-  "rich": 1,
+  "rich": "vcd",
   "sum": "Rebuilt the dashboard that runs Volta: seven modular workspaces replacing a stack of disconnected tools for drivers, tenants, trips and service areas.",
   "ch": "Operations teams entered the same data twice, phoned drivers for locations and waited on engineering to open a new country.",
   "st": [

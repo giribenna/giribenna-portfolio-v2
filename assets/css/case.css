@@ -326,3 +326,65 @@
   body { background: #fff; color: #000; }
   .cs-body { display: block; }
 }
+
+/* ---------- modules (seven operational workspaces) ---------- */
+.mod {
+  border: 1px solid var(--rule); border-radius: var(--radius-lg);
+  background: var(--paper-2); padding: var(--sp-4);
+}
+.mod + .mod { margin-top: var(--sp-4); }
+.mod > * + * { margin-top: var(--sp-3); }
+.mod__hd { display: grid; gap: .35rem; }
+.mod__n {
+  font: 500 var(--step--1)/1 var(--mono);
+  letter-spacing: .06em; text-transform: uppercase; color: var(--accent);
+}
+.mod__hd h3 { font-family: var(--display); font-size: var(--step-2); font-weight: 400; }
+.mod__fig img { background: var(--paper); }
+
+.mod__grid { display: grid; gap: var(--sp-4); }
+@media (min-width: 56em) { .mod__grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+
+.mod__feats { display: grid; gap: var(--sp-2); }
+.mod__feats li {
+  display: grid; gap: .2rem;
+  padding-left: var(--sp-3); border-left: 2px solid var(--rule);
+}
+.mod__feats b { font-weight: 500; font-size: var(--step--1); }
+.mod__feats span { font-size: var(--step--1); color: var(--ink-2); line-height: 1.6; }
+
+.mod__side { display: grid; gap: var(--sp-3); align-content: start; }
+.mod__big { display: grid; gap: .2rem; }
+.mod__big b {
+  font-family: var(--display); font-weight: 400; font-size: var(--step-3);
+  color: var(--accent-ink); line-height: 1;
+}
+.mod__big span { font-size: var(--step--1); color: var(--ink-2); }
+.mod__res { display: grid; gap: .5rem; }
+.mod__res li {
+  display: grid; grid-template-columns: 1.2rem 1fr; gap: .3rem;
+  font-size: var(--step--1); color: var(--ink-2); line-height: 1.55;
+}
+.mod__arrow { font-weight: 500; }
+.mod__res li[data-dir="up"] .mod__arrow { color: var(--accent); }
+.mod__res li[data-dir="down"] .mod__arrow { color: var(--clay); }
+
+/* ---------- swatches ---------- */
+.swatches { display: grid; gap: var(--sp-2); grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }
+.swatches li { display: grid; gap: .3rem; }
+.swatch {
+  display: block; height: 2.6rem; border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.swatches b { font-weight: 500; font-size: var(--step--1); }
+.swatches code { font: 500 0.78rem/1 var(--mono); color: var(--muted); }
+
+/* ---------- bars (magnitude cue; figure always stated in text) ---------- */
+.bars { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+.bars th, .bars td { text-align: left; padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.bars th { font-weight: 500; color: var(--ink); width: 30%; }
+.bars td { color: var(--ink-2); }
+.bars__cell { width: 28%; padding-right: 0; }
+.bars__track { display: block; height: .4rem; border-radius: 999px; background: var(--paper-3); }
+.bars__fill { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+@media (max-width: 46em) { .bars__cell { display: none; } }

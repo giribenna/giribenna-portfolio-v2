@@ -3,7 +3,7 @@
 A quiet, text-forward portfolio for **Girish Benna**, Senior UX/UI Designer.
 
 The design goal was a site that reads like a document rather than a showcase:
-one long homepage, five case studies one level deep, and nothing moving on the
+one long homepage, six case studies one level deep, and nothing moving on the
 page that isn't doing a job. Each case study follows the same spine —
 **problem → decision → why → what it cost** — so the trade-offs stay visible
 instead of being edited out.
@@ -50,7 +50,7 @@ site itself is plain static files.
 │   ├── js/site.js         # theme, mobile menu, scroll-spy
 │   └── img/               # case study images, headshots
 ├── index.html             # generated
-└── work/*.html            # generated
+└── work/*.html            # generated (six case studies)
 ```
 
 **Content lives in `data/`, never in the HTML.** The generated `.html` files are
@@ -71,7 +71,7 @@ build output — edit the JSON and re-run `node build.mjs`.
 | `y` | client or context |
 | `role`, `team`, `dur` | shown as metadata |
 | `sum` | one-sentence summary on the card |
-| `rich` | case study key (`apps`, `bus`, `fmlm`, `dsg`, `nho`) or `1` for summary-only |
+| `rich` | case study key (`apps`, `bus`, `vcd`, `fmlm`, `dsg`, `nho`) or `1` for summary-only |
 | `soon` | `1` marks it "In progress" |
 
 ### Write a case study
@@ -112,6 +112,9 @@ A section's blocks are typed arrays. The renderer in `build.mjs` supports:
 | `table` / `tables` | see `build.mjs` | data tables |
 | `quote` | `["quote", text, attribution]` | pull quote |
 | `img` / `imgs` / `screens` | slug-based | figures |
+| `module` | `["module", name, heading, slug, caption, [paras], [[feat, body], …], [val, label]\|null, [[dir, text], …]]` | a product module with screenshot, features and directional results |
+| `swatches` | `["swatches", [[name, hex], …]]` | colour tokens |
+| `bars` | `["bars", [[label, text, pct], …]]` | magnitude cue beside a stated figure |
 
 Images are looked up against what actually exists in `assets/img/`. A block
 pointing at a missing file is skipped silently rather than rendering a broken

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebuilding the dashboard that runs Volta — Girish Benna</title>
+<meta name="description" content="Volta's operations team ran drivers, tenants, trips and service areas across disconnected systems. We replaced them with one modular admin platform, cutting driver onboarding time by 40% and improving live tracking accuracy by 70%.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rebuilding the dashboard that runs Volta — Girish Benna">
+<meta property="og:description" content="Volta's operations team ran drivers, tenants, trips and service areas across disconnected systems. We replaced them with one modular admin platform, cutting driver onboarding time by 40% and improving live tracking accuracy by 70%.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131310" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/case.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="nav__brand" href="../index.html">Girish <span>Benna</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../Girish-Benna-Resume.pdf">Résumé</a>
+    </nav>
+    <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="navpanel" aria-label="Open menu">
+      <svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="themer" id="themer" type="button" aria-label="Switch colour theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <a class="btn nav__cta" href="mailto:giribenna@gmail.com">Let's talk</a>
+  </div>
+  <div class="nav__panel" id="navpanel" data-open="false">
+    <div class="wrap">
+      <ul>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#lab">Lab</a></li>
+        <li><a href="../Girish-Benna-Resume.pdf">R&eacute;sum&eacute;</a></li>
+        <li><a href="mailto:giribenna@gmail.com">Let's talk</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="cs-head">
+  <div class="wrap">
+    <p class="cs-kick">Enterprise product design</p>
+    <h1 class="cs-title">Rebuilding the dashboard that runs Volta</h1>
+    <p class="cs-lede">Volta's operations team ran drivers, tenants, trips and service areas across disconnected systems. We replaced them with one modular admin platform, cutting driver onboarding time by 40% and improving live tracking accuracy by 70%.</p>
+    <div class="cs-tags"><span class="tag">UX research</span><span class="tag">Information architecture</span><span class="tag">User flows</span><span class="tag">Design system</span><span class="tag">Usability testing</span></div>
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd><b>Senior UX/UI Designer</b><span>1 of 2 designers</span></dd></div>
+      <div><dt>Timeline</dt><dd><b>Jun – Sep 2025</b></dd></div>
+      <div><dt>Platform</dt><dd><b>Internal web app</b><span>Multi-city, multi-tenant</span></dd></div>
+      <div><dt>Client</dt><dd><b>Your Volta Services Pvt. Ltd</b><span>India</span></dd></div>
+    </dl>
+
+  </div>
+</section>
+<div class="wrap cs-body">
+<nav class="toc" aria-label="Contents">
+  <p class="toc__t">Contents</p>
+  <ol>
+    <li><a href="#sec-glance">At a glance</a></li>
+    <li><a href="#sec-context">Context</a></li>
+    <li><a href="#sec-problem">The problem</a></li>
+    <li><a href="#sec-approach">Approach</a></li>
+    <li><a href="#sec-ia">Information architecture</a></li>
+    <li><a href="#sec-modules">The seven modules</a></li>
+    <li><a href="#sec-system">System and validation</a></li>
+    <li><a href="#sec-judge">Judgement calls</a></li>
+    <li><a href="#sec-impact">Impact</a></li>
+    <li><a href="#sec-reflect">Reflection</a></li>
+  </ol>
+</nav>
+  <div>
+<section class="cs-sec" id="sec-glance" aria-labelledby="h-glance">
+  <p class="cs-sec__k">01 · At a glance</p>
+  <h2 class="cs-sec__t" id="h-glance">One platform replacing a stack of disconnected tools</h2>
+<p class="cs-p">As Volta grew across cities, the internal portal didn't grow with it. Operations teams were entering the same data twice, calling drivers for location updates, and waiting on engineering to open a new country.</p>
+<p class="cs-p">We rebuilt the admin dashboard from scratch as seven modular workspaces on a shared component library. Each one is built around a task an operator actually performs, rather than around how the back office stores the data.</p>
+<ul class="kpis">
+  <li class="kpi"><b>40%</b><span>faster driver onboarding</span></li>
+  <li class="kpi"><b>70%</b><span>better live tracking accuracy</span></li>
+  <li class="kpi"><b>35%</b><span>faster tenant setup</span></li>
+  <li class="kpi"><b>55%</b><span>better operational planning</span></li>
+</ul>
+<div class="note note--move">
+  <p class="note__t">How to read these numbers</p>
+  <p>Operational gains recorded for the rebuilt modules after rollout. Validation ran as usability checks with the operations and support teams who use the platform daily. I did not record how each figure was baselined, which is the thing I would fix before quoting them in a review.</p>
+</div>
+<div class="cs-cards">
+  <div class="cs-card"><h3>What I owned</h3><p>Information architecture, user flows and interaction design across all seven modules; wireframes through to high-fidelity screens; the shared component patterns.</p></div>
+  <div class="cs-card"><h3>How I worked</h3><p>Two-person design team. Partnered with the other senior designer on direction and critique, Product Managers on scope, and engineers on build accuracy.</p></div>
+  <div class="cs-card"><h3>Out of scope</h3><p>Login, roles and permissions, and the global dashboard, all handled by a third-party system.</p></div>
+  <div class="cs-card"><h3>Key constraint</h3><p>Material UI as the base system, chosen deliberately to keep engineering fast and the component set maintainable.</p></div>
+</div>
+<div class="note note--line">
+  <p class="note__t">A note on scope</p>
+  <p>Some flows are omitted for confidentiality. Login, role management and the global dashboard were handled by a third-party system and were not part of my scope.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-context" aria-labelledby="h-context">
+  <p class="cs-sec__k">02 · Context</p>
+  <h2 class="cs-sec__t" id="h-context">The platform scaled. The tool to run it didn't.</h2>
+<p class="cs-p">As Volta's user and driver base grew, the internal portal stayed where it started: outdated, slow, and difficult to use, in the way internal tools usually are when nobody owns them.</p>
+<p class="cs-p">I joined as one of the early product designers, and redesigning this dashboard became my main responsibility. It mattered because it sat directly underneath every operational decision the company made: who gets onboarded, which areas get served, where drivers are sent, and how quickly a customer complaint can be answered.</p>
+<p class="cs-p">The decision was to rebuild from scratch rather than patch, and to adopt Material UI as the foundation so engineering could move quickly and the component set would stay consistent and maintainable as the number of screens grew.</p>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>The company</h3><p>Volta is an India-based ride-hailing platform built on a zero-commission model: drivers keep their earnings, riders get transparent, surge-free pricing.</p></div>
+  <div class="cs-card"><h3>The services</h3><p>Autos, bikes, cars, EV rides and parcel delivery, operating across multiple cities and expanding into new countries.</p></div>
+  <div class="cs-card"><h3>The users</h3><p>Not riders or drivers: fleet managers, admins, operations and support teams. Internal staff using this tool for hours every day.</p></div>
+</div>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Who it's for</h3><p>Fleet managers, admins, operations and support teams across every city Volta runs in.</p></div>
+  <div class="cs-card"><h3>What it controls</h3><p>Driver onboarding, live tracking, trip analytics, tenant management and service configuration.</p></div>
+  <div class="cs-card"><h3>The goal</h3><p>A data-intelligent, modular, scalable dashboard that simplifies complex transportation workflows and improves operational decision-making.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-problem" aria-labelledby="h-problem">
+  <p class="cs-sec__k">03 · The problem</p>
+  <h2 class="cs-sec__t" id="h-problem">Five systems, one operations team, no single view</h2>
+<p class="cs-p">Volta's operations team managed drivers, partners and trip data in separate, disconnected tools. That fragmentation produced inefficient monitoring, redundant data entry, and decisions that arrived too late to matter.</p>
+<ol class="cs-nums">
+  <li><h3>Disconnected tools</h3><p>Trip, driver and tenant operations each lived in a different system, with the same data re-entered in each.</p></li>
+  <li><h3>No live driver view</h3><p>Teams phoned drivers for position updates. Across peak hours and multiple cities, this did not scale.</p></li>
+  <li><h3>Manual onboarding</h3><p>Driver verification was long and manual. Data went missing, errors crept in, activations were delayed.</p></li>
+  <li><h3>No demand visibility</h3><p>Ride demand and performance had no visualisation. One person built spreadsheets and charts by hand.</p></li>
+  <li><h3>Rigid service areas</h3><p>Managing service areas and multi-city operations was difficult, and new regions needed engineering time.</p></li>
+</ol>
+<div class="note note--dark">
+  <p class="note__t">What the fragmentation cost</p>
+  <p>Planning was reactive instead of proactive. Teams were reconstructing what had already happened rather than acting on what was happening now.</p>
+</div>
+<div class="band">
+  <p class="band__t">How I framed it</p>
+  <p class="band__q">How might we give an operations team a single, live view of the platform, and let them configure it themselves, without waiting on engineering?</p>
+  
+</div>
+</section>
+<section class="cs-sec" id="sec-approach" aria-labelledby="h-approach">
+  <p class="cs-sec__k">04 · Approach</p>
+  <h2 class="cs-sec__t" id="h-approach">Design thinking, applied to an information problem</h2>
+<p class="cs-p">The hard part of this project was never visual. It was structural: understanding a sprawling set of requirements well enough to decide what belonged together and what didn't.</p>
+<p class="cs-p">The Product Manager shared a single document containing every page and feature the portal needed. It was overwhelming on first read. The work that unlocked the project was breaking it into small, self-contained chunks and mapping the structure step by step until the shape of the system became visible.</p>
+<div class="note note--move">
+  <p class="note__t">The move that unlocked the project</p>
+  <p>Rather than designing screen by screen in the order the document listed them, I grouped requirements by the operational task they served. Seven modules fell out of that grouping, and each one could then be designed, reviewed and built as a coherent unit.</p>
+</div>
+<ol class="phases">
+  <li class="phase"><b>Empathize</b><span>Identified pain points through internal team interviews and process audits.</span></li>
+  <li class="phase"><b>Define</b><span>Mapped the key workflows: tenants, drivers, rides, tracking.</span></li>
+  <li class="phase"><b>Ideate</b><span>Created user flows and information architecture to establish clarity.</span></li>
+  <li class="phase"><b>Design</b><span>Developed a modular design system with consistent components.</span></li>
+  <li class="phase"><b>Validate</b><span>Ran usability checks with internal admins and support teams.</span></li>
+</ol>
+<div class="cs-cards">
+  <div class="cs-card"><h3>Internal team interviews</h3><p>With the operations and support staff who used the existing portal daily: the people whose workarounds revealed the real problems.</p></div>
+  <div class="cs-card"><h3>Process audits</h3><p>Walking the existing workflows end to end to find where data was re-entered, lost, or waiting on someone else.</p></div>
+  <div class="cs-card"><h3>Competitor analysis</h3><p>Reviewing how comparable mobility platforms structure fleet and trip operations.</p></div>
+  <div class="cs-card"><h3>Usability checks</h3><p>Run with internal admins and support teams against working flows, feeding directly back into iteration.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-ia" aria-labelledby="h-ia">
+  <p class="cs-sec__k">05 · Information architecture</p>
+  <h2 class="cs-sec__t" id="h-ia">Seven modules, each built around one operational job</h2>
+<p class="cs-p">The structure is the design decision. Every module answers a question an operator asks, and everything needed to answer it lives inside that module.</p>
+<ol class="cs-nums">
+  <li><h3>Tenant Management</h3><p>Which regions are we live in, and what runs in each?</p></li>
+  <li><h3>Driver Onboarding</h3><p>How do we get a driver verified and activated?</p></li>
+  <li><h3>Driver Profile</h3><p>Everything known about one driver, in one place.</p></li>
+  <li><h3>Driver Live Location</h3><p>Where is everyone, right now?</p></li>
+  <li><h3>Trip Management</h3><p>What happened on this ride, and what went wrong?</p></li>
+  <li><h3>Serviceable Countries</h3><p>How do we open a new market without engineering?</p></li>
+  <li><h3>Heatmap Analytics</h3><p>Where is demand, and where are we failing it?</p></li>
+</ol>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Consistent across all seven</h3><p>A shared shell (left navigation, city selector, global search) so moving between modules never costs re-orientation.</p></div>
+  <div class="cs-card"><h3>Task-based, not data-based</h3><p>Modules are named for what an operator is trying to do, not for the database table underneath them.</p></div>
+  <div class="cs-card"><h3>Configurable by operators</h3><p>Anything that previously required a developer (regions, services, country formats) became a screen.</p></div>
+</div>
+<div class="note note--line">
+  <p class="note__t">Out of scope</p>
+  <p>Login, roles and permissions, and the global dashboard: third-party.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-modules" aria-labelledby="h-modules">
+  <p class="cs-sec__k">06 · The seven modules</p>
+  <h2 class="cs-sec__t" id="h-modules">Each module, and what it changed</h2>
+<p class="cs-p">Seven workspaces, built in the order an operation actually needs them: set up a region, onboard a driver, know everything about that driver, see where they are, understand the trip, open a new market, and read demand.</p>
+<article class="mod">
+  <header class="mod__hd">
+    <p class="mod__n">Tenant Management</p>
+    <h3>Onboarding a region without touching live operations</h3>
+  </header>
+  <p class="cs-p">A central place to view and manage every tenant: which regions are active, what services and vehicle types are mapped to each, and overall status at a glance. Admins create vehicle types, assign services and set geo-fences from the same place.</p>
+  <p class="cs-p">We built it to make new region onboarding faster without disrupting operations, and to let each area's services be tailored to local need.</p>
+  <figure class="cs-fig mod__fig">
+    <img src="../assets/img/cs/volta-central/tenants.jpg" alt="Tenant list, detail, service mapping and final summary." loading="lazy" decoding="async">
+    <figcaption>Tenant list, detail, service mapping and final summary.</figcaption>
+  </figure>
+  <div class="mod__grid">
+    <ul class="mod__feats">
+      <li><b>Step-by-step onboarding</b><span>One task at a time: basic details, then vehicles, then services. A clear path prevents missed steps and reduces setup errors.</span></li>
+      <li><b>Interactive geo-fence map</b><span>Admins draw service areas directly on a map instead of typing coordinates. Faster, and far more accurate.</span></li>
+      <li><b>Final review screen</b><span>A summary of everything entered before submitting, so errors are caught while they are still cheap to fix.</span></li>
+      <li><b>One home for every tenant</b><span>Services, vehicles and status in a single dashboard with filtering, instant search, and total and active counts.</span></li>
+    </ul>
+    <div class="mod__side">
+      <p class="mod__big"><b>35%</b><span>faster tenant setup</span></p>
+      <ul class="mod__res">
+        <li data-dir="up"><span class="mod__arrow" aria-hidden="true">&uarr;</span>Geo-fence creation became easier and more precise</li>
+        <li data-dir="down"><span class="mod__arrow" aria-hidden="true">&darr;</span>Guided onboarding significantly reduced setup errors</li>
+        <li data-dir="up"><span class="mod__arrow" aria-hidden="true">&uarr;</span>Improved data accuracy through visual verification</li>
+      </ul>
+    </div>
+  </div>
+</article>
+<article class="mod">
+  <header class="mod__hd">
+    <p class="mod__n">Driver Onboarding</p>
+    <h3>A guided path through compliance</h3>
+  </header>
+  <p class="cs-p">Driver onboarding collects IDs, licences, vehicle information and payment setup. Done manually, data goes missing, mistakes happen, and activation is delayed. This module makes the process guided, secure and consistent across every region.</p>
+  <figure class="cs-fig mod__fig">
+    <img src="../assets/img/cs/volta-central/onboarding.jpg" alt="Multi-step onboarding with document verification." loading="lazy" decoding="async">
+    <figcaption>Multi-step onboarding with document verification.</figcaption>
+  </figure>
+  <div class="mod__grid">
+    <ul class="mod__feats">
+      <li><b>Document upload and verification</b><span>Admins upload Aadhaar and PAN, see instant previews, and verify validity immediately.</span></li>
+      <li><b>Licence and vehicle details</b><span>Captured with inline validation, so no required field can be skipped.</span></li>
+      <li><b>Bank and UPI setup</b><span>Secure payment details collected up front to enable smooth payouts.</span></li>
+      <li><b>Save and Next progression</b><span>A completion tracker and progressive save, so a long form can be finished in more than one sitting.</span></li>
+      <li><b>Final review before activation</b><span>Everything on one summary screen, so mistakes are corrected before a driver goes live.</span></li>
+    </ul>
+    <div class="mod__side">
+      <p class="mod__big"><b>40%</b><span>improvement in onboarding speed</span></p>
+      <ul class="mod__res">
+        <li data-dir="down"><span class="mod__arrow" aria-hidden="true">&darr;</span>Validation reduced data errors</li>
+        <li data-dir="up"><span class="mod__arrow" aria-hidden="true">&uarr;</span>Visual previews increased document accuracy</li>
+      </ul>
+    </div>
+  </div>
+</article>
+<article class="mod">
+  <header class="mod__hd">
+    <p class="mod__n">Driver Profile</p>
+    <h3>Everything about one driver, on one page</h3>
+  </header>
+  <p class="cs-p">A consolidated profile bringing personal, vehicle and document data into a single organised view, removing the hunt across systems that verification used to require.</p>
+  <figure class="cs-fig mod__fig">
+    <img src="../assets/img/cs/volta-central/profile.jpg" alt="Personal, vehicle and document sections with location context." loading="lazy" decoding="async">
+    <figcaption>Personal, vehicle and document sections with location context.</figcaption>
+  </figure>
+  <div class="mod__grid">
+    <ul class="mod__feats">
+      <li><b>Split-card layout</b><span>Clear hierarchy across personal info, vehicle info and documents, so the eye lands in the right place first.</span></li>
+      <li><b>Document previews</b><span>Driver photo, licence and ID uploads shown inline, reducing dependency on physical document checks.</span></li>
+      <li><b>Embedded map</b><span>The driver's last known location, giving real-world context without leaving the profile.</span></li>
+      <li><b>Editable in place</b><span>Sections update directly, so a correction does not mean restarting a form.</span></li>
+    </ul>
+    <div class="mod__side">
+      <p class="mod__big"><b>60%</b><span>less verification and data retrieval time</span></p>
+      <ul class="mod__res">
+        <li data-dir="up"><span class="mod__arrow" aria-hidden="true">&uarr;</span>Enhanced trust through visual transparency</li>
+        <li data-dir="down"><span class="mod__arrow" aria-hidden="true">&darr;</span>Reduced dependency on physical document checks</li>
+      </ul>
+    </div>
+  </div>
+</article>
+<article class="mod">
+  <header class="mod__hd">
+    <p class="mod__n">Driver Live Location</p>
+    <h3>Replacing the phone call</h3>
+  </header>
+  <p class="cs-p">Operations teams struggled to track drivers in real time, especially during peak hours and across multiple cities. Calling drivers for updates slowed everything down. This screen brings live locations, trip routes and driver activity into one view.</p>
+  <figure class="cs-fig mod__fig">
+    <img src="../assets/img/cs/volta-central/live.jpg" alt="Search and live map view with trip routes." loading="lazy" decoding="async">
+    <figcaption>Search and live map view with trip routes.</figcaption>
+  </figure>
+  <div class="mod__grid">
+    <ul class="mod__feats">
+      <li><b>Smart search</b><span>Find any driver by name, phone number or vehicle type: critical when what you need is one driver among thousands.</span></li>
+      <li><b>Live map with trip polylines</b><span>Driver positions and active routes rendered in real time, giving a clear picture of movement patterns.</span></li>
+      <li><b>KPI summary cards</b><span>Active drivers, ongoing trips and region distribution at the top, so the map is read with context already in place.</span></li>
+      <li><b>Deliberately sparse</b><span>A monitoring screen is glanced at continuously. Everything inessential was removed.</span></li>
+    </ul>
+    <div class="mod__side">
+      <p class="mod__big"><b>70%</b><span>improvement in tracking accuracy</span></p>
+      <ul class="mod__res">
+        <li data-dir="down"><span class="mod__arrow" aria-hidden="true">&darr;</span>Time to locate drivers and resolve queries cut significantly</li>
+        <li data-dir="up"><span class="mod__arrow" aria-hidden="true">&uarr;</span>Better operational clarity and driver accountability</li>
+      </ul>
+    </div>
+  </div>
+</article>
+<article class="mod">
+  <header class="mod__hd">
+    <p class="mod__n">Trip Management</p>
+    <h3>One place where a ride's whole story lives</h3>
+  </header>
+  <p class="cs-p">Previously there was no single place to see full trip history or the status of a ride. Information was scattered, making it hard to know whether a trip completed, what went wrong, or how to support a driver or customer quickly, and it complicated payment verification and dispute resolution.</p>
+  <figure class="cs-fig mod__fig">
+    <img src="../assets/img/cs/volta-central/trips.jpg" alt="Bookings dashboard, trip detail, timeline and route map." loading="lazy" decoding="async">
+    <figcaption>Bookings dashboard, trip detail, timeline and route map.</figcaption>
+  </figure>
+  <div class="mod__grid">
+    <ul class="mod__feats">
+      <li><b>Trip timeline</b><span>Every step with timestamps, from acceptance to delivery, so &quot;what happened and when&quot; is answerable at a glance.</span></li>
+      <li><b>Everything in the detail view</b><span>Customer and driver, timings, payment method, route, fare breakdown and delivery proof images together.</span></li>
+      <li><b>Cancellation insights</b><span>Reason and who cancelled, surfaced as data so teams spot patterns rather than individual incidents.</span></li>
+      <li><b>Live route map</b><span>The actual path taken, for verifying routes, spotting detours and settling disputes with evidence.</span></li>
+    </ul>
+    <div class="mod__side">
+      <p class="mod__big"><b>50%</b><span>drop in trip monitoring time</span></p>
+      <ul class="mod__res">
+        <li data-dir="down"><span class="mod__arrow" aria-hidden="true">&darr;</span>Complaints reduced: details and delivery proof are visible</li>
+        <li data-dir="up"><span class="mod__arrow" aria-hidden="true">&uarr;</span>Support understands trip history instantly</li>
+        <li data-dir="up"><span class="mod__arrow" aria-hidden="true">&uarr;</span>Route tracking improved driver accountability</li>
+      </ul>
+    </div>
+  </div>
+</article>
+<article class="mod">
+  <header class="mod__hd">
+    <p class="mod__n">Serviceable Countries</p>
+    <h3>Taking engineering out of market launch</h3>
+  </header>
+  <p class="cs-p">As Volta expanded, each country needed its own phone formats, codes and flag settings, and those changes required a developer, which slowed launches and created avoidable back-and-forth.</p>
+  <p class="cs-p">Making this a screen rather than a ticket is the smallest module in the project and one of the most strategically useful: it turned a recurring engineering dependency into a self-service task that takes minutes.</p>
+  <figure class="cs-fig mod__fig">
+    <img src="../assets/img/cs/volta-central/countries.jpg" alt="Country configuration list and inline edit modal." loading="lazy" decoding="async">
+    <figcaption>Country configuration list and inline edit modal.</figcaption>
+  </figure>
+  <div class="mod__grid">
+    <ul class="mod__feats">
+      <li><b>Country list view</b><span>Supported countries with phone codes, number length, flag icons, status and last-updated date: active markets at a glance.</span></li>
+      <li><b>Inline edit modal</b><span>Name, phone code, length and flag updated without navigating away; enable or disable a country in one click.</span></li>
+      <li><b>Audit trail</b><span>Date and user recorded against each change, because configuration this consequential needs accountability.</span></li>
+    </ul>
+    <div class="mod__side">
+
+      <ul class="mod__res">
+        <li data-dir="up"><span class="mod__arrow" aria-hidden="true">&uarr;</span>New countries onboarded significantly faster</li>
+        <li data-dir="down"><span class="mod__arrow" aria-hidden="true">&darr;</span>Reduced dependency on engineering teams</li>
+        <li data-dir="up"><span class="mod__arrow" aria-hidden="true">&uarr;</span>Better consistency in global formats and data handling</li>
+      </ul>
+    </div>
+  </div>
+</article>
+<article class="mod">
+  <header class="mod__hd">
+    <p class="mod__n">Heatmap Analytics</p>
+    <h3>From spreadsheets to a live map</h3>
+  </header>
+  <p class="cs-p">Teams previously relied on manual reports to understand city-wide activity. One person collected data, built charts and shared them: slow, and it still left teams guessing where demand was rising or where trips were failing. With heatmaps that becomes instant.</p>
+  <figure class="cs-fig mod__fig">
+    <img src="../assets/img/cs/volta-central/heatmap.jpg" alt="Hex bin clustering and demand-intensity heatmap." loading="lazy" decoding="async">
+    <figcaption>Hex bin clustering and demand-intensity heatmap.</figcaption>
+  </figure>
+  <div class="mod__grid">
+    <ul class="mod__feats">
+      <li><b>Hex bin view</b><span>Hexagon clusters group nearby trips cleanly and are natively supported by Google Maps. Each hexagon carries trip count, completed trips, cancellations and active drivers.</span></li>
+      <li><b>Heatmap view</b><span>Colour-based intensity: green low, yellow medium, red high. Red zones mark where more drivers or support are needed.</span></li>
+      <li><b>Filters that match how teams think</b><span>Service type, vehicle, partner, date, time, or a specific area.</span></li>
+    </ul>
+    <div class="mod__side">
+      <p class="mod__big"><b>55%</b><span>better operational planning and forecasting</span></p>
+      <ul class="mod__res">
+        <li data-dir="up"><span class="mod__arrow" aria-hidden="true">&uarr;</span>High-demand areas identified within seconds</li>
+        <li data-dir="up"><span class="mod__arrow" aria-hidden="true">&uarr;</span>Quicker response to hotspots with high cancellations</li>
+        <li data-dir="down"><span class="mod__arrow" aria-hidden="true">&darr;</span>Reduced idle driver time through smarter allocation</li>
+      </ul>
+    </div>
+  </div>
+</article>
+</section>
+<section class="cs-sec" id="sec-system" aria-labelledby="h-system">
+  <p class="cs-sec__k">07 · System and validation</p>
+  <h2 class="cs-sec__t" id="h-system">A modular system, not a set of screens</h2>
+<p class="cs-p">With seven modules and a large screen count, consistency had to be structural rather than maintained by hand. We built on Material UI, a deliberate choice to keep engineering fast, avoid unnecessary backend struggle, and produce screens that stay maintainable as the platform grows.</p>
+<table class="cs-table">
+  <thead><tr><th scope="col">Pattern</th><th scope="col">Used in</th></tr></thead>
+  <tbody>
+    <tr><td>Step form + progress tracker</td><td>Tenant setup, driver onboarding</td></tr>
+    <tr><td>Interactive map surface</td><td>Geo-fencing, live location, trips, heatmaps</td></tr>
+    <tr><td>KPI summary cards</td><td>Tenants, live location, trips, heatmaps</td></tr>
+    <tr><td>List → detail → edit</td><td>Every module</td></tr>
+    <tr><td>Final review screen</td><td>Tenant setup, driver onboarding</td></tr>
+    <tr><td>Inline validation + preview</td><td>All document and config uploads</td></tr>
+  </tbody>
+</table>
+<ul class="swatches">
+  <li><span class="swatch" style="background:#1c4f9c"></span><b>primary</b><code>#1c4f9c</code></li>
+  <li><span class="swatch" style="background:#e6edf8"></span><b>primary/wash</b><code>#e6edf8</code></li>
+  <li><span class="swatch" style="background:#16181d"></span><b>ink</b><code>#16181d</code></li>
+  <li><span class="swatch" style="background:#6b7280"></span><b>ink/muted</b><code>#6b7280</code></li>
+  <li><span class="swatch" style="background:#2e9e5b"></span><b>status/active</b><code>#2e9e5b</code></li>
+  <li><span class="swatch" style="background:#e0623a"></span><b>status/alert</b><code>#e0623a</code></li>
+</ul>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Usability checks with internal admins</h3><p>Run with the operations and support teams who would use the system daily: the advantage of an internal tool is that your users sit in the same building.</p></div>
+  <div class="cs-card"><h3>Continuous iteration on density</h3><p>Every screen carried a lot of information, and organising it clearly was harder than expected. Structure was reached through repeated rounds of feedback rather than arrived at first time.</p></div>
+  <div class="cs-card"><h3>Engineering review</h3><p>Worked directly with engineers to make sure the built output matched the design: the reason the component set stayed consistent in production rather than only in Figma.</p></div>
+</div>
+<div class="note note--dark">
+  <p class="note__t">The hard part</p>
+  <p>Not what to show, but what to leave out. Each screen had far more available data than an operator could use at once, and every module required deciding which questions it was genuinely for.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-judge" aria-labelledby="h-judge">
+  <p class="cs-sec__k">08 · Judgement calls</p>
+  <h2 class="cs-sec__t" id="h-judge">Four decisions the platform rests on</h2>
+<p class="cs-p">Each of these shaped the whole system rather than a single screen, and each gave something up to get what it got.</p>
+<div class="judge">
+  <article class="judge__item">
+    <h3 class="judge__hd">Grouped the brief by operational task</h3>
+    <dl class="judge__grid">
+      <div class="judge__cell"><dt>The decision</dt><dd>Rather than designing screen by screen in the order the requirements document listed them.</dd></div>
+      <div class="judge__cell judge__cell--cost"><dt>What it cost</dt><dd>A long restructuring pass before a single screen was drawn, with nothing to show for it.</dd></div>
+      <div class="judge__cell judge__cell--why"><dt>Why I'd defend it</dt><dd>Seven modules fell out of that grouping, and each could then be designed, reviewed and built as a coherent unit. Screen by screen would not have held together at this scale.</dd></div>
+    </dl>
+  </article>
+  <article class="judge__item">
+    <h3 class="judge__hd">Built on Material UI, not a bespoke system</h3>
+    <dl class="judge__grid">
+      <div class="judge__cell"><dt>The decision</dt><dd>Rather than designing a component library specific to this platform.</dd></div>
+      <div class="judge__cell judge__cell--cost"><dt>What it cost</dt><dd>The product inherits someone else's component decisions and looks like what it is built on.</dd></div>
+      <div class="judge__cell judge__cell--why"><dt>Why I'd defend it</dt><dd>For an internal operations tool, engineering pace and long-term maintainability matter more than a distinctive surface. It is what kept seven modules consistent in production rather than only in Figma.</dd></div>
+    </dl>
+  </article>
+  <article class="judge__item">
+    <h3 class="judge__hd">Guided step flows over dense forms</h3>
+    <dl class="judge__grid">
+      <div class="judge__cell"><dt>The decision</dt><dd>Rather than single long forms that an experienced operator can fill in one pass.</dd></div>
+      <div class="judge__cell judge__cell--cost"><dt>What it cost</dt><dd>More steps and more screens, and slower for the expert who already knows every field.</dd></div>
+      <div class="judge__cell judge__cell--why"><dt>Why I'd defend it</dt><dd>Step-by-step progression with inline validation and a final review reduced errors everywhere it was applied, and setup is done occasionally rather than daily.</dd></div>
+    </dl>
+  </article>
+  <article class="judge__item">
+    <h3 class="judge__hd">Turned engineering dependencies into screens</h3>
+    <dl class="judge__grid">
+      <div class="judge__cell"><dt>The decision</dt><dd>Rather than leaving configuration as a request the operations team files with engineering.</dd></div>
+      <div class="judge__cell judge__cell--cost"><dt>What it cost</dt><dd>Configuration screens are considerably harder to design than a ticket is to raise, and they have to survive misuse.</dd></div>
+      <div class="judge__cell judge__cell--why"><dt>Why I'd defend it</dt><dd>Opening a new region stopped being an engineering task. That delivered value out of all proportion to the design effort, and it is what makes the platform scale without the team growing.</dd></div>
+    </dl>
+  </article>
+</div>
+</section>
+<section class="cs-sec" id="sec-impact" aria-labelledby="h-impact">
+  <p class="cs-sec__k">09 · Impact</p>
+  <h2 class="cs-sec__t" id="h-impact">What changed for the operations team</h2>
+<p class="cs-p">Across the redesigned modules, the gains were operational: less time spent finding things, fewer errors introduced at entry, and planning that could happen before the fact rather than after it.</p>
+<ul class="kpis">
+  <li class="kpi"><b>40%</b><span>faster driver onboarding</span></li>
+  <li class="kpi"><b>70%</b><span>improvement in live driver tracking</span></li>
+  <li class="kpi"><b>60%</b><span>less verification and retrieval time</span></li>
+  <li class="kpi"><b>55%</b><span>better operational forecasting</span></li>
+</ul>
+<table class="bars">
+  <tbody>
+    <tr>
+      <th scope="row">Tenant Management</th>
+      <td>35% faster setup; fewer setup errors</td>
+      <td class="bars__cell"><span class="bars__track"><span class="bars__fill" style="inline-size:50%"></span></span></td>
+    </tr>
+    <tr>
+      <th scope="row">Driver Onboarding</th>
+      <td>40% faster; fewer data errors</td>
+      <td class="bars__cell"><span class="bars__track"><span class="bars__fill" style="inline-size:57%"></span></span></td>
+    </tr>
+    <tr>
+      <th scope="row">Driver Profile</th>
+      <td>60% less verification and retrieval time</td>
+      <td class="bars__cell"><span class="bars__track"><span class="bars__fill" style="inline-size:86%"></span></span></td>
+    </tr>
+    <tr>
+      <th scope="row">Driver Live Location</th>
+      <td>70% better tracking accuracy</td>
+      <td class="bars__cell"><span class="bars__track"><span class="bars__fill" style="inline-size:100%"></span></span></td>
+    </tr>
+    <tr>
+      <th scope="row">Trip Management</th>
+      <td>50% less trip monitoring time</td>
+      <td class="bars__cell"><span class="bars__track"><span class="bars__fill" style="inline-size:71%"></span></span></td>
+    </tr>
+    <tr>
+      <th scope="row">Heatmap Analytics</th>
+      <td>55% better planning efficiency</td>
+      <td class="bars__cell"><span class="bars__track"><span class="bars__fill" style="inline-size:79%"></span></span></td>
+    </tr>
+  </tbody>
+</table>
+<div class="cs-cards">
+  <div class="cs-card"><h3>A unified experience across operations</h3><p>One shell, one set of patterns, one place to look.</p></div>
+  <div class="cs-card"><h3>Faster customer support</h3><p>Real-time trip visibility means a question can be answered on the call rather than after it.</p></div>
+  <div class="cs-card"><h3>Decisions made on visual evidence</h3><p>Maps and heatmaps replaced hand-built spreadsheets.</p></div>
+  <div class="cs-card"><h3>Ready to scale</h3><p>New regions and countries can be opened by the operations team without engineering involvement.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-reflect" aria-labelledby="h-reflect">
+  <p class="cs-sec__k">10 · Reflection</p>
+  <h2 class="cs-sec__t" id="h-reflect">What the project taught me</h2>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Organising information was harder than designing it</h3><p>Every screen carried a large amount of data, and structuring it clearly turned out to be the real work, much more so than visual design. It took continuous iteration and feedback to reach something genuinely usable, and I'd now budget for that explicitly rather than treating it as polish at the end.</p></div>
+  <div class="cs-card"><h3>My first full dashboard</h3><p>A large project with many pages, flows and edge cases, and the first time I'd designed a complete dashboard system. The scale is what taught me to work in modules: designing screen by screen would not have held together.</p></div>
+  <div class="cs-card"><h3>Internal users are a gift, with a catch</h3><p>Having the people who use the tool daily in the same building made feedback cheap and continuous. The catch is that they adapt to bad design quickly, so what they have stopped complaining about still needs questioning.</p></div>
+</div>
+<ol class="cs-nums">
+  <li><h3>Break the brief down before designing</h3><p>Chunking a sprawling requirements document into task-based modules was the decision the whole project rested on.</p></li>
+  <li><h3>Design the configuration, not just the screens</h3><p>Turning engineering dependencies into self-service screens delivered value out of proportion to its design effort.</p></li>
+  <li><h3>Guided flows beat dense forms</h3><p>Step-by-step progression with validation and a final review reduced errors everywhere it was applied.</p></li>
+  <li><h3>Build on a system from day one</h3><p>Material UI as a base kept seven modules coherent and let engineering move at pace.</p></li>
+</ol>
+<div class="note note--dark">
+  <p class="note__t">The lesson I would carry forward</p>
+  <p>The value wasn't in any single screen. It was in deciding what belonged together, so an operations team could stop reconstructing the past and start acting on the present.</p>
+</div>
+</section>
+    <div class="cs-foot">
+      <p class="cs-foot__note">Volta Central Dashboard · Your Volta Services, Hyderabad · 2025. Some flows omitted for confidentiality.</p>
+<div class="cs-next">
+  <div><span class="cs-next__f">Previous</span><a class="cs-next__t" href="voltastic-intercity-bus.html">Intercity bus ticketing</a></div>
+  <div style="text-align:right"><span class="cs-next__f">Next</span><a class="cs-next__t" href="first-mile-last-mile.html">First mile to last mile</a></div>
+</div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <p class="hero__eyebrow">Open to senior product &amp; design-system roles</p>
+    <p class="foot__big">Let's make something people love using.</p>
+    <a class="foot__mail" href="mailto:giribenna@gmail.com">giribenna@gmail.com</a>
+    <p style="margin-top:var(--sp-3)"><button class="copybtn" id="copymail" type="button" data-mail="giribenna@gmail.com">Copy email</button></p>
+    <div class="foot__row">
+      <p>Based in Hyderabad, India · © 2026 Girish Benna</p>
+      <nav class="foot__links" aria-label="Elsewhere">
+        <a href="https://www.linkedin.com/in/girish-benna-27962329/" rel="noopener">LinkedIn</a>
+        <a href="https://www.behance.net/girishbenna" rel="noopener">Behance</a>
+        <a href="https://github.com/giribenna" rel="noopener">GitHub</a>
+        <a href="../Girish-Benna-Resume.pdf">Résumé</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -3336,5 +3336,930 @@
     ]
    ]
   ]
+ },
+ "vcd": {
+  "img": "cs/volta-central/",
+  "kick": "Enterprise product design",
+  "title": "Rebuilding the dashboard that runs Volta",
+  "lede": "Volta's operations team ran drivers, tenants, trips and service areas across disconnected systems. We replaced them with one modular admin platform, cutting driver onboarding time by 40% and improving live tracking accuracy by 70%.",
+  "tags": [
+   "UX research",
+   "Information architecture",
+   "User flows",
+   "Design system",
+   "Usability testing"
+  ],
+  "meta": [
+   [
+    "Role",
+    "Senior UX/UI Designer",
+    "1 of 2 designers"
+   ],
+   [
+    "Timeline",
+    "Jun – Sep 2025",
+    ""
+   ],
+   [
+    "Platform",
+    "Internal web app",
+    "Multi-city, multi-tenant"
+   ],
+   [
+    "Client",
+    "Your Volta Services Pvt. Ltd",
+    "India"
+   ]
+  ],
+  "foot": "Volta Central Dashboard · Your Volta Services, Hyderabad · 2025. Some flows omitted for confidentiality.",
+  "secs": [
+   [
+    "glance",
+    "At a glance",
+    "01 · At a glance",
+    "One platform replacing a stack of disconnected tools",
+    [
+     [
+      "p",
+      "As Volta grew across cities, the internal portal didn't grow with it. Operations teams were entering the same data twice, calling drivers for location updates, and waiting on engineering to open a new country.",
+      "We rebuilt the admin dashboard from scratch as seven modular workspaces on a shared component library. Each one is built around a task an operator actually performs, rather than around how the back office stores the data."
+     ],
+     [
+      "kpis",
+      [
+       [
+        "40%",
+        "faster driver onboarding"
+       ],
+       [
+        "70%",
+        "better live tracking accuracy"
+       ],
+       [
+        "35%",
+        "faster tenant setup"
+       ],
+       [
+        "55%",
+        "better operational planning"
+       ]
+      ]
+     ],
+     [
+      "move",
+      "How to read these numbers",
+      "Operational gains recorded for the rebuilt modules after rollout. Validation ran as usability checks with the operations and support teams who use the platform daily. I did not record how each figure was baselined, which is the thing I would fix before quoting them in a review."
+     ],
+     [
+      "cards",
+      [
+       [
+        "What I owned",
+        "Information architecture, user flows and interaction design across all seven modules; wireframes through to high-fidelity screens; the shared component patterns."
+       ],
+       [
+        "How I worked",
+        "Two-person design team. Partnered with the other senior designer on direction and critique, Product Managers on scope, and engineers on build accuracy."
+       ],
+       [
+        "Out of scope",
+        "Login, roles and permissions, and the global dashboard, all handled by a third-party system."
+       ],
+       [
+        "Key constraint",
+        "Material UI as the base system, chosen deliberately to keep engineering fast and the component set maintainable."
+       ]
+      ]
+     ],
+     [
+      "line",
+      "A note on scope",
+      "Some flows are omitted for confidentiality. Login, role management and the global dashboard were handled by a third-party system and were not part of my scope."
+     ]
+    ]
+   ],
+   [
+    "context",
+    "Context",
+    "02 · Context",
+    "The platform scaled. The tool to run it didn't.",
+    [
+     [
+      "p",
+      "As Volta's user and driver base grew, the internal portal stayed where it started: outdated, slow, and difficult to use, in the way internal tools usually are when nobody owns them.",
+      "I joined as one of the early product designers, and redesigning this dashboard became my main responsibility. It mattered because it sat directly underneath every operational decision the company made: who gets onboarded, which areas get served, where drivers are sent, and how quickly a customer complaint can be answered.",
+      "The decision was to rebuild from scratch rather than patch, and to adopt Material UI as the foundation so engineering could move quickly and the component set would stay consistent and maintainable as the number of screens grew."
+     ],
+     [
+      "cards",
+      [
+       [
+        "The company",
+        "Volta is an India-based ride-hailing platform built on a zero-commission model: drivers keep their earnings, riders get transparent, surge-free pricing."
+       ],
+       [
+        "The services",
+        "Autos, bikes, cars, EV rides and parcel delivery, operating across multiple cities and expanding into new countries."
+       ],
+       [
+        "The users",
+        "Not riders or drivers: fleet managers, admins, operations and support teams. Internal staff using this tool for hours every day."
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Who it's for",
+        "Fleet managers, admins, operations and support teams across every city Volta runs in."
+       ],
+       [
+        "What it controls",
+        "Driver onboarding, live tracking, trip analytics, tenant management and service configuration."
+       ],
+       [
+        "The goal",
+        "A data-intelligent, modular, scalable dashboard that simplifies complex transportation workflows and improves operational decision-making."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "problem",
+    "The problem",
+    "03 · The problem",
+    "Five systems, one operations team, no single view",
+    [
+     [
+      "p",
+      "Volta's operations team managed drivers, partners and trip data in separate, disconnected tools. That fragmentation produced inefficient monitoring, redundant data entry, and decisions that arrived too late to matter."
+     ],
+     [
+      "nums",
+      [
+       [
+        "Disconnected tools",
+        "Trip, driver and tenant operations each lived in a different system, with the same data re-entered in each."
+       ],
+       [
+        "No live driver view",
+        "Teams phoned drivers for position updates. Across peak hours and multiple cities, this did not scale."
+       ],
+       [
+        "Manual onboarding",
+        "Driver verification was long and manual. Data went missing, errors crept in, activations were delayed."
+       ],
+       [
+        "No demand visibility",
+        "Ride demand and performance had no visualisation. One person built spreadsheets and charts by hand."
+       ],
+       [
+        "Rigid service areas",
+        "Managing service areas and multi-city operations was difficult, and new regions needed engineering time."
+       ]
+      ]
+     ],
+     [
+      "dark",
+      "What the fragmentation cost",
+      "Planning was reactive instead of proactive. Teams were reconstructing what had already happened rather than acting on what was happening now."
+     ],
+     [
+      "band",
+      [
+       "How I framed it",
+       "How might we give an operations team a single, live view of the platform, and let them configure it themselves, without waiting on engineering?"
+      ]
+     ]
+    ]
+   ],
+   [
+    "approach",
+    "Approach",
+    "04 · Approach",
+    "Design thinking, applied to an information problem",
+    [
+     [
+      "p",
+      "The hard part of this project was never visual. It was structural: understanding a sprawling set of requirements well enough to decide what belonged together and what didn't.",
+      "The Product Manager shared a single document containing every page and feature the portal needed. It was overwhelming on first read. The work that unlocked the project was breaking it into small, self-contained chunks and mapping the structure step by step until the shape of the system became visible."
+     ],
+     [
+      "move",
+      "The move that unlocked the project",
+      "Rather than designing screen by screen in the order the document listed them, I grouped requirements by the operational task they served. Seven modules fell out of that grouping, and each one could then be designed, reviewed and built as a coherent unit."
+     ],
+     [
+      "phases",
+      [
+       [
+        "Empathize",
+        "Identified pain points through internal team interviews and process audits."
+       ],
+       [
+        "Define",
+        "Mapped the key workflows: tenants, drivers, rides, tracking."
+       ],
+       [
+        "Ideate",
+        "Created user flows and information architecture to establish clarity."
+       ],
+       [
+        "Design",
+        "Developed a modular design system with consistent components."
+       ],
+       [
+        "Validate",
+        "Ran usability checks with internal admins and support teams."
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Internal team interviews",
+        "With the operations and support staff who used the existing portal daily: the people whose workarounds revealed the real problems."
+       ],
+       [
+        "Process audits",
+        "Walking the existing workflows end to end to find where data was re-entered, lost, or waiting on someone else."
+       ],
+       [
+        "Competitor analysis",
+        "Reviewing how comparable mobility platforms structure fleet and trip operations."
+       ],
+       [
+        "Usability checks",
+        "Run with internal admins and support teams against working flows, feeding directly back into iteration."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "ia",
+    "Information architecture",
+    "05 · Information architecture",
+    "Seven modules, each built around one operational job",
+    [
+     [
+      "p",
+      "The structure is the design decision. Every module answers a question an operator asks, and everything needed to answer it lives inside that module."
+     ],
+     [
+      "nums",
+      [
+       [
+        "Tenant Management",
+        "Which regions are we live in, and what runs in each?"
+       ],
+       [
+        "Driver Onboarding",
+        "How do we get a driver verified and activated?"
+       ],
+       [
+        "Driver Profile",
+        "Everything known about one driver, in one place."
+       ],
+       [
+        "Driver Live Location",
+        "Where is everyone, right now?"
+       ],
+       [
+        "Trip Management",
+        "What happened on this ride, and what went wrong?"
+       ],
+       [
+        "Serviceable Countries",
+        "How do we open a new market without engineering?"
+       ],
+       [
+        "Heatmap Analytics",
+        "Where is demand, and where are we failing it?"
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Consistent across all seven",
+        "A shared shell (left navigation, city selector, global search) so moving between modules never costs re-orientation."
+       ],
+       [
+        "Task-based, not data-based",
+        "Modules are named for what an operator is trying to do, not for the database table underneath them."
+       ],
+       [
+        "Configurable by operators",
+        "Anything that previously required a developer (regions, services, country formats) became a screen."
+       ]
+      ]
+     ],
+     [
+      "line",
+      "Out of scope",
+      "Login, roles and permissions, and the global dashboard: third-party."
+     ]
+    ]
+   ],
+   [
+    "modules",
+    "The seven modules",
+    "06 · The seven modules",
+    "Each module, and what it changed",
+    [
+     [
+      "p",
+      "Seven workspaces, built in the order an operation actually needs them: set up a region, onboard a driver, know everything about that driver, see where they are, understand the trip, open a new market, and read demand."
+     ],
+     [
+      "module",
+      "Tenant Management",
+      "Onboarding a region without touching live operations",
+      "tenants",
+      "Tenant list, detail, service mapping and final summary.",
+      [
+       "A central place to view and manage every tenant: which regions are active, what services and vehicle types are mapped to each, and overall status at a glance. Admins create vehicle types, assign services and set geo-fences from the same place.",
+       "We built it to make new region onboarding faster without disrupting operations, and to let each area's services be tailored to local need."
+      ],
+      [
+       [
+        "Step-by-step onboarding",
+        "One task at a time: basic details, then vehicles, then services. A clear path prevents missed steps and reduces setup errors."
+       ],
+       [
+        "Interactive geo-fence map",
+        "Admins draw service areas directly on a map instead of typing coordinates. Faster, and far more accurate."
+       ],
+       [
+        "Final review screen",
+        "A summary of everything entered before submitting, so errors are caught while they are still cheap to fix."
+       ],
+       [
+        "One home for every tenant",
+        "Services, vehicles and status in a single dashboard with filtering, instant search, and total and active counts."
+       ]
+      ],
+      [
+       "35%",
+       "faster tenant setup"
+      ],
+      [
+       [
+        "up",
+        "Geo-fence creation became easier and more precise"
+       ],
+       [
+        "down",
+        "Guided onboarding significantly reduced setup errors"
+       ],
+       [
+        "up",
+        "Improved data accuracy through visual verification"
+       ]
+      ]
+     ],
+     [
+      "module",
+      "Driver Onboarding",
+      "A guided path through compliance",
+      "onboarding",
+      "Multi-step onboarding with document verification.",
+      [
+       "Driver onboarding collects IDs, licences, vehicle information and payment setup. Done manually, data goes missing, mistakes happen, and activation is delayed. This module makes the process guided, secure and consistent across every region."
+      ],
+      [
+       [
+        "Document upload and verification",
+        "Admins upload Aadhaar and PAN, see instant previews, and verify validity immediately."
+       ],
+       [
+        "Licence and vehicle details",
+        "Captured with inline validation, so no required field can be skipped."
+       ],
+       [
+        "Bank and UPI setup",
+        "Secure payment details collected up front to enable smooth payouts."
+       ],
+       [
+        "Save and Next progression",
+        "A completion tracker and progressive save, so a long form can be finished in more than one sitting."
+       ],
+       [
+        "Final review before activation",
+        "Everything on one summary screen, so mistakes are corrected before a driver goes live."
+       ]
+      ],
+      [
+       "40%",
+       "improvement in onboarding speed"
+      ],
+      [
+       [
+        "down",
+        "Validation reduced data errors"
+       ],
+       [
+        "up",
+        "Visual previews increased document accuracy"
+       ]
+      ]
+     ],
+     [
+      "module",
+      "Driver Profile",
+      "Everything about one driver, on one page",
+      "profile",
+      "Personal, vehicle and document sections with location context.",
+      [
+       "A consolidated profile bringing personal, vehicle and document data into a single organised view, removing the hunt across systems that verification used to require."
+      ],
+      [
+       [
+        "Split-card layout",
+        "Clear hierarchy across personal info, vehicle info and documents, so the eye lands in the right place first."
+       ],
+       [
+        "Document previews",
+        "Driver photo, licence and ID uploads shown inline, reducing dependency on physical document checks."
+       ],
+       [
+        "Embedded map",
+        "The driver's last known location, giving real-world context without leaving the profile."
+       ],
+       [
+        "Editable in place",
+        "Sections update directly, so a correction does not mean restarting a form."
+       ]
+      ],
+      [
+       "60%",
+       "less verification and data retrieval time"
+      ],
+      [
+       [
+        "up",
+        "Enhanced trust through visual transparency"
+       ],
+       [
+        "down",
+        "Reduced dependency on physical document checks"
+       ]
+      ]
+     ],
+     [
+      "module",
+      "Driver Live Location",
+      "Replacing the phone call",
+      "live",
+      "Search and live map view with trip routes.",
+      [
+       "Operations teams struggled to track drivers in real time, especially during peak hours and across multiple cities. Calling drivers for updates slowed everything down. This screen brings live locations, trip routes and driver activity into one view."
+      ],
+      [
+       [
+        "Smart search",
+        "Find any driver by name, phone number or vehicle type: critical when what you need is one driver among thousands."
+       ],
+       [
+        "Live map with trip polylines",
+        "Driver positions and active routes rendered in real time, giving a clear picture of movement patterns."
+       ],
+       [
+        "KPI summary cards",
+        "Active drivers, ongoing trips and region distribution at the top, so the map is read with context already in place."
+       ],
+       [
+        "Deliberately sparse",
+        "A monitoring screen is glanced at continuously. Everything inessential was removed."
+       ]
+      ],
+      [
+       "70%",
+       "improvement in tracking accuracy"
+      ],
+      [
+       [
+        "down",
+        "Time to locate drivers and resolve queries cut significantly"
+       ],
+       [
+        "up",
+        "Better operational clarity and driver accountability"
+       ]
+      ]
+     ],
+     [
+      "module",
+      "Trip Management",
+      "One place where a ride's whole story lives",
+      "trips",
+      "Bookings dashboard, trip detail, timeline and route map.",
+      [
+       "Previously there was no single place to see full trip history or the status of a ride. Information was scattered, making it hard to know whether a trip completed, what went wrong, or how to support a driver or customer quickly, and it complicated payment verification and dispute resolution."
+      ],
+      [
+       [
+        "Trip timeline",
+        "Every step with timestamps, from acceptance to delivery, so \"what happened and when\" is answerable at a glance."
+       ],
+       [
+        "Everything in the detail view",
+        "Customer and driver, timings, payment method, route, fare breakdown and delivery proof images together."
+       ],
+       [
+        "Cancellation insights",
+        "Reason and who cancelled, surfaced as data so teams spot patterns rather than individual incidents."
+       ],
+       [
+        "Live route map",
+        "The actual path taken, for verifying routes, spotting detours and settling disputes with evidence."
+       ]
+      ],
+      [
+       "50%",
+       "drop in trip monitoring time"
+      ],
+      [
+       [
+        "down",
+        "Complaints reduced: details and delivery proof are visible"
+       ],
+       [
+        "up",
+        "Support understands trip history instantly"
+       ],
+       [
+        "up",
+        "Route tracking improved driver accountability"
+       ]
+      ]
+     ],
+     [
+      "module",
+      "Serviceable Countries",
+      "Taking engineering out of market launch",
+      "countries",
+      "Country configuration list and inline edit modal.",
+      [
+       "As Volta expanded, each country needed its own phone formats, codes and flag settings, and those changes required a developer, which slowed launches and created avoidable back-and-forth.",
+       "Making this a screen rather than a ticket is the smallest module in the project and one of the most strategically useful: it turned a recurring engineering dependency into a self-service task that takes minutes."
+      ],
+      [
+       [
+        "Country list view",
+        "Supported countries with phone codes, number length, flag icons, status and last-updated date: active markets at a glance."
+       ],
+       [
+        "Inline edit modal",
+        "Name, phone code, length and flag updated without navigating away; enable or disable a country in one click."
+       ],
+       [
+        "Audit trail",
+        "Date and user recorded against each change, because configuration this consequential needs accountability."
+       ]
+      ],
+      null,
+      [
+       [
+        "up",
+        "New countries onboarded significantly faster"
+       ],
+       [
+        "down",
+        "Reduced dependency on engineering teams"
+       ],
+       [
+        "up",
+        "Better consistency in global formats and data handling"
+       ]
+      ]
+     ],
+     [
+      "module",
+      "Heatmap Analytics",
+      "From spreadsheets to a live map",
+      "heatmap",
+      "Hex bin clustering and demand-intensity heatmap.",
+      [
+       "Teams previously relied on manual reports to understand city-wide activity. One person collected data, built charts and shared them: slow, and it still left teams guessing where demand was rising or where trips were failing. With heatmaps that becomes instant."
+      ],
+      [
+       [
+        "Hex bin view",
+        "Hexagon clusters group nearby trips cleanly and are natively supported by Google Maps. Each hexagon carries trip count, completed trips, cancellations and active drivers."
+       ],
+       [
+        "Heatmap view",
+        "Colour-based intensity: green low, yellow medium, red high. Red zones mark where more drivers or support are needed."
+       ],
+       [
+        "Filters that match how teams think",
+        "Service type, vehicle, partner, date, time, or a specific area."
+       ]
+      ],
+      [
+       "55%",
+       "better operational planning and forecasting"
+      ],
+      [
+       [
+        "up",
+        "High-demand areas identified within seconds"
+       ],
+       [
+        "up",
+        "Quicker response to hotspots with high cancellations"
+       ],
+       [
+        "down",
+        "Reduced idle driver time through smarter allocation"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "system",
+    "System and validation",
+    "07 · System and validation",
+    "A modular system, not a set of screens",
+    [
+     [
+      "p",
+      "With seven modules and a large screen count, consistency had to be structural rather than maintained by hand. We built on Material UI, a deliberate choice to keep engineering fast, avoid unnecessary backend struggle, and produce screens that stay maintainable as the platform grows."
+     ],
+     [
+      "table",
+      [
+       "Pattern",
+       "Used in"
+      ],
+      [
+       [
+        "Step form + progress tracker",
+        "Tenant setup, driver onboarding"
+       ],
+       [
+        "Interactive map surface",
+        "Geo-fencing, live location, trips, heatmaps"
+       ],
+       [
+        "KPI summary cards",
+        "Tenants, live location, trips, heatmaps"
+       ],
+       [
+        "List → detail → edit",
+        "Every module"
+       ],
+       [
+        "Final review screen",
+        "Tenant setup, driver onboarding"
+       ],
+       [
+        "Inline validation + preview",
+        "All document and config uploads"
+       ]
+      ]
+     ],
+     [
+      "swatches",
+      [
+       [
+        "primary",
+        "#1c4f9c"
+       ],
+       [
+        "primary/wash",
+        "#e6edf8"
+       ],
+       [
+        "ink",
+        "#16181d"
+       ],
+       [
+        "ink/muted",
+        "#6b7280"
+       ],
+       [
+        "status/active",
+        "#2e9e5b"
+       ],
+       [
+        "status/alert",
+        "#e0623a"
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Usability checks with internal admins",
+        "Run with the operations and support teams who would use the system daily: the advantage of an internal tool is that your users sit in the same building."
+       ],
+       [
+        "Continuous iteration on density",
+        "Every screen carried a lot of information, and organising it clearly was harder than expected. Structure was reached through repeated rounds of feedback rather than arrived at first time."
+       ],
+       [
+        "Engineering review",
+        "Worked directly with engineers to make sure the built output matched the design: the reason the component set stayed consistent in production rather than only in Figma."
+       ]
+      ]
+     ],
+     [
+      "dark",
+      "The hard part",
+      "Not what to show, but what to leave out. Each screen had far more available data than an operator could use at once, and every module required deciding which questions it was genuinely for."
+     ]
+    ]
+   ],
+   [
+    "judge",
+    "Judgement calls",
+    "08 · Judgement calls",
+    "Four decisions the platform rests on",
+    [
+     [
+      "p",
+      "Each of these shaped the whole system rather than a single screen, and each gave something up to get what it got."
+     ],
+     [
+      "judge",
+      [
+       [
+        "Grouped the brief by operational task",
+        "Rather than designing screen by screen in the order the requirements document listed them.",
+        "A long restructuring pass before a single screen was drawn, with nothing to show for it.",
+        "Seven modules fell out of that grouping, and each could then be designed, reviewed and built as a coherent unit. Screen by screen would not have held together at this scale."
+       ],
+       [
+        "Built on Material UI, not a bespoke system",
+        "Rather than designing a component library specific to this platform.",
+        "The product inherits someone else's component decisions and looks like what it is built on.",
+        "For an internal operations tool, engineering pace and long-term maintainability matter more than a distinctive surface. It is what kept seven modules consistent in production rather than only in Figma."
+       ],
+       [
+        "Guided step flows over dense forms",
+        "Rather than single long forms that an experienced operator can fill in one pass.",
+        "More steps and more screens, and slower for the expert who already knows every field.",
+        "Step-by-step progression with inline validation and a final review reduced errors everywhere it was applied, and setup is done occasionally rather than daily."
+       ],
+       [
+        "Turned engineering dependencies into screens",
+        "Rather than leaving configuration as a request the operations team files with engineering.",
+        "Configuration screens are considerably harder to design than a ticket is to raise, and they have to survive misuse.",
+        "Opening a new region stopped being an engineering task. That delivered value out of all proportion to the design effort, and it is what makes the platform scale without the team growing."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "impact",
+    "Impact",
+    "09 · Impact",
+    "What changed for the operations team",
+    [
+     [
+      "p",
+      "Across the redesigned modules, the gains were operational: less time spent finding things, fewer errors introduced at entry, and planning that could happen before the fact rather than after it."
+     ],
+     [
+      "kpis",
+      [
+       [
+        "40%",
+        "faster driver onboarding"
+       ],
+       [
+        "70%",
+        "improvement in live driver tracking"
+       ],
+       [
+        "60%",
+        "less verification and retrieval time"
+       ],
+       [
+        "55%",
+        "better operational forecasting"
+       ]
+      ]
+     ],
+     [
+      "bars",
+      [
+       [
+        "Tenant Management",
+        "35% faster setup; fewer setup errors",
+        35
+       ],
+       [
+        "Driver Onboarding",
+        "40% faster; fewer data errors",
+        40
+       ],
+       [
+        "Driver Profile",
+        "60% less verification and retrieval time",
+        60
+       ],
+       [
+        "Driver Live Location",
+        "70% better tracking accuracy",
+        70
+       ],
+       [
+        "Trip Management",
+        "50% less trip monitoring time",
+        50
+       ],
+       [
+        "Heatmap Analytics",
+        "55% better planning efficiency",
+        55
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "A unified experience across operations",
+        "One shell, one set of patterns, one place to look."
+       ],
+       [
+        "Faster customer support",
+        "Real-time trip visibility means a question can be answered on the call rather than after it."
+       ],
+       [
+        "Decisions made on visual evidence",
+        "Maps and heatmaps replaced hand-built spreadsheets."
+       ],
+       [
+        "Ready to scale",
+        "New regions and countries can be opened by the operations team without engineering involvement."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "reflect",
+    "Reflection",
+    "10 · Reflection",
+    "What the project taught me",
+    [
+     [
+      "cards",
+      [
+       [
+        "Organising information was harder than designing it",
+        "Every screen carried a large amount of data, and structuring it clearly turned out to be the real work, much more so than visual design. It took continuous iteration and feedback to reach something genuinely usable, and I'd now budget for that explicitly rather than treating it as polish at the end."
+       ],
+       [
+        "My first full dashboard",
+        "A large project with many pages, flows and edge cases, and the first time I'd designed a complete dashboard system. The scale is what taught me to work in modules: designing screen by screen would not have held together."
+       ],
+       [
+        "Internal users are a gift, with a catch",
+        "Having the people who use the tool daily in the same building made feedback cheap and continuous. The catch is that they adapt to bad design quickly, so what they have stopped complaining about still needs questioning."
+       ]
+      ]
+     ],
+     [
+      "nums",
+      [
+       [
+        "Break the brief down before designing",
+        "Chunking a sprawling requirements document into task-based modules was the decision the whole project rested on."
+       ],
+       [
+        "Design the configuration, not just the screens",
+        "Turning engineering dependencies into self-service screens delivered value out of proportion to its design effort."
+       ],
+       [
+        "Guided flows beat dense forms",
+        "Step-by-step progression with validation and a final review reduced errors everywhere it was applied."
+       ],
+       [
+        "Build on a system from day one",
+        "Material UI as a base kept seven modules coherent and let engineering move at pace."
+       ]
+      ]
+     ],
+     [
+      "dark",
+      "The lesson I would carry forward",
+      "The value wasn't in any single screen. It was in deciding what belonged together, so an operations team could stop reconstructing the past and start acting on the present."
+     ]
+    ]
+   ]
+  ]
  }
 }
