@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutting the wait at both ends of the ride — Girish Benna</title>
+<meta name="description" content="Redesigning Volta's driver and consumer apps so drivers stop hunting for pickup points and riders stop guessing when the car will arrive.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cutting the wait at both ends of the ride — Girish Benna">
+<meta property="og:description" content="Redesigning Volta's driver and consumer apps so drivers stop hunting for pickup points and riders stop guessing when the car will arrive.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131310" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/case.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="nav__brand" href="../index.html">Girish <span>Benna</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../Girish-Benna-Resume.pdf">Résumé</a>
+    </nav>
+    <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="navpanel" aria-label="Open menu">
+      <svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="themer" id="themer" type="button" aria-label="Switch colour theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <a class="btn nav__cta" href="mailto:giribenna@gmail.com">Let's talk</a>
+  </div>
+  <div class="nav__panel" id="navpanel" data-open="false">
+    <div class="wrap">
+      <ul>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#lab">Lab</a></li>
+        <li><a href="../Girish-Benna-Resume.pdf">R&eacute;sum&eacute;</a></li>
+        <li><a href="mailto:giribenna@gmail.com">Let's talk</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="cs-head">
+  <div class="wrap">
+    <p class="cs-kick">Mobile · ride-hailing and parcel delivery</p>
+    <h1 class="cs-title">Cutting the wait at both ends of the ride</h1>
+    <p class="cs-lede">Redesigning Volta's driver and consumer apps so drivers stop hunting for pickup points and riders stop guessing when the car will arrive.</p>
+    <div class="cs-tags"><span class="tag">Ride-hailing</span><span class="tag">Parcel delivery</span><span class="tag">iOS &amp; Android</span><span class="tag">Two apps, one system</span></div>
+    <dl class="cs-meta">
+      <div><dt>Client</dt><dd><b>Your Volta Services</b><span>Hyderabad, India</span></dd></div>
+      <div><dt>Timeline</dt><dd><b>2025</b></dd></div>
+      <div><dt>My role</dt><dd><b>Senior UX/UI Designer</b><span>Research → UI</span></dd></div>
+      <div><dt>Team</dt><dd><b>Product owner, lead designer</b><span>Junior designer, engineering</span></dd></div>
+    </dl>
+    <figure class="cs-fig cs-hero">
+      <img src="../assets/img/cs/volta-apps/hero.jpg" alt="Volta driver and consumer apps, final design." fetchpriority="high" decoding="async">
+      <figcaption>Volta driver and consumer apps, final design.</figcaption>
+    </figure>
+  </div>
+</section>
+<div class="wrap cs-body">
+<nav class="toc" aria-label="Contents">
+  <p class="toc__t">Contents</p>
+  <ol>
+    <li><a href="#sec-glance">Outcome</a></li>
+    <li><a href="#sec-context">Context</a></li>
+    <li><a href="#sec-problem">The problem</a></li>
+    <li><a href="#sec-goals">Goals and process</a></li>
+    <li><a href="#sec-research">Research</a></li>
+    <li><a href="#sec-found">What we found</a></li>
+    <li><a href="#sec-decisions">Key decisions</a></li>
+    <li><a href="#sec-tradeoffs">Trade-offs</a></li>
+    <li><a href="#sec-ia">Information architecture</a></li>
+    <li><a href="#sec-wire">Wireframes</a></li>
+    <li><a href="#sec-iter">Iterations</a></li>
+    <li><a href="#sec-test">Testing</a></li>
+    <li><a href="#sec-system">The system</a></li>
+    <li><a href="#sec-final">Final design</a></li>
+    <li><a href="#sec-impact">Impact and reflection</a></li>
+  </ol>
+</nav>
+  <div>
+<section class="cs-sec" id="sec-glance" aria-labelledby="h-glance">
+  <p class="cs-sec__k">01 · Outcome</p>
+  <h2 class="cs-sec__t" id="h-glance">What shipped, and what it moved</h2>
+<p class="cs-p">Volta's driver and consumer apps were rebuilt around one thirty-second problem: the handover between a driver hunting for a passenger and a rider watching an ETA slip. Both shipped. Here is what moved, and how much weight each number carries.</p>
+<ul class="kpis">
+  <li class="kpi"><b>21%</b><span>increase in user satisfaction after release</span></li>
+  <li class="kpi"><b>30%</b><span>faster for drivers to locate a pickup point</span><em>Tested, 24 drivers</em></li>
+  <li class="kpi"><b>25%</b><span>better consumer satisfaction with ETA accuracy</span><em>Tested, 42 consumers</em></li>
+  <li class="kpi"><b>100%</b><span>of staged emergencies reached SOS, ~1 min</span><em>Simulated scenarios</em></li>
+</ul>
+<div class="cs-two">
+<div class="note note--dark">
+  <p class="note__t">How to read these numbers</p>
+  <p>One of the four is a production figure. The other three come from moderated, unmoderated and staged testing at the sample sizes shown. I did not capture baselines before the first prototype, so I would rather label each number by where it came from than present all four as the same kind of evidence.</p>
+</div>
+<div class="note note--move">
+  <p class="note__t">The constraint that shaped everything</p>
+  <p>Drivers use the app while driving, one-handed, in traffic. Every decision had to survive a glance, which is why status became colour and shape rather than text, why the driver's home screen lost most of its controls, and why the SOS button ended up draggable.</p>
+</div>
+<div class="note note--move">
+  <p class="note__t">Why this problem was worth the quarter</p>
+  <p>Volta takes zero commission, so a driver's minute is the platform's unit of value, and that same minute is a rider deciding whether to cancel. One piece of work could move driver earnings, rider satisfaction and cancellation rate at once, which is how it beat a broader redesign to the top of the backlog.</p>
+</div>
+</div>
+<div class="cs-cards">
+  <div class="cs-card"><h3>What I owned</h3><p>Research across both apps, information architecture, wireframes, high-fidelity UI, and four documented iteration rounds.</p></div>
+  <div class="cs-card"><h3>Who I worked with</h3><p>A product owner, a lead designer, a junior UX/UI designer I guided, and engineering.</p></div>
+  <div class="cs-card"><h3>Decisions I did not make alone</h3><p>The three success targets were agreed with the product owner before design started, and the What3Words integration needed engineering to accept a dependency.</p></div>
+  <div class="cs-card"><h3>Out of scope</h3><p>The fleet admin dashboard (a separate project) and payments infrastructure.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-context" aria-labelledby="h-context">
+  <p class="cs-sec__k">02 · Context</p>
+  <h2 class="cs-sec__t" id="h-context">A platform built to be on the driver's side</h2>
+<div class="cs-two">
+<p class="cs-p">Volta competes with Uber, Ola and Rapido in Hyderabad on a simple promise: the driver keeps the fare.</p>
+<p class="cs-p">That promise is the company's whole position, and it changes what the product has to do. When you take no commission, driver earnings per hour become the metric that matters, so every minute a driver spends circling a block looking for a passenger is money leaving the platform, not just an annoyance.</p>
+<p class="cs-p">The same minute, seen from the other side of the windscreen, is a rider watching an ETA slip and deciding whether to cancel. One problem, two apps, two very different users.</p>
+<div class="cs-cards">
+  <div class="cs-card"><h3>Who drives</h3><p>Auto, bike and cab drivers across Hyderabad. Mixed literacy with apps, high familiarity with maps, working long shifts where every unpaid minute counts.</p></div>
+  <div class="cs-card"><h3>Who rides</h3><p>Daily commuters and occasional riders who judge the service almost entirely on whether the car arrives when the app said it would.</p></div>
+</div>
+</div>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Four promises the apps had to carry</h3><p>Zero commission: the driver keeps the fare. Instant earnings: paid out after every trip. ₹10 lakh insurance: cover for drivers and riders. SOS: a safety control on both sides of the trip.</p></div>
+  <div class="cs-card"><h3>Why that mattered to the design</h3><p>These four were the reason drivers chose Volta over better-funded competitors, and research found they were barely visible in the app. Making them legible became a design objective in its own right.</p></div>
+  <div class="cs-card"><h3>Market opportunity</h3><p>Ride demand drops off-peak while drivers stay on the road. On-demand parcel delivery in those hours would pay drivers for time they were already giving, but the app could not support it.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-problem" aria-labelledby="h-problem">
+  <p class="cs-sec__k">03 · The problem</p>
+  <h2 class="cs-sec__t" id="h-problem">Three pressures pointing at the same fix</h2>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>What users said</h3><p>Drivers were spending too long navigating to pickup points: frustration, lost earnings, and falling satisfaction. Consumers faced long waits and unreliable ETAs, which drove cancellations.</p></div>
+  <div class="cs-card"><h3>What the business faced</h3><p>Driver retention sat below the industry average, which made demand hard to cover. Consumers were leaving over poor experiences, and that had started to show up in revenue.</p></div>
+  <div class="cs-card"><h3>What the market offered</h3><p>Off-peak parcel delivery could pay drivers for hours that currently earn nothing and open a second revenue line. The platform wasn’t built to support it.</p></div>
+</div>
+<ul class="kpis">
+  <li class="kpi"><b>60%</b><span>of drivers reported spending too much time finding pickup locations</span></li>
+  <li class="kpi"><b>20%</b><span>rise in consumer complaints about inaccurate ETAs</span></li>
+  <li class="kpi"><b>5%</b><span>more consumers left the platform over the last quarter</span></li>
+</ul>
+<div class="band">
+  <p class="band__t">How I framed it</p>
+  <p class="band__q">How might we make the pickup moment predictable, so a driver knows exactly where to go and a rider knows exactly when they’ll be collected?</p>
+  <p class="band__why"><b>Why the pickup moment</b>Both the driver's biggest complaint and the consumer's biggest complaint resolve to the same thirty seconds of the trip. Fixing the handover meant one piece of work could move driver earnings, rider satisfaction and cancellation rate at once.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-goals" aria-labelledby="h-goals">
+  <p class="cs-sec__k">04 · Goals and process</p>
+  <h2 class="cs-sec__t" id="h-goals">What we agreed to move</h2>
+<div class="cs-two">
+<p class="cs-p">Targets were set with the product owner before design started, so the work could be judged against something rather than admired.</p>
+<ul class="kpis">
+  <li class="kpi"><b>+15%</b><span>driver retention, within Q2</span></li>
+  <li class="kpi"><b>+20%</b><span>CSAT, as a measure of overall satisfaction</span></li>
+  <li class="kpi"><b>−10%</b><span>consumer cancellations caused by ETA problems, within Q1</span></li>
+</ul>
+</div>
+<div class="cs-cards">
+  <div class="cs-card"><h3>Stakeholder alignment</h3><p>The VP of Product, Head of Engineering, Director of Marketing and Driver Operations Manager each had a stake in a different promise. Agreeing the three numbers above kept those interests pointed the same way.</p></div>
+</div>
+<figure class="cs-fig">
+  <img src="../assets/img/cs/volta-apps/process.jpg" alt="The five phases as applied on this project." loading="lazy" decoding="async">
+  <figcaption>The five phases as applied on this project.</figcaption>
+</figure>
+<ol class="phases">
+  <li class="phase"><b>Empathise</b><span>25 driver interviews on the road; 50 consumer surveys.</span></li>
+  <li class="phase"><b>Define</b><span>Findings sorted into driver, consumer and shared problems.</span></li>
+  <li class="phase"><b>Ideate</b><span>Cross-functional sessions on pickup precision and SOS.</span></li>
+  <li class="phase"><b>Prototype</b><span>Rapid concepts, then high fidelity for both apps.</span></li>
+  <li class="phase"><b>Test</b><span>Moderated, unmoderated and simulated-emergency rounds.</span></li>
+</ol>
+</section>
+<section class="cs-sec" id="sec-research" aria-labelledby="h-research">
+  <p class="cs-sec__k">05 · Research</p>
+  <h2 class="cs-sec__t" id="h-research">I went out to where the drivers were</h2>
+<div class="cs-two">
+<p class="cs-p">Auto, bike and cab drivers don't fill in surveys between fares. The interviews happened outdoors, at stands and junctions across Hyderabad.</p>
+<p class="cs-p">A mixed-methods approach gave both the texture and the volume: qualitative work with drivers where the problems actually occur, quantitative work with consumers where the sample needed to be wide enough to trust.</p>
+<ul class="kpis">
+  <li class="kpi"><b>25</b><span>in-person driver interviews on navigation, pickup points, and how zero commission lands</span></li>
+  <li class="kpi"><b>50</b><span>consumer survey responses on ETA satisfaction, wait times and safety features</span></li>
+</ul>
+<div class="note note--move">
+  <p class="note__t">Also run</p>
+  <p>Usability testing on the existing app to locate friction in the key flows, and behavioural analysis of app usage data to find patterns in driver activity and consumer cancellations.</p>
+</div>
+</div>
+<div class="cs-cards">
+  <div class="cs-card"><h3>Uber</h3><p>Strong safety features (ride tracking, emergency button) but higher commission for drivers.</p></div>
+  <div class="cs-card"><h3>Rapido</h3><p>Fast and affordable over short distances; thin on long-distance and parcel delivery.</p></div>
+  <div class="cs-card"><h3>Ola</h3><p>Wide vehicle choice and strong local presence, but driver earnings are a known complaint.</p></div>
+  <div class="cs-card"><h3>What that told us</h3><p>Safety is table stakes, so ours had to be findable, not merely present. Driver earnings is where competitors are weakest and where Volta's model already wins. The design job was to make that advantage visible.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-found" aria-labelledby="h-found">
+  <p class="cs-sec__k">06 · What we found</p>
+  <h2 class="cs-sec__t" id="h-found">The same thirty seconds, from three directions</h2>
+<div class="cs-lists">
+  <div><h3>Drivers</h3><ul><li>No clear instructions for the pickup location</li><li>Navigation breaks down in dense urban areas</li><li>Long waits at pickup, unpaid</li><li>Strong appreciation for zero commission and instant earnings</li></ul></div>
+  <div><h3>Consumers</h3><ul><li>Inaccurate ETAs causing missed appointments</li><li>Anxiety about where the driver is and when they’ll arrive</li><li>A want for more transparent communication</li><li>Positive view of SOS and the ₹10 lakh cover</li></ul></div>
+  <div><h3>Both sides</h3><ul><li>No coherent way to manage parcel deliveries in the current app</li><li>SOS was valued but not discoverable: the feature people named as reassuring was one most couldn’t locate under pressure</li></ul></div>
+</div>
+<div class="band">
+  <p class="band__t">The finding that changed the most</p>
+  <p class="band__q">A safety control nobody can find is not a safety control. Users rated SOS highly when asked and then failed to reach it in a simulated emergency.</p>
+  <p class="band__why"><b>The finding that was easiest to act on</b>Drivers didn’t need better maps. They needed the pin to mean something precise: a specific, buildable change rather than a vague request to “improve navigation”.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-decisions" aria-labelledby="h-decisions">
+  <p class="cs-sec__k">07 · Key design decisions</p>
+  <h2 class="cs-sec__t" id="h-decisions">Five decisions, each tied to a finding</h2>
+<div class="cs-two">
+<p class="cs-p">Ideation ran as brainstorming sessions with engineering and product, then rapid prototyping of competing concepts, then iteration against feedback and technical reality.</p>
+
+</div>
+<div class="cs-cards">
+  <div class="cs-card"><h3>The decision I’d defend hardest</h3><p>What3Words over “better maps”. It was the more expensive option and added a third-party dependency, but a dropped pin in a dense Hyderabad neighbourhood is ambiguous by nature. Testing later showed drivers locating pickups 30% faster.</p></div>
+  <div class="cs-card"><h3>What I’d flag honestly</h3><p>What3Words only helps if riders use it. The address field accepts both, with the three-word form offered rather than required: adoption over elegance.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-tradeoffs" aria-labelledby="h-tradeoffs">
+  <p class="cs-sec__k">08 · Trade-offs</p>
+  <h2 class="cs-sec__t" id="h-tradeoffs">What each decision cost</h2>
+<p class="cs-p">Every decision in the previous section had a price. These are the four I would defend in a design review, with the cost stated rather than left out.</p>
+<div class="judge">
+  <article class="judge__item">
+    <h3 class="judge__hd">What3Words over “better maps”</h3>
+    <dl class="judge__grid">
+      <div class="judge__cell"><dt>The decision</dt><dd>Chose a three-word address identifying a three-metre square, so a driver gets a doorway rather than a street.</dd></div>
+      <div class="judge__cell judge__cell--cost"><dt>What it cost</dt><dd>Integration cost, and a third-party dependency sitting in the critical path of every pickup.</dd></div>
+      <div class="judge__cell judge__cell--why"><dt>Why I'd defend it</dt><dd>A dropped pin in a dense Hyderabad neighbourhood is ambiguous by nature, and no amount of map polish fixes an imprecise input. The choice was to pay to remove the root cause rather than decorate it. Drivers located pickups 30% faster.</dd></div>
+    </dl>
+  </article>
+  <article class="judge__item">
+    <h3 class="judge__hd">Three words offered, never required</h3>
+    <dl class="judge__grid">
+      <div class="judge__cell"><dt>The decision</dt><dd>Chose an address field that accepts a conventional address or the three-word form.</dd></div>
+      <div class="judge__cell judge__cell--cost"><dt>What it cost</dt><dd>The precision only arrives when riders opt into it, so the benefit is uneven and the integration is paid for either way.</dd></div>
+      <div class="judge__cell judge__cell--why"><dt>Why I'd defend it</dt><dd>Requiring it would have put a learning curve between a rider and a cab. Adoption beat elegance: a feature some people use is worth more than a correct one that costs bookings.</dd></div>
+    </dl>
+  </article>
+  <article class="judge__item">
+    <h3 class="judge__hd">An SOS button that covers the map</h3>
+    <dl class="judge__grid">
+      <div class="judge__cell"><dt>The decision</dt><dd>Chose a persistent, draggable control in a red used nowhere else in either app.</dd></div>
+      <div class="judge__cell judge__cell--cost"><dt>What it cost</dt><dd>It obstructs map content and breaks an otherwise clean surface.</dd></div>
+      <div class="judge__cell judge__cell--why"><dt>Why I'd defend it</dt><dd>Staged emergencies showed a fixed position testing worse, for a reason no survey surfaced: the user’s thumb was not there. For a control used under stress, obstruction is the right price, and the drag gesture hands the map back.</dd></div>
+    </dl>
+  </article>
+  <article class="judge__item">
+    <h3 class="judge__hd">A driver home screen with almost nothing on it</h3>
+    <dl class="judge__grid">
+      <div class="judge__cell"><dt>The decision</dt><dd>Chose map, duty state and the day’s numbers. Everything else behind the menu.</dd></div>
+      <div class="judge__cell judge__cell--cost"><dt>What it cost</dt><dd>Tasks a driver does while stopped now take an extra tap.</dd></div>
+      <div class="judge__cell judge__cell--why"><dt>Why I'd defend it</dt><dd>The screen is read at a traffic light far more often than it is studied at rest. Optimising for the harder context and accepting friction in the easier one is the right direction for a work tool.</dd></div>
+    </dl>
+  </article>
+</div>
+</section>
+<section class="cs-sec" id="sec-ia" aria-labelledby="h-ia">
+  <p class="cs-sec__k">09 · Information architecture</p>
+  <h2 class="cs-sec__t" id="h-ia">The rider’s path and the driver’s path</h2>
+<p class="cs-p">Mapping the whole flow before drawing any screen made the dependencies visible: which states the app can be in, where a ride can fail, and where the rider is most likely to abandon.</p>
+<figure class="cs-fig">
+  <img src="../assets/img/cs/volta-apps/ia-consumer.jpg" alt="The consumer app's full flow, from first open through booking, the live ride, and completion." loading="lazy" decoding="async">
+  <figcaption>The consumer app's full flow, from first open through booking, the live ride, and completion.</figcaption>
+</figure>
+<div class="cs-cards">
+  <div class="cs-card"><h3>What this surfaced</h3><p>The live-ride state carries the most anxiety and the least information. That is where the ETA and OTP iteration later concentrated.</p></div>
+  <div class="cs-card"><h3>Three services, one entry</h3><p>Ride, Parcel and Bus share a single home screen, so the parcel opportunity is reachable without a separate app or a buried menu.</p></div>
+</div>
+<p class="cs-p">The driver app is a work tool, not a consumer app. The flow is shaped around a shift rather than a session: sign on, take trips, see what you’ve made, sign off.</p>
+<figure class="cs-fig">
+  <img src="../assets/img/cs/volta-apps/ia-driver.jpg" alt="The driver app's flow: onboarding and document verification, going on duty, running trips, and earnings." loading="lazy" decoding="async">
+  <figcaption>The driver app's flow: onboarding and document verification, going on duty, running trips, and earnings.</figcaption>
+</figure>
+<div class="note note--dark">
+  <p class="note__t">The design rule I set</p>
+  <p>If a driver can’t read it at a glance at a traffic light, it doesn’t belong on the working screen. Everything else moves behind the menu.</p>
+</div>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Onboarding</h3><p>Document upload and verification is the first thing a new driver meets, and the point where they’re most likely to give up.</p></div>
+  <div class="cs-card"><h3>On duty</h3><p>The working state. Must be glanceable, one-handed, and honest about earnings so far.</p></div>
+  <div class="cs-card"><h3>Off shift</h3><p>Earnings history and document status live here, where a driver has both hands and attention to spare.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-wire" aria-labelledby="h-wire">
+  <p class="cs-sec__k">10 · Wireframes</p>
+  <h2 class="cs-sec__t" id="h-wire">Structure first, in grey</h2>
+<p class="cs-p">Wireframes for both apps were resolved before any colour or brand was applied, so layout and hierarchy could be argued on their own terms, and so engineering could start reading the flows early.</p>
+<div class="cs-figs">
+  <figure class="cs-fig">
+    <img src="../assets/img/cs/volta-apps/wf-consumer.jpg" alt="Consumer wireframes." loading="lazy" decoding="async">
+    <figcaption>Consumer wireframes.</figcaption>
+  </figure>
+  <figure class="cs-fig">
+    <img src="../assets/img/cs/volta-apps/wf-driver.jpg" alt="Driver wireframes." loading="lazy" decoding="async">
+    <figcaption>Driver wireframes.</figcaption>
+  </figure>
+</div>
+<div class="cs-cards">
+  <div class="cs-card"><h3>Why grey for this long</h3><p>With two apps sharing one system, colour hides structural problems. Keeping the wireframes unstyled meant disagreements stayed about hierarchy rather than hue.</p></div>
+  <div class="cs-card"><h3>What changed at this stage</h3><p>The driver home screen lost most of its controls. Everything that wasn’t needed while moving went behind the menu, leaving the map, duty state and the trip.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-iter" aria-labelledby="h-iter">
+  <p class="cs-sec__k">11 · Iterations</p>
+  <h2 class="cs-sec__t" id="h-iter">Four rounds, each against a finding</h2>
+<article class="iter">
+  <div class="iter__hd"><p class="iter__k">Iteration 01 · Consumer</p><h3>Making emergency access visible</h3></div>
+  <dl class="iter__body">
+    <div class="iter__cell"><dt>The problem</dt><dd>Research found SOS was the feature riders named as most reassuring, and one they could not locate when it mattered. It was present, but it read as part of the furniture.</dd></div>
+    <div class="iter__cell"><dt>What I changed</dt><dd>Converted it into a floating action button in a far more prominent position, in a red that appears nowhere else in the app, and made it draggable so the rider can place it where their thumb naturally sits.</dd></div>
+    <div class="iter__cell"><dt>Why draggable</dt><dd>A fixed position is a compromise that suits nobody. Phone sizes and grips vary, and in a genuine emergency the control has to be where the hand already is.</dd></div>
+  </dl>
+  <figure><img src="../assets/img/cs/volta-apps/it1.jpg" alt="Making emergency access visible" loading="lazy" decoding="async"></figure>
+</article>
+<article class="iter">
+  <div class="iter__hd"><p class="iter__k">Iteration 02 · Consumer</p><h3>Giving the ride its hierarchy back</h3></div>
+  <dl class="iter__body">
+    <div class="iter__cell"><dt>The problem</dt><dd>ETA updates were barely noticeable, so riders couldn’t track progress with any confidence. The OTP sat in a small outlined box competing with two addresses and a cancel link.</dd></div>
+    <div class="iter__cell"><dt>What I changed</dt><dd>Raised the visibility and update frequency of the ETA, drew the route on the map with a live distance marker, and gave the countdown a solid block of its own. The OTP became four large digit cells that can be read at arm’s length.</dd></div>
+    <div class="iter__cell"><dt>The principle</dt><dd>Anxiety is an information problem. The rider is asking where the car is and when it gets here.</dd></div>
+  </dl>
+  <figure><img src="../assets/img/cs/volta-apps/it2.jpg" alt="Giving the ride its hierarchy back" loading="lazy" decoding="async"></figure>
+</article>
+<article class="iter">
+  <div class="iter__hd"><p class="iter__k">Iteration 03 · Driver</p><h3>Making the driver’s day goal-oriented</h3></div>
+  <dl class="iter__body">
+    <div class="iter__cell"><dt>The problem</dt><dd>The old header carried a toggle and a filter icon and told the driver nothing. To see earnings, a driver had to leave the working screen.</dd></div>
+    <div class="iter__cell"><dt>What I changed</dt><dd>Added Quick Stats: today’s earnings, distance travelled, and trips completed out of trips assigned. The duty toggle became an explicit ON-DUTY state.</dd></div>
+    <div class="iter__cell"><dt>Why trips out of assigned</dt><dd>A bare count says how much work was done. A count against a target says how the day is going, which is the question drivers were actually asking.</dd></div>
+  </dl>
+  <figure><img src="../assets/img/cs/volta-apps/it3.jpg" alt="Making the driver’s day goal-oriented" loading="lazy" decoding="async"></figure>
+</article>
+<article class="iter">
+  <div class="iter__hd"><p class="iter__k">Iteration 04 · Driver</p><h3>Letting drivers see where they stand</h3></div>
+  <dl class="iter__body">
+    <div class="iter__cell"><dt>The problem</dt><dd>Drivers wanted to see their uploaded documents and track verification. The old screen was four identical rows with chevrons; it could not tell you whether you had been approved, rejected, or forgotten.</dd></div>
+    <div class="iter__cell"><dt>What I changed</dt><dd>A clear document status section: approved, pending, or needs attention, each with a description of what’s wanted and why.</dd></div>
+    <div class="iter__cell"><dt>The small thing that matters</dt><dd>Status is carried by colour and symbol (a tick, an exclamation, a cross) so it survives a glance, a cracked screen, and colour-blindness.</dd></div>
+  </dl>
+  <figure><img src="../assets/img/cs/volta-apps/it4.jpg" alt="Letting drivers see where they stand" loading="lazy" decoding="async"></figure>
+</article>
+</section>
+<section class="cs-sec" id="sec-test" aria-labelledby="h-test">
+  <p class="cs-sec__k">12 · Prototype and testing</p>
+  <h2 class="cs-sec__t" id="h-test">Tested three ways, including one we had to stage</h2>
+<div class="cs-two">
+<p class="cs-p">High-fidelity prototypes carried both usability testing and stakeholder presentations, with particular attention to whether SOS held up under pressure.</p>
+
+<figure class="cs-fig">
+  <img src="../assets/img/cs/volta-apps/prototype.jpg" alt="High-fidelity prototype used for testing and stakeholder review." loading="lazy" decoding="async">
+  <figcaption>High-fidelity prototype used for testing and stakeholder review.</figcaption>
+</figure>
+</div>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Why we staged emergencies</h3><p>You cannot validate a panic button by asking people whether they like it. The only honest test is whether it gets pressed, quickly, by someone not thinking about the interface.</p></div>
+  <div class="cs-card"><h3>Who we tested with</h3><p>24 drivers in person on the pickup flow and SOS reachability, and 42 consumers remotely on tracking, ETA and SOS.</p></div>
+  <div class="cs-card"><h3>What testing changed</h3><p>The staged emergencies justified the draggable SOS button. A fixed position tested worse for exactly the reason users couldn’t articulate in a survey: their thumb wasn’t there.</p></div>
+</div>
+<table class="cs-table">
+  <thead><tr><th scope="col">What testing returned</th><th scope="col">Result</th></tr></thead>
+  <tbody>
+    <tr><td>Pickup location</td><td>Drivers 30% faster to locate</td></tr>
+    <tr><td>ETA accuracy</td><td>25% better consumer satisfaction</td></tr>
+    <tr><td>SOS</td><td>Reached in 100% of simulated emergencies, ~1 min response</td></tr>
+    <tr><td>Earnings clarity</td><td>90% of drivers found it clear and motivating</td></tr>
+    <tr><td>Perceived safety</td><td>85% of consumers felt more secure</td></tr>
+  </tbody>
+</table>
+</section>
+<section class="cs-sec" id="sec-system" aria-labelledby="h-system">
+  <p class="cs-sec__k">13 · The system</p>
+  <h2 class="cs-sec__t" id="h-system">One system, two apps</h2>
+<p class="cs-p">Two apps, one team, with Parcel and Bus still to come. That only works if the apps share a system, so a new service can land without a redesign, and a safety control cannot drift out of place between releases.</p>
+<div class="cs-lists">
+  <div><h3>Shared across both apps</h3><ul><li>One component set, one spacing scale, one type ramp</li><li>A single red, reserved for SOS and used for nothing else</li><li>Status carried by colour and symbol: tick, exclamation, cross</li><li>Shared controls in the same position on every screen that shows them</li></ul></div>
+  <div><h3>Where they deliberately diverge</h3><ul><li>Driver side: denser type, larger touch targets, less white space</li><li>Consumer side: more air, longer labels, room to read</li><li>A deeper blue chrome on the driver app, so the working state separates from a bright map seen through a windscreen</li><li>Driver screens assume motion; consumer screens assume attention</li></ul></div>
+  <div><h3>The rules that kept it honest</h3><ul><li>If a driver cannot read it at a glance at a traffic light, it does not belong on the working screen</li><li>Never carry meaning in colour alone: it has to survive a cracked screen and colour-blindness</li><li>A safety control is never found twice: same place, same colour, every time</li><li>New services extend the home screen rather than earning a separate app</li></ul></div>
+</div>
+<div class="band">
+  <p class="band__t">Why a system, and not just two sets of screens</p>
+  <p class="band__q">Parcel was the commercial reason this project existed: off-peak hours that pay drivers for time they are already giving. A second service that needs its own app, or its own visual language, is a service that arrives late and gets downloaded by nobody. Building Ride, Parcel and Bus onto one home screen made the next service a layout problem instead of a project.</p>
+  <p class="band__why"><b>What the system had to absorb</b>Two platforms, two audiences with opposite needs, four brand promises that had to stay legible, and a safety control that must behave identically whichever app you are holding when something goes wrong. The divergences are deliberate and bounded. Everything not on that short list is shared, which is what makes the two apps feel like one product rather than two projects that happen to share a logo.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-final" aria-labelledby="h-final">
+  <p class="cs-sec__k">14 · Final design</p>
+  <h2 class="cs-sec__t" id="h-final">The rider’s app and the driver’s app</h2>
+<figure class="cs-fig">
+  <img src="../assets/img/cs/volta-apps/final-consumer.jpg" alt="Consumer app: home with Ride, Parcel and Bus, live tracking with OTP and route, fare breakdown, coupons, saved places and rating." loading="lazy" decoding="async">
+  <figcaption>Consumer app: home with Ride, Parcel and Bus, live tracking with OTP and route, fare breakdown, coupons, saved places and rating.</figcaption>
+</figure>
+<div class="cs-cards">
+  <div class="cs-card"><h3>Carried through every screen</h3><p>SOS sits in the same place, in the same red, on every screen where a rider could need it, so it never has to be found twice.</p></div>
+  <div class="cs-card"><h3>Parcel, in the same place</h3><p>The off-peak revenue opportunity lives beside Ride rather than behind a separate download: the cheapest possible route to adoption.</p></div>
+</div>
+<figure class="cs-fig">
+  <img src="../assets/img/cs/volta-apps/final-driver.jpg" alt="Driver app: on-duty home with quick stats, trip requests, navigation to pickup, earnings and document verification." loading="lazy" decoding="async">
+  <figcaption>Driver app: on-duty home with quick stats, trip requests, navigation to pickup, earnings and document verification.</figcaption>
+</figure>
+<div class="cs-cards">
+  <div class="cs-card"><h3>One system, two audiences</h3><p>Both apps share components, spacing and the same red for SOS, diverging where context demands it: denser type and larger targets for drivers, more white space for consumers.</p></div>
+  <div class="cs-card"><h3>Darker chrome, deliberately</h3><p>The driver header is a deeper shade than the consumer app’s, separating the working state from the map in bright daylight, through a windscreen.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-impact" aria-labelledby="h-impact">
+  <p class="cs-sec__k">15 · Impact and reflection</p>
+  <h2 class="cs-sec__t" id="h-impact">What shipped, and what I took from it</h2>
+<ul class="kpis">
+  <li class="kpi"><b>21%</b><span>increase in user satisfaction after release, alongside higher overall engagement</span></li>
+</ul>
+<div class="cs-two">
+<p class="cs-p">The new version made the app easier to use and more reliable for both drivers and consumers: people found what they needed faster and understood it more clearly.</p>
+<p class="cs-p">Working at Volta taught me how much rests on clear design and open communication, and how small changes in presentation alter whether people use and trust something.</p>
+<div class="note note--move">
+  <p class="note__t">On working across functions</p>
+  <p>The What3Words decision survived because engineering was in the room when the driver interviews were discussed, not because it was argued for afterwards.</p>
+</div>
+</div>
+<div class="cs-cards">
+  <div class="cs-card"><h3>What I’d do differently</h3><p>Capture baselines before the first prototype. The improvements were measured in testing, but a recorded starting point would let me state them with more precision.</p></div>
+</div>
+<div class="note note--line">
+  <p class="note__t">The lesson I’d carry forward</p>
+  <p>A feature users say they value is not the same as a feature they can reach. Stated preference and observed behaviour are different measurements, and only one of them is worth designing against.</p>
+</div>
+</section>
+    <div class="cs-foot">
+      <p class="cs-foot__note">Volta · Driver &amp; Consumer Apps · Your Volta Services, Hyderabad · 2025.</p>
+<div class="cs-next">
+  <div><span class="cs-next__f">Back</span><a class="cs-next__t" href="../index.html#work">All work</a></div>
+  <div style="text-align:right"><span class="cs-next__f">Next</span><a class="cs-next__t" href="voltastic-intercity-bus.html">Intercity bus ticketing</a></div>
+</div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <p class="hero__eyebrow">Open to senior product &amp; design-system roles</p>
+    <p class="foot__big">Let's make something people love using.</p>
+    <a class="foot__mail" href="mailto:giribenna@gmail.com">giribenna@gmail.com</a>
+    <p style="margin-top:var(--sp-3)"><button class="copybtn" id="copymail" type="button" data-mail="giribenna@gmail.com">Copy email</button></p>
+    <div class="foot__row">
+      <p>Based in Hyderabad, India · © 2026 Girish Benna</p>
+      <nav class="foot__links" aria-label="Elsewhere">
+        <a href="https://www.linkedin.com/in/girish-benna-27962329/" rel="noopener">LinkedIn</a>
+        <a href="https://www.behance.net/girishbenna" rel="noopener">Behance</a>
+        <a href="https://github.com/giribenna" rel="noopener">GitHub</a>
+        <a href="../Girish-Benna-Resume.pdf">Résumé</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

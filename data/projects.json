@@ -1,0 +1,141 @@
+[
+ {
+  "f": 0,
+  "t": "Volta driver and rider experience",
+  "y": "Volta",
+  "role": "Senior UX/UI designer",
+  "team": "Product owner, lead and junior designer, engineering",
+  "dur": "2025 · iOS and Android",
+  "kind": "flow",
+  "rich": "apps",
+  "sum": "End-to-end consumer and driver apps for ride hailing and parcel delivery, aimed at cutting driver time to pickup and making ETAs trustworthy for riders.",
+  "ch": "Drivers lost time and earnings finding unclear pickup points in dense city streets, while riders faced long waits, unreliable ETAs and a hard-to-find SOS feature.",
+  "st": [
+   "Ran outdoor interviews with 25 auto, bike and cab drivers in Hyderabad, plus rider surveys",
+   "Benchmarked Uber, Rapido and Ola to find where zero commission could stand out",
+   "Added what3words pickup points, live ETA and driver tracking",
+   "Moved SOS into a draggable floating button and tested it in simulated emergencies"
+  ],
+  "out": [
+   "Drivers found pickup locations 30% faster in testing",
+   "Satisfaction with ETA accuracy rose 25% with real-time updates",
+   "User satisfaction up 21% after release"
+  ]
+ },
+ {
+  "f": 0,
+  "t": "Intercity bus ticketing",
+  "y": "Volta",
+  "role": "Senior UX/UI designer",
+  "team": "Volta product team",
+  "dur": "Jun 2025 · Mobile",
+  "kind": "tokens",
+  "rich": "bus",
+  "sum": "A bus booking module inside the Volta app that takes travellers from search to boarding in one predictable, transparent flow.",
+  "ch": "Intercity travellers jump between platforms, deal with unclear boarding points and hidden costs, and get anxious about seat maps and refunds.",
+  "st": [
+   "Studied 20+ rider feedback threads to find intercity concerns",
+   "Framed three goals: clarity, trust and control",
+   "Wireframed the eight-step flow from search to ticket",
+   "Validated high-fidelity prototypes with 8 users in Hyderabad and Vizag"
+  ],
+  "out": [
+   "71% found the single-column bus list more scannable",
+   "Defaulting to wallet made checkout 1.3x faster",
+   "SOS, map links and seat colours raised trust at key moments"
+  ]
+ },
+ {
+  "f": 1,
+  "t": "Volta Central Dashboard",
+  "y": "Volta",
+  "role": "Product designer, 1 of 2",
+  "team": "Two-person design team, PMs, engineers",
+  "dur": "2025 · Internal web app",
+  "kind": "table",
+  "rich": 1,
+  "sum": "Rebuilt the dashboard that runs Volta: seven modular workspaces replacing a stack of disconnected tools for drivers, tenants, trips and service areas.",
+  "ch": "Operations teams entered the same data twice, phoned drivers for locations and waited on engineering to open a new country.",
+  "st": [
+   "Broke a sprawling requirements doc into task-based chunks",
+   "Grouped them into seven modules, one per operational job",
+   "Built on Material UI with shared patterns",
+   "Validated with internal admins and support teams"
+  ],
+  "out": [
+   "Driver onboarding 40% faster",
+   "Live tracking accuracy up 70%",
+   "Tenant setup 35% faster"
+  ]
+ },
+ {
+  "f": 1,
+  "t": "First mile to last mile",
+  "y": "Volta",
+  "role": "Senior UX/UI designer",
+  "team": "Internal project",
+  "dur": "Feb 2025 · Concept",
+  "kind": "motion",
+  "rich": "fmlm",
+  "sum": "A concept for booking the cab to the metro, the train and the cab after it as one journey, paid for once, starting with Hyderabad Metro.",
+  "ch": "Commuters juggle three apps and three payments with nobody responsible for the join, while drivers sit idle between trips.",
+  "st": [
+   "Stood at three metro stations to see what happens after the platform",
+   "Mapped competitors and found nobody schedules the last cab against the train",
+   "Sketched the journey on a whiteboard, then a storyboard",
+   "Designed a six-step multimodal booking flow"
+  ],
+  "out": [
+   "One booking for first mile, metro and last mile",
+   "Last-mile cab timed to the train arrival",
+   "Metro added as a service inside the Volta app"
+  ]
+ },
+ {
+  "f": 2,
+  "t": "New hire onboarding",
+  "y": "Design assessment",
+  "role": "Senior UX/UI designer",
+  "team": "Solo",
+  "dur": "Oct 2023 · Web app",
+  "kind": "components",
+  "rich": "nho",
+  "sum": "A one-stop web app that guides newly hired employees through every preboarding and onboarding step.",
+  "ch": "New joiners chased HR and dug through emails to find out what to do next, with no clear picture of their progress.",
+  "st": [
+   "Researched preboarding versus onboarding needs",
+   "Built personas and a user journey",
+   "Sketched low-fidelity wireframes",
+   "Refined into a high-fidelity dashboard"
+  ],
+  "out": [
+   "One place for every onboarding task",
+   "Clear progress for new hires and HR",
+   "Less back-and-forth email"
+  ]
+ },
+ {
+  "f": 2,
+  "soon": 1,
+  "t": "Design system governance",
+  "y": "Enterprise product org",
+  "role": "Senior UX/UI designer",
+  "team": "Design system team",
+  "dur": "Oct 2026 · In progress",
+  "kind": "a11y",
+  "rich": "dsg",
+  "sum": "A component library documented in Figma, Storybook and Zeroheight had drifted apart. I audited the gap and rebuilt the documentation so it stops reopening.",
+  "ch": "Designers, engineers and readers each trusted a different source, and the three no longer agreed as a stable release approached.",
+  "st": [
+   "Ran a three-way audit with a second designer, one row per divergence",
+   "Turned the audit into a spec for what a component page should contain",
+   "Built the new documentation once, on the button, for approval",
+   "Proposed a token pipeline from Figma that raises pull requests"
+  ],
+  "out": [
+   "Audit complete and shared for review",
+   "Button documentation page built as the template",
+   "Work in progress, so no outcome numbers yet"
+  ]
+ }
+]

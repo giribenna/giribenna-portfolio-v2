@@ -1,0 +1,79 @@
+[
+ {
+  "n": "DesignGuard",
+  "shot": "gh/designguard.jpg",
+  "repo": "designguard-ai-public",
+  "lang": "TypeScript",
+  "lc": "#3178c6",
+  "up": "2026-12-06",
+  "kind": "audit",
+  "c": [
+   "#1f6f5c",
+   "#9fe0c4"
+  ],
+  "d": "An offline design audit and comparison app that runs entirely in the browser. WCAG 2.2 and heuristic checks, before/after diffs and usability-risk scores.",
+  "tags": [
+   "Accessibility",
+   "Design QA",
+   "Offline"
+  ]
+ },
+ {
+  "n": "Twinly",
+  "shot": "gh/twinly.jpg",
+  "repo": "twinly",
+  "live": "https://giribenna.github.io/twinly/",
+  "lang": "JavaScript",
+  "lc": "#f1e05a",
+  "up": "2026-12-14",
+  "kind": "photos",
+  "c": [
+   "#6a3fc8",
+   "#f3b8ff"
+  ],
+  "d": "Finds duplicate and look-alike photos, sorts them into categories on-device and gathers everything into one tidy library. Nothing leaves your computer.",
+  "tags": [
+   "Desktop app",
+   "On-device AI",
+   "Privacy"
+  ]
+ },
+ {
+  "n": "India Through Time",
+  "shot": "gh/india.jpg",
+  "repo": "India-Pre-Post-Independence",
+  "lang": "HTML",
+  "lc": "#e34c26",
+  "up": "2026-12-02",
+  "kind": "map",
+  "c": [
+   "#b8541e",
+   "#ffd08a"
+  ],
+  "d": "An interactive map of India from 1600 to 2026. Drag the timeline to watch empires, provinces and states redraw; tap any area for its story.",
+  "tags": [
+   "Data story",
+   "Maps",
+   "Timeline"
+  ]
+ },
+ {
+  "n": "Stickman vs Figma",
+  "shot": "gh/stickman.jpg",
+  "repo": "stickman-vs-figma",
+  "lang": "HTML",
+  "lc": "#e34c26",
+  "up": "2026-12-04",
+  "kind": "game",
+  "c": [
+   "#1c1c28",
+   "#ff5f57"
+  ],
+  "d": "A browser game where a stick figure with a jetpack wrecks a Figma file made of breakable panels, while rogue cursors and comment pins fight back.",
+  "tags": [
+   "Game",
+   "Canvas",
+   "Synth audio"
+  ]
+ }
+]

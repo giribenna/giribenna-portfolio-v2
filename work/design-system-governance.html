@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the design system disagrees with itself — Girish Benna</title>
+<meta name="description" content="A component library documented in three places had drifted apart. Auditing the gap, then rebuilding the documentation so it stops reopening.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="When the design system disagrees with itself — Girish Benna">
+<meta property="og:description" content="A component library documented in three places had drifted apart. Auditing the gap, then rebuilding the documentation so it stops reopening.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131310" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/case.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="nav__brand" href="../index.html">Girish <span>Benna</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../Girish-Benna-Resume.pdf">Résumé</a>
+    </nav>
+    <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="navpanel" aria-label="Open menu">
+      <svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="themer" id="themer" type="button" aria-label="Switch colour theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <a class="btn nav__cta" href="mailto:giribenna@gmail.com">Let's talk</a>
+  </div>
+  <div class="nav__panel" id="navpanel" data-open="false">
+    <div class="wrap">
+      <ul>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#lab">Lab</a></li>
+        <li><a href="../Girish-Benna-Resume.pdf">R&eacute;sum&eacute;</a></li>
+        <li><a href="mailto:giribenna@gmail.com">Let's talk</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="cs-head">
+  <div class="wrap">
+    <p class="cs-kick">Design system governance</p>
+    <h1 class="cs-title">When the design system disagrees with itself</h1>
+    <p class="cs-lede">A component library documented in three places had drifted apart. Auditing the gap, then rebuilding the documentation so it stops reopening.</p>
+    <div class="cs-tags"><span class="tag">Design system audit</span><span class="tag">Documentation</span><span class="tag">Design tokens</span><span class="tag">Governance</span></div>
+    <dl class="cs-meta">
+      <div><dt>Client</dt><dd><b>Enterprise product org</b><span>Anonymised</span></dd></div>
+      <div><dt>Timeline</dt><dd><b>Oct 2026 – present</b><span>In progress</span></dd></div>
+      <div><dt>My role</dt><dd><b>Senior UX/UI Designer</b><span>Audit → documentation</span></dd></div>
+    </dl>
+
+  </div>
+</section>
+<div class="wrap cs-body">
+<nav class="toc" aria-label="Contents">
+  <p class="toc__t">Contents</p>
+  <ol>
+    <li><a href="#sec-glance">At a glance</a></li>
+    <li><a href="#sec-problem">The problem</a></li>
+    <li><a href="#sec-work">The work</a></li>
+    <li><a href="#sec-method">The audit</a></li>
+    <li><a href="#sec-output">Audit output</a></li>
+    <li><a href="#sec-docs">Documentation</a></li>
+    <li><a href="#sec-library">Library and migration</a></li>
+    <li><a href="#sec-judge">Judgement calls</a></li>
+    <li><a href="#sec-skeleton">An open decision</a></li>
+    <li><a href="#sec-tokens">Tokens</a></li>
+    <li><a href="#sec-degraded">Degraded experience</a></li>
+    <li><a href="#sec-automate">Automating governance</a></li>
+    <li><a href="#sec-stands">Where it stands</a></li>
+  </ol>
+</nav>
+  <div>
+<section class="cs-sec" id="sec-glance" aria-labelledby="h-glance">
+  <p class="cs-sec__k">01 · At a glance</p>
+  <h2 class="cs-sec__t" id="h-glance">A design system is only as good as its weakest source of truth</h2>
+<div class="cs-two">
+<p class="cs-p">The same component existed in three places: the Figma library, the built components in Storybook, and the public documentation site. Recent improvements had landed in some and not others, so the three no longer agreed.</p>
+<p class="cs-p">That is an ordinary failure mode and a corrosive one. A designer specifies from Figma, an engineer builds from Storybook, and a reader checks the documentation site, and all three can be acting correctly while producing three different buttons. With a stable release approaching, the gap had to be measured before it could be closed.</p>
+<div class="note note--move">
+  <p class="note__t">What I’m doing about it</p>
+  <p>Audit all three sources against each other, then rebuild the documentation structure one component at a time, starting with the button as the template.</p>
+</div>
+</div>
+<div class="cs-cards">
+  <div class="cs-card"><h3>My role</h3><p>Senior UX/UI Designer on the design system team. I ran the three-way audit with a second designer and designed the new documentation structure.</p></div>
+  <div class="cs-card"><h3>Who else</h3><p>A design system lead who approves structural changes, a design manager who reviews documentation, and the engineers who consume the tokens and components.</p></div>
+  <div class="cs-card"><h3>Status</h3><p>Audit complete and documented. The button documentation page is built and awaiting approval before the pattern rolls out to the remaining components.</p></div>
+  <div class="cs-card"><h3>What this page does not claim</h3><p>No outcome metrics. The work is mid-flight and several decisions are still open. Where something is unresolved, this case study says so.</p></div>
+</div>
+<div class="note note--dark">
+  <p class="note__t">Why a senior designer owns this rather than a writer</p>
+  <p>The audit is not a proofreading pass. Deciding that a measurement “does not match the context” requires knowing which of the three sources should win, and that is a design judgement about intent, not a diff. The same applies to deciding what a documentation page should contain at all.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-problem" aria-labelledby="h-problem">
+  <p class="cs-sec__k">02 · The problem</p>
+  <h2 class="cs-sec__t" id="h-problem">Three sources of truth, kept in step by nothing</h2>
+<div class="cs-two">
+<p class="cs-p">Each of the three has a legitimate claim to be authoritative, and each serves a different reader. Nothing in the workflow forced them to agree.</p>
+<table class="cs-table">
+  <thead><tr><th scope="col">Source</th><th scope="col">What it is for</th></tr></thead>
+  <tbody>
+    <tr><td>Figma library</td><td>What designers pull components from when they compose a screen. Changes here are immediate and invisible to everyone outside the file.</td></tr>
+    <tr><td>Storybook</td><td>The components as actually built. Closest to what a user receives, and the natural home for the new documentation sections.</td></tr>
+    <tr><td>Zeroheight</td><td>The public documentation site. The one most people will open once the stable release ships, and the furthest from where the work happens.</td></tr>
+  </tbody>
+</table>
+<div class="note note--move">
+  <p class="note__t">The trigger</p>
+  <p>A stable release was approaching. Improvements had landed unevenly across the three, so a discrepancy that had been tolerable internally was about to become the first thing an external reader saw.</p>
+</div>
+</div>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>The question the audit had to answer</h3><p>Not “are these different?” (they obviously were) but where, how badly, and which one is right. Without that, any fix is guesswork and the drift returns on the next release.</p></div>
+  <div class="cs-card"><h3>A deliberate difference, not a bug</h3><p>Storybook and the documentation site are not meant to be identical. They serve different readers at different depths. The goal was never to make three copies of one page.</p></div>
+  <div class="cs-card"><h3>Which makes it harder</h3><p>If the three were meant to be identical, this would be a sync problem with an engineering fix. Because they are not, somebody has to decide for every section which source owns it. That is the actual work.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-work" aria-labelledby="h-work">
+  <p class="cs-sec__k">03 · The work</p>
+  <h2 class="cs-sec__t" id="h-work">Four workstreams running at once</h2>
+<p class="cs-p">Design system work is rarely one project. These four are live simultaneously. The audit and the documentation are the subject of this case study; the other two set the constraints.</p>
+<ol class="cs-nums">
+  <li><h3>Design system audit</h3><p>Live, and the focus here. Compare Figma, Storybook and the documentation site component by component, and record every divergence in a form the team can work through.</p></li>
+  <li><h3>Documentation structure</h3><p>Live, and the focus here. Decide what a component page should contain, build it once on the button, and roll it out once approved.</p></li>
+  <li><h3>Degraded experience patterns</h3><p>Research in progress. What the system should do when something fails: patterns the library does not yet cover.</p></li>
+  <li><h3>Offline</h3><p>Research in progress. What the product does with no connection at all. It shares most of its reasoning with degraded experience but has its own patterns.</p></li>
+</ol>
+<div class="note note--move">
+  <p class="note__t">Why these four sit together</p>
+  <p>The first two are about the system describing itself accurately. The second two are about the system behaving well when conditions are bad. Both are governance problems: the cases nobody owns until someone writes them down, and where a design system quietly stops being trusted.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-method" aria-labelledby="h-method">
+  <p class="cs-sec__k">04 · The audit, method</p>
+  <h2 class="cs-sec__t" id="h-method">Compare everything against everything, and write it down</h2>
+<div class="cs-two">
+<p class="cs-p">With a second designer, I worked through the three sources side by side rather than checking each against an assumed master. A three-way comparison is slower, but it is the only way to catch the case where the two you trust are both wrong.</p>
+<p class="cs-p">Every divergence went into a single shared sheet, so the output is a worklist rather than an opinion: something the team can assign, argue with, and close.</p>
+
+</div>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Why a spreadsheet and not a document</h3><p>A prose write-up gets read once. A sheet with a row per divergence can be filtered, assigned and burnt down, and it survives the handover to people who were not in the audit.</p></div>
+  <div class="cs-card"><h3>Why two people, not one</h3><p>Two designers disagree about what counts as a divergence, and the disagreements are the valuable part. They are where the implicit rules of the system get stated out loud for the first time.</p></div>
+  <div class="cs-card"><h3>The limit of the method</h3><p>A manual comparison does not scale or stay current. It establishes the baseline; keeping it true needs tooling, which is why the token pipeline matters.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-output" aria-labelledby="h-output">
+  <p class="cs-sec__k">05 · The audit, output</p>
+  <h2 class="cs-sec__t" id="h-output">What came out of it</h2>
+<p class="cs-p">The sheet captures broken links, missing sections, and mismatched measurements across all three sources, for every component reviewed.</p>
+<div class="band">
+  <p class="band__t">The finding that mattered most</p>
+  <p class="band__q">Not any single divergence, but the realisation that the documentation site needed its content substantially redone rather than patched. Past a threshold, correcting gaps one at a time costs more than rebuilding to a structure that prevents them.</p>
+  <p class="band__why"><b>Which turned the audit into a design brief</b>The audit was commissioned as a measurement exercise. Its real output was a specification for what a component page should contain.</p>
+</div>
+<div class="note note--move">
+  <p class="note__t">Shared, not filed</p>
+  <p>The audit and the documentation links went to the design manager for review of the structure. An audit nobody is asked to respond to is an audit that changes nothing.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-docs" aria-labelledby="h-docs">
+  <p class="cs-sec__k">06 · Rebuilding the documentation</p>
+  <h2 class="cs-sec__t" id="h-docs">One component first, as the template for every other</h2>
+<div class="cs-two">
+<p class="cs-p">Rather than redesign the documentation for forty components and discover the structure was wrong, I built the new sections and layout once, on the button, and put it up for approval before touching anything else.</p>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Approval before rollout, deliberately</h3><p>The structure goes to the remaining components only once the lead approves the button page. Rolling out an unapproved structure across a library is how you do the work twice.</p></div>
+  <div class="cs-card"><h3>Working safely in a live library</h3><p>A hidden duplicate of the button was used while the new documentation was built, so nothing in the live library moved under anyone’s feet.</p></div>
+  <div class="cs-card"><h3>Storybook as the source</h3><p>The new sections are authored against Storybook, since it reflects what is built, while preserving the intended difference from the public site.</p></div>
+</div>
+</div>
+<div class="cs-cards">
+  <div class="cs-card"><h3>Why the button</h3><p>It has the most variants, the most consumers and the most existing documentation. A structure that survives the button will survive anything simpler, and problems show up immediately rather than three components later.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-library" aria-labelledby="h-library">
+  <p class="cs-sec__k">07 · Library and migration work</p>
+  <h2 class="cs-sec__t" id="h-library">Templates and a typography migration</h2>
+<div class="cs-cards">
+  <div class="cs-card"><h3>Figma templates</h3><p>A templates file so that new work starts from the system rather than arriving at it. Design complete; once reviewed, the whole file publishes as a library.</p></div>
+  <div class="cs-card"><h3>Typography and icon migration</h3><p>Moving typography and icons onto the current system, raised as a pull request with a visual-regression build for the lead to check before merge.</p></div>
+</div>
+<div class="cs-two">
+<div class="cs-cards">
+  <div class="cs-card"><h3>Why this is a design task</h3><p>Every place the old values don’t map cleanly onto the new scale is a place the scale is missing a step, or the usage was wrong. Both need a designer to decide, not a find-and-replace.</p></div>
+  <div class="cs-card"><h3>Why templates are governance</h3><p>Adherence is far more about what is easy at the start of a file than what is enforced at the end of one. A good template prevents the divergence an audit would otherwise catch.</p></div>
+</div>
+</div>
+<div class="cs-cards">
+  <div class="cs-card"><h3>Review as the unit of progress</h3><p>Nearly every item is gated on someone else’s review: the templates, the button page, the migration. That is correct for a shared system. Sequencing work so reviews can run in parallel matters more than working faster.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-judge" aria-labelledby="h-judge">
+  <p class="cs-sec__k">08 · Judgement calls</p>
+  <h2 class="cs-sec__t" id="h-judge">Four decisions, and what each one cost</h2>
+<p class="cs-p">None of these were obvious at the time and each gave something up. They are collected here because in design system work the reasoning transfers further than the outcome does.</p>
+<div class="judge">
+  <article class="judge__item">
+    <h3 class="judge__hd">Compared all three sources against each other</h3>
+    <dl class="judge__grid">
+      <div class="judge__cell"><dt>The decision</dt><dd>Rather than checking two against an assumed master.</dd></div>
+      <div class="judge__cell judge__cell--cost"><dt>What it cost</dt><dd>Roughly three times the reading, and a second designer’s time alongside mine.</dd></div>
+      <div class="judge__cell judge__cell--why"><dt>Why I'd defend it</dt><dd>A master comparison cannot catch the case where the source you trust is itself the wrong one, and “measurements that don’t match the context” is precisely that category.</dd></div>
+    </dl>
+  </article>
+  <article class="judge__item">
+    <h3 class="judge__hd">Recorded it as a sheet, not a report</h3>
+    <dl class="judge__grid">
+      <div class="judge__cell"><dt>The decision</dt><dd>Rather than a written audit with findings and recommendations.</dd></div>
+      <div class="judge__cell judge__cell--cost"><dt>What it cost</dt><dd>No narrative, so the argument for each finding has to be carried by the row itself.</dd></div>
+      <div class="judge__cell judge__cell--why"><dt>Why I'd defend it</dt><dd>A row per divergence can be filtered, assigned and burnt down by people who were not in the audit. A prose write-up gets read once and then stops working.</dd></div>
+    </dl>
+  </article>
+  <article class="judge__item">
+    <h3 class="judge__hd">Built the new structure on one component</h3>
+    <dl class="judge__grid">
+      <div class="judge__cell"><dt>The decision</dt><dd>Rather than designing the documentation for the whole library at once.</dd></div>
+      <div class="judge__cell judge__cell--cost"><dt>What it cost</dt><dd>The entire rollout now waits on a single approval, and that approval is not mine to give.</dd></div>
+      <div class="judge__cell judge__cell--why"><dt>Why I'd defend it</dt><dd>The button has the most variants and the most consumers. A structure that survives it survives anything simpler, and the alternative is discovering the structure is wrong on the fortieth component.</dd></div>
+    </dl>
+  </article>
+  <article class="judge__item">
+    <h3 class="judge__hd">Preserved the token output exactly</h3>
+    <dl class="judge__grid">
+      <div class="judge__cell"><dt>The decision</dt><dd>Rather than designing a better token format while replacing the tooling that produces it.</dd></div>
+      <div class="judge__cell judge__cell--cost"><dt>What it cost</dt><dd>A format I would otherwise improve stays as it is, and that improvement becomes a separate argument for later.</dd></div>
+      <div class="judge__cell judge__cell--why"><dt>Why I'd defend it</dt><dd>Changing the producer and the output together means any breakage downstream has two possible causes. Keeping the output fixed is what makes the migration shippable at all.</dd></div>
+    </dl>
+  </article>
+</div>
+</section>
+<section class="cs-sec" id="sec-skeleton" aria-labelledby="h-skeleton">
+  <p class="cs-sec__k">09 · An open decision</p>
+  <h2 class="cs-sec__t" id="h-skeleton">Skeleton: a component, or a state?</h2>
+<p class="cs-p">Loading placeholders need to exist in the system. There are two ways to add them, they are not equivalent, and the choice is not finally mine: it depends on how engineers prefer to consume it. It is unresolved, and included because the reasoning is the interesting part.</p>
+<div class="cs-cards">
+  <div class="cs-card"><h3>Option 01 · A standalone component</h3><p>A simple component applied to a single shape, using the semantic radius tokens. For: one thing to maintain, trivially composable, inherits radius decisions. Against: the loading state of a card is not the shape of a card, so people rebuild layouts by hand, inconsistently.</p></div>
+  <div class="cs-card"><h3>Option 02 · A state on existing components</h3><p>Every component knows how to render its own skeleton. For: loading appearance is correct by construction and stays correct. Against: a change to every component, and a rendering concern in components that otherwise don’t have one.</p></div>
+</div>
+<div class="band">
+  <p class="band__t">Why it is still open</p>
+  <p class="band__q">The cost lands on engineering, not design, so both approaches are being discussed with development before either is built. Choosing quickly would have been easy and worse.</p>
+  <p class="band__why"><b>Why an unresolved decision is in a case study</b>The reasoning before a choice is the part that transfers. In a design system, a choice made for the wrong reason stays expensive for years.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-tokens" aria-labelledby="h-tokens">
+  <p class="cs-sec__k">10 · Tokens</p>
+  <h2 class="cs-sec__t" id="h-tokens">Moving the tokens off a plugin without changing their output</h2>
+<div class="cs-two">
+<p class="cs-p">Design tokens were managed through Token Studio. The goal is to move away from it while preserving the existing token JSON output exactly, so nothing downstream has to change while the thing producing it does.</p>
+
+<p class="cs-p">Not yet implemented: the approach needed agreement with the design system lead before any of it was built.</p>
+</div>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Why the pull request is the point</h3><p>A token is a value hundreds of screens depend on. Making a change arrive as a diff turns the most dangerous edit in the system into the most visible one.</p></div>
+  <div class="cs-card"><h3>Preserving the output is the hard constraint</h3><p>It would be easier to design a better token format while replacing the tooling. Refusing to is what makes the migration shippable.</p></div>
+  <div class="cs-card"><h3>How this connects to the audit</h3><p>A pipeline that derives tokens from a single origin is the structural fix for a whole category of findings. Drift stops being something to catch and becomes something that cannot happen.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-degraded" aria-labelledby="h-degraded">
+  <p class="cs-sec__k">11 · Degraded experience patterns</p>
+  <h2 class="cs-sec__t" id="h-degraded">Designing for the system working badly, not for it failing</h2>
+<blockquote class="cs-quote"><p>“A degraded experience is not about preventing failures. It’s about reducing the impact of failures while keeping the primary experience available.”</p><cite>The framing this workstream starts from</cite></blockquote>
+<div class="cs-two">
+<p class="cs-p">Most component libraries cover the happy path and an error state, and nothing in between. The interesting case is where part of the page cannot load and the rest still can.</p>
+<div class="band">
+  <p class="band__t">Not</p>
+  <p class="band__q">“How do I show the error?”</p>
+  <p class="band__why"><b>Instead</b>“Can the user still achieve their main goal?”</p>
+</div>
+<div class="note note--move">
+  <p class="note__t">The fourth state</p>
+  <p>Libraries usually ship default, loading and error. Degraded is the fourth: the component works, but with less than it needs. It decides whether a bad day looks broken or merely reduced.</p>
+</div>
+</div>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Why the order of those questions decides the design</h3><p>Starting from the error produces a component that announces a failure. Starting from the goal produces a page that still works, with one part diminished. That is a pattern decision, which is why it belongs in the system.</p></div>
+  <div class="cs-card"><h3>Where this sits</h3><p>Alongside the offline workstream, which asks the same question with no connection at all.</p></div>
+  <div class="cs-card"><h3>Status</h3><p>Research stage. The framing is settled; the patterns are not yet drafted.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-automate" aria-labelledby="h-automate">
+  <p class="cs-sec__k">12 · Automating the governance</p>
+  <h2 class="cs-sec__t" id="h-automate">The mechanical two-thirds of an audit should not be done by hand</h2>
+<p class="cs-p">A three-way comparison done manually establishes a baseline and then begins going stale the moment it is finished. Keeping a system honest needs that comparison to run continuously rather than once, which means tooling, so I have been working through what is now available for exactly this problem.</p>
+<div class="note note--dark">
+  <p class="note__t">Evaluated, not adopted</p>
+  <p>This page describes tooling assessed against the audit above, from a vendor workshop on design system adherence. None of it has been run against the production library, and nothing here is a claim about results. It is included because deciding where this tooling does and does not belong is now part of the job.</p>
+</div>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Drift audit</h3><p>An agent skill that checks a design against its system and reports what is missing, deliberately without changing anything.</p></div>
+  <div class="cs-card"><h3>Usage documentation</h3><p>A skill that generates designer-facing usage documentation for a component and its variants and builds it onto the canvas as a documentation frame.</p></div>
+  <div class="cs-card"><h3>Component migration</h3><p>A skill that swaps an instance for a replacement component and carries the existing content across, which a plain component update does not.</p></div>
+</div>
+<div class="band">
+  <p class="band__t">The part it would not touch</p>
+  <p class="band__q">The third finding category, values that are internally consistent but wrong for where they are used, is a judgement about intent. An agent can report that two sources differ. Deciding which of them should win means knowing what the component is for, and that is the reason this audit needed a designer rather than a diff in the first place. So the useful question is not whether the tooling is good, but which two-thirds of the work it can take, and whether the remaining third then gets the attention it deserves.</p>
+  <p class="band__why"><b>Why this matters more than the hours saved</b>A manual audit is an event. Something that runs on every change is a control. The difference is not speed; it is whether drift is a thing the team periodically discovers or a thing the system stops producing.</p>
+</div>
+<div class="note note--move">
+  <p class="note__t">Same argument as the token pipeline</p>
+  <p>Move the fix upstream of the failure. Both turn governance from a clean-up into a property of the workflow, which is the only version of it that survives a busy quarter.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-stands" aria-labelledby="h-stands">
+  <p class="cs-sec__k">13 · Where it stands</p>
+  <h2 class="cs-sec__t" id="h-stands">What is done, and what isn’t</h2>
+<div class="cs-lists">
+  <div><h3>Done</h3><ul><li>Three-way audit of Figma, Storybook and the documentation site, every divergence in a shared sheet</li><li>New documentation sections and layout built on the button</li><li>Figma templates file ready to publish as a library</li><li>Typography and icon migration raised for review</li></ul></div>
+  <div><h3>Not done</h3><ul><li>Documentation rollout beyond the button (gated on approval)</li><li>The skeleton decision (gated on an engineering conversation)</li><li>The token pipeline (proposed, not built)</li><li>Degraded experience and offline patterns (framed, not drafted)</li></ul></div>
+</div>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Audit before the release is in sight</h3><p>The drift became urgent only because an external audience was about to see it. A standing quarterly comparison would have caught each finding while it was a single row rather than a rebuild.</p></div>
+  <div class="cs-card"><h3>Automate the comparison</h3><p>Covered in the previous section: an agent that reports drift without changing anything, and one that generates usage documentation onto the canvas. Neither replaces the judgement calls, but together they would make the mechanical two-thirds of this audit repeatable rather than annual.</p></div>
+  <div class="cs-card"><h3>And no outcome numbers</h3><p>The release this work feeds into has not shipped. Any figure quoted here would be invented, so there isn’t one.</p></div>
+</div>
+<div class="note note--line">
+  <p class="note__t">The lesson</p>
+  <p>A design system fails quietly. Nobody files a ticket saying the documentation disagrees with the library; they just stop trusting it and ask a person instead. Governance is the product, not an overhead on it.</p>
+</div>
+</section>
+    <div class="cs-foot">
+      <p class="cs-foot__note">Design System Governance · client, colleagues and internal tooling anonymised. This project is active, so it is written as work in progress rather than as a result.</p>
+<div class="cs-next">
+  <div><span class="cs-next__f">Previous</span><a class="cs-next__t" href="first-mile-last-mile.html">First mile to last mile</a></div>
+  <div style="text-align:right"><span class="cs-next__f">Next</span><a class="cs-next__t" href="new-hire-onboarding.html">New hire onboarding</a></div>
+</div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <p class="hero__eyebrow">Open to senior product &amp; design-system roles</p>
+    <p class="foot__big">Let's make something people love using.</p>
+    <a class="foot__mail" href="mailto:giribenna@gmail.com">giribenna@gmail.com</a>
+    <p style="margin-top:var(--sp-3)"><button class="copybtn" id="copymail" type="button" data-mail="giribenna@gmail.com">Copy email</button></p>
+    <div class="foot__row">
+      <p>Based in Hyderabad, India · © 2026 Girish Benna</p>
+      <nav class="foot__links" aria-label="Elsewhere">
+        <a href="https://www.linkedin.com/in/girish-benna-27962329/" rel="noopener">LinkedIn</a>
+        <a href="https://www.behance.net/girishbenna" rel="noopener">Behance</a>
+        <a href="https://github.com/giribenna" rel="noopener">GitHub</a>
+        <a href="../Girish-Benna-Resume.pdf">Résumé</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

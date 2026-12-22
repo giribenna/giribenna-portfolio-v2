@@ -1,0 +1,41 @@
+{
+  "name": "Girish Benna",
+  "role": "Senior UX/UI Designer",
+  "location": "Hyderabad, India",
+  "email": "giribenna@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/girish-benna-27962329/",
+  "behance": "https://www.behance.net/girishbenna",
+  "github": "https://github.com/giribenna",
+  "resume": "Girish-Benna-Resume.pdf",
+  "tagline": "Designing products that make complex work feel simple.",
+  "metaDescription": "Girish Benna, Senior UX/UI Designer in Hyderabad with 14+ years designing mobile apps, dashboards and enterprise platforms. Case studies in ride-hailing, intercity travel, service design and design system governance.",
+  "intro": [
+    "I have spent 14+ years designing mobile apps, dashboards and enterprise platforms, from ride-hailing to e-learning. I started as a graphic designer; today I shape the design system at WS Audiology.",
+    "Most of my work lives in the complicated middle: the screens an operations team stares at all day, the handover between a driver and a rider, the component nobody can agree on. The case studies below are written the way I actually work, with the trade-offs left in."
+  ],
+  "stats": [
+    ["14+ yrs", "designing digital products"],
+    ["130", "countries reached by the products I design now"],
+    ["7", "companies, from advertising to enterprise health"]
+  ],
+  "capabilities": [
+    {
+      "n": "01",
+      "t": "Product & UX design",
+      "d": "Research, information architecture and flows for products where the hard part is the model underneath, not the surface.",
+      "tags": ["User research", "Information architecture", "Journey mapping", "Usability testing"]
+    },
+    {
+      "n": "02",
+      "t": "Interface & visual design",
+      "d": "Dense, legible interfaces for operations tools and consumer apps, held together by a system rather than a style guide.",
+      "tags": ["UI design", "Dashboards", "Responsive design", "Accessibility"]
+    },
+    {
+      "n": "03",
+      "t": "Design systems",
+      "d": "Component libraries, tokens and the documentation that keeps Figma, code and the docs site telling the same story.",
+      "tags": ["Component libraries", "Design tokens", "Documentation", "Governance"]
+    }
+  ]
+}

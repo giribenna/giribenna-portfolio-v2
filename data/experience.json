@@ -1,0 +1,95 @@
+[
+ {
+  "co": "WSA",
+  "lg": "wsa",
+  "bc": "#7b2ff7",
+  "yr": 2026,
+  "sub": "Wonderful Sound for All",
+  "role": "Senior Experience Designer",
+  "now": 1,
+  "pts": [
+   "Senior Experience Designer at WS Audiology, which makes hearing aids and hearing health services used in 130 countries",
+   "Working on systems design and user interface prototyping for an enterprise design system"
+  ]
+ },
+ {
+  "co": "Volta",
+  "lg": "volta",
+  "bc": "#1ea7dd",
+  "yr": 2024,
+  "sub": "Your Volta Services Pvt Ltd",
+  "role": "Sr UX Designer",
+  "pts": [
+   "Led UX/UI strategy for a multi-service ride-hailing ecosystem: First Mile–Last Mile, Parcel, FreshBus, Driver, Consumer and Admin platforms",
+   "Improved consumer onboarding by 30%, driver registrations by 40% and ride bookings by 24% through simpler flows",
+   "Ran field research, journey maps, wireframes and prototypes, and built a scalable design system",
+   "Designed fleet management dashboards and customer support panels for internal operations"
+  ]
+ },
+ {
+  "co": "Skillsoft",
+  "lg": "skillsoft",
+  "bc": "#2a2840",
+  "yr": 2022,
+  "sub": "Digital learning",
+  "role": "UX Designer",
+  "pts": [
+   "Optimised the Learning Management System UX, improving response times by 20% and raising user satisfaction",
+   "Partnered with product and engineering for cohesive design integration and a successful product launch",
+   "Delivered interactive UI across web and mobile, contributing to 20%+ user engagement growth"
+  ]
+ },
+ {
+  "co": "SignalX",
+  "lg": "signalx",
+  "bc": "#1673c8",
+  "yr": 2021,
+  "sub": "SignalX.ai",
+  "role": "User Experience Designer",
+  "pts": [
+   "Owned end-to-end UX/UI for internal and client-facing applications",
+   "Implemented content management systems that improved team efficiency and cut delivery time",
+   "Ran user research and usability analysis, increasing retention by 10%",
+   "Designed interactive dashboards and widgets that lifted engagement and conversions"
+  ]
+ },
+ {
+  "co": "SPSoft",
+  "lg": "spsoft",
+  "bc": "#4a78b5",
+  "yr": 2018,
+  "sub": "SP Software Private Ltd",
+  "role": "UX UI Designer",
+  "pts": [
+   "Collaborated across design, engineering and product to deliver user-focused web solutions",
+   "Ran user research through interviews, surveys and focus groups to improve usability",
+   "Created training videos and visual tutorials that increased adoption and reduced support queries"
+  ]
+ },
+ {
+  "co": "TCS",
+  "lg": "tcs",
+  "bc": "#e3256b",
+  "yr": 2015,
+  "sub": "Tata Consultancy Services",
+  "role": "Graphic & UX UI Designer",
+  "pts": [
+   "Assisted senior UX teams with wireframing, prototyping and usability testing for enterprise platforms",
+   "Worked closely with developers to improve usability",
+   "Designed marketing collateral such as brochures and branding assets"
+  ]
+ },
+ {
+  "co": "Yell Adworks",
+  "lg": "yell",
+  "bc": "#2ea3f2",
+  "yr": 2010,
+  "sub": "Yell Adworks India Pvt Ltd",
+  "role": "Graphic Designer",
+  "pts": [
+   "Where the journey began: creative marketing and advertising design aligned with brand identity",
+   "Worked with clients on targeted visual content for print and digital media",
+   "Coordinated with production vendors for quality and timely delivery"
+  ]
+ }
+]

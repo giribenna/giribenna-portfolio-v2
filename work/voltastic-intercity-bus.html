@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight screens between a search and a seat — Girish Benna</title>
+<meta name="description" content="Designing Voltastic's intercity bus booking so travellers always know what's happening: the price, the seat, the boarding point, and who to call.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eight screens between a search and a seat — Girish Benna">
+<meta property="og:description" content="Designing Voltastic's intercity bus booking so travellers always know what's happening: the price, the seat, the boarding point, and who to call.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131310" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/case.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="nav__brand" href="../index.html">Girish <span>Benna</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../Girish-Benna-Resume.pdf">Résumé</a>
+    </nav>
+    <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="navpanel" aria-label="Open menu">
+      <svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="themer" id="themer" type="button" aria-label="Switch colour theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <a class="btn nav__cta" href="mailto:giribenna@gmail.com">Let's talk</a>
+  </div>
+  <div class="nav__panel" id="navpanel" data-open="false">
+    <div class="wrap">
+      <ul>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#approach">Approach</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#lab">Lab</a></li>
+        <li><a href="../Girish-Benna-Resume.pdf">R&eacute;sum&eacute;</a></li>
+        <li><a href="mailto:giribenna@gmail.com">Let's talk</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="cs-head">
+  <div class="wrap">
+    <p class="cs-kick">Mobile · intercity travel</p>
+    <h1 class="cs-title">Eight screens between a search and a seat</h1>
+    <p class="cs-lede">Designing Voltastic's intercity bus booking so travellers always know what's happening: the price, the seat, the boarding point, and who to call.</p>
+    <div class="cs-tags"><span class="tag">Intercity travel</span><span class="tag">Booking flow</span><span class="tag">Double Diamond</span><span class="tag">A/B tested</span></div>
+    <dl class="cs-meta">
+      <div><dt>Client</dt><dd><b>Volta</b><span>Hyderabad, India</span></dd></div>
+      <div><dt>Timeline</dt><dd><b>Jun 2025</b></dd></div>
+      <div><dt>My role</dt><dd><b>Senior UX/UI Designer</b><span>Research → flow → UI</span></dd></div>
+      <div><dt>Validated with</dt><dd><b>8 users</b><span>Hyderabad and Vizag</span></dd></div>
+    </dl>
+
+  </div>
+</section>
+<div class="wrap cs-body">
+<nav class="toc" aria-label="Contents">
+  <p class="toc__t">Contents</p>
+  <ol>
+    <li><a href="#sec-glance">At a glance</a></li>
+    <li><a href="#sec-problem">The problem</a></li>
+    <li><a href="#sec-process">Process</a></li>
+    <li><a href="#sec-persona">Who we designed for</a></li>
+    <li><a href="#sec-flow">The flow</a></li>
+    <li><a href="#sec-decide">Screens: decide</a></li>
+    <li><a href="#sec-commit">Screens: commit</a></li>
+    <li><a href="#sec-reassure">Screens: reassure</a></li>
+    <li><a href="#sec-ab">A/B testing</a></li>
+    <li><a href="#sec-learn">What I took from it</a></li>
+  </ol>
+</nav>
+  <div>
+<section class="cs-sec" id="sec-glance" aria-labelledby="h-glance">
+  <p class="cs-sec__k">01 · At a glance</p>
+  <h2 class="cs-sec__t" id="h-glance">A new category for a company that only did city rides</h2>
+<ul class="kpis">
+  <li class="kpi"><b>83%</b><span>preferred the blue primary CTA for clarity and brand consistency</span><em>Preference test, pre-release</em></li>
+  <li class="kpi"><b>71%</b><span>found the single-column bus card more scannable than two columns</span><em>Preference test, pre-release</em></li>
+  <li class="kpi"><b>1.3×</b><span>faster checkout when the wallet was the default payment method</span><em>Prototype test, pre-release</em></li>
+  <li class="kpi"><b>8</b><span>screens from first search to a ticket you can travel on</span></li>
+</ul>
+<div class="cs-two">
+<p class="cs-p">Voltastic decided to expand beyond city rides into intercity travel. In India that market is crowded and distrusted in equal measure: confusing schedules, unclear pick-up points, inconsistent service, and a fare that changes between the search and the payment screen.</p>
+<p class="cs-p">My job was to redefine trust and convenience for a company with no track record in the category, borrowing the credibility it had already earned in city rides.</p>
+<div class="note note--move">
+  <p class="note__t">The thread running through every screen</p>
+  <p>A traveller books at night, tired, after work. Every decision assumed low attention and low patience, which is why nothing important is more than one screen away, and why the fare is visible on every one of them.</p>
+</div>
+</div>
+<div class="cs-cards">
+  <div class="cs-card"><h3>What I owned</h3><p>Discovery from existing ride feedback, the booking flow, low-fidelity wireframes, high-fidelity prototypes in Figma, and the A/B tests that settled the open questions.</p></div>
+  <div class="cs-card"><h3>How I worked</h3><p>Double Diamond, with validation at the end of each half rather than only at the finish.</p></div>
+  <div class="cs-card"><h3>Design principles</h3><p>Predictability: users know what’s happening at every step. Transparency: clear pricing, seat visibility, boarding points. Comfort: soft colours, familiar layout, visible trust signals.</p></div>
+  <div class="cs-card"><h3>Out of scope</h3><p>Bus operator onboarding, fleet and route management, and the pricing engine behind the fares.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-problem" aria-labelledby="h-problem">
+  <p class="cs-sec__k">02 · The problem</p>
+  <h2 class="cs-sec__t" id="h-problem">Booking a bus means using four apps and trusting none of them</h2>
+<div class="cs-two">
+<p class="cs-p">Most intercity travellers deal with fragmented booking: jumping between platforms, unclear boarding details, hidden costs, and last-minute confusion.</p>
+<p class="cs-p">The friction isn’t in any single step. It’s that no step tells you what the next one will cost or require, so travellers keep a second app open to check they aren’t being overcharged, and screenshot the ticket in case the app loses it.</p>
+
+</div>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>How I framed it</h3><p>How might we design a unified intercity bus booking experience that builds trust, provides clarity at every step, and minimises effort from search to boarding?</p></div>
+  <div class="cs-card"><h3>Why trust, not features</h3><p>Every competitor can sell a seat. What the category lacks is a traveller who believes the screen, so the decisions that followed were about visibility and consistency rather than capability.</p></div>
+  <div class="cs-card"><h3>Where the insight came from</h3><p>Voltastic’s city-ride customers already complained in writing. Reading those threads was cheaper and faster than fresh recruitment, and the complaints transferred almost intact.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-process" aria-labelledby="h-process">
+  <p class="cs-sec__k">03 · Process</p>
+  <h2 class="cs-sec__t" id="h-process">Double Diamond, with validation in both halves</h2>
+<p class="cs-p">Empathy-driven research on the left, rapid validation on the right, to avoid discovering at the end that the flow everyone had agreed on was the wrong one.</p>
+<ol class="phases">
+  <li class="phase"><b>Discover</b><span>Studied 20+ user feedback threads from city rides: unclear bus stops, price confusion, seat comfort.</span></li>
+  <li class="phase"><b>Define</b><span>Narrowed everything to “I want clarity,” “I want trust,” “I want control.” Each screen was checked against all three.</span></li>
+  <li class="phase"><b>Develop</b><span>Low-fidelity wireframes to test navigation and where the primary call-to-action belongs.</span></li>
+  <li class="phase"><b>Deliver</b><span>High-fidelity prototypes in Figma, validated with 8 users across Hyderabad and Vizag.</span></li>
+</ol>
+<div class="cs-cards">
+  <div class="cs-card"><h3>Why those two cities</h3><p>Hyderabad and Vizag are the two ends of an actual Voltastic route. Testing with people who travel it meant the feedback was about the journey they take, including boarding points they already know are hard to find.</p></div>
+  <div class="cs-card"><h3>What I’d strengthen</h3><p>Eight users is enough to find obvious usability failures and not enough to settle preference questions with confidence. That is why the two open questions went to A/B tests.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-persona" aria-labelledby="h-persona">
+  <p class="cs-sec__k">04 · Who we designed for</p>
+  <h2 class="cs-sec__t" id="h-persona">One traveller, three demands</h2>
+<div class="persona">
+  <h3>Ram Krishna</h3>
+  <blockquote>“Ram works a fast-paced IT job and travels intercity to visit family or attend project deployments.”</blockquote>
+  <dl><div><dt>Age</dt><dd>34</dd></div><div><dt>Occupation</dt><dd>IT professional</dd></div><div><dt>Based in</dt><dd>Hyderabad</dd></div><div><dt>Books</dt><dd>After work, tired, on a phone</dd></div></dl>
+</div>
+<p class="cs-p">His typical booking happens post-work, when he’s tired and wants a quick, reliable and stress-free experience. That timing is the whole design constraint: he has no patience for a flow that asks him to think.</p>
+<div class="cs-lists">
+  <div><h3>Goals</h3><ul><li>Book without switching apps</li><li>Track boarding, timing and amenities</li><li>Reach support quickly if something goes wrong</li></ul></div>
+  <div><h3>Pain points</h3><ul><li>Confusion over boarding points and live bus updates</li><li>Unclear refund and cancellation policy</li><li>Offers and wallet balance hidden at checkout</li><li>Seat maps that don’t show occupied against available</li></ul></div>
+  <div><h3>What success looks like</h3><ul><li>One flow from search to confirmation</li><li>Transparent pricing and seat visibility</li><li>Fast payment with saved passenger details</li><li>SOS and help for safety in transit</li></ul></div>
+</div>
+<div class="note note--move">
+  <p class="note__t">The line I drew from persona to interface</p>
+  <p>Every one of Ram’s pain points maps to a screen decision: boarding points to the ticket detail screen, refund clarity to passenger details, hidden offers to contextual coupons, and the seat map to colour-coded, price-tagged seats.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-flow" aria-labelledby="h-flow">
+  <p class="cs-sec__k">05 · The flow</p>
+  <h2 class="cs-sec__t" id="h-flow">Search to boarding, in eight steps</h2>
+<p class="cs-p">The flow was fixed before any screen was designed, so each screen had one job and the traveller never has to go backwards to find something they’ve already passed.</p>
+<ol class="steps"><li>Home</li><li>Location</li><li>Bus list</li><li>Seat selection</li><li>Passenger details</li><li>Payment</li><li>Confirmation</li><li>Ticket</li></ol>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Steps 01–03 · Decide</h3><p>The traveller is comparing. Everything is about making options legible side by side (price, duration, amenities) so the choice can be made on one screen.</p></div>
+  <div class="cs-card"><h3>Steps 04–06 · Commit</h3><p>The traveller is now spending money. The fare must never change unannounced, saved details reduce typing, and a visible wallet balance speeds the decision.</p></div>
+  <div class="cs-card"><h3>Steps 07–08 · Reassure</h3><p>The transaction is done and needs change from choosing to turning up. The ticket becomes a travel document, not a receipt.</p></div>
+</div>
+<div class="note note--dark">
+  <p class="note__t">The decision that shaped the flow</p>
+  <p>Seat selection sits before passenger details. It costs an extra step, but the traveller sees the real, final fare before being asked for any personal information. Asking for a name and phone number first would have improved the funnel and damaged the trust the whole brief was about.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-decide" aria-labelledby="h-decide">
+  <p class="cs-sec__k">06 · Screens 01–04 · Decide</p>
+  <h2 class="cs-sec__t" id="h-decide">Setting the tone, then making the comparison easy</h2>
+<div class="screens">
+  <div class="screen"><img src="../assets/img/cs/bus/home.jpg" alt="01 · Home" loading="lazy" decoding="async"><b>01 · Home</b><p>The hero banner sets an emotional tone with travel imagery and the line “From fresh to voltastic, where to next?”. The search is already open underneath, with upcoming trips, Rides and Parcels, and popular choices for travellers who haven’t decided where.</p></div>
+  <div class="screen"><img src="../assets/img/cs/bus/location.jpg" alt="02 · Location selection" loading="lazy" decoding="async"><b>02 · Location selection</b><p>A card layout that recalls recent searches, so the most likely journey is one tap. The swap icon makes reversing a route intuitive, because the return leg is the most common second booking.</p></div>
+  <div class="screen"><img src="../assets/img/cs/bus/buslist.jpg" alt="03 · Bus listings" loading="lazy" decoding="async"><b>03 · Bus listings</b><p>Pricing, duration and amenities surfaced upfront. Icons for WiFi, charging and a clean bus are read faster than a feature list. SOS is persistent from this screen onward.</p></div>
+  <div class="screen"><img src="../assets/img/cs/bus/seat.jpg" alt="04 · Seat selection" loading="lazy" decoding="async"><b>04 · Seat selection</b><p>Colour-coded seats with gender indicators for comfort on overnight travel, and price tags on the seats themselves. The running total sits fixed at the foot, so the fare is never a surprise.</p></div>
+</div>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>What these screens have in common</h3><p>Neither of the first two asks for a decision the traveller hasn’t already made. For a tired user, recall beats recognition beats typing.</p></div>
+  <div class="cs-card"><h3>The legend earns its space</h3><p>Five seat states is more than a seat map usually carries. Each one answers a question a traveller would otherwise ask support.</p></div>
+  <div class="cs-card"><h3>Transparency as a layout rule</h3><p>From seat selection to payment, the fare is visible at all times. It was the most effective answer to hidden costs, and it cost nothing but a fixed footer.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-commit" aria-labelledby="h-commit">
+  <p class="cs-sec__k">07 · Screens 05–06 · Commit</p>
+  <h2 class="cs-sec__t" id="h-commit">The bridge between decision and action</h2>
+<div class="screens">
+  <div class="screen"><img src="../assets/img/cs/bus/passenger.jpg" alt="05 · Passenger details" loading="lazy" decoding="async"><b>05 · Passenger details</b><p>Auto-filled frequent passengers so repeat travellers aren’t retyping names and ages, and contextual coupon visibility so a discount appears where it affects the decision.</p></div>
+  <div class="screen"><img src="../assets/img/cs/bus/payment.jpg" alt="06 · Payment method" loading="lazy" decoding="async"><b>06 · Payment method</b><p>Wallet, UPI and cards ordered by actual usage. The wallet shows its balance inline, which speeds the decision and quietly reinforces loyalty. A later A/B test showed a wallet default was faster.</p></div>
+</div>
+<div class="note note--move">
+  <p class="note__t">What I’d flag honestly</p>
+  <p>Showing a coupon at checkout lifts conversion and also teaches travellers to go looking for one. Only post-launch data can say whether contextual coupons raise completion or train people to wait for a discount.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-reassure" aria-labelledby="h-reassure">
+  <p class="cs-sec__k">08 · Screens 07–08 · Reassure</p>
+  <h2 class="cs-sec__t" id="h-reassure">The job changes once the money is spent</h2>
+<div class="screens">
+  <div class="screen"><img src="../assets/img/cs/bus/confirm.jpg" alt="07 · Confirmation" loading="lazy" decoding="async"><b>07 · Confirmation</b><p>A calm green success state with deliberately cheerful copy: “Woohoo! Your bus ticket is confirmed.” Intercity booking carries low-level anxiety throughout; this is where it gets released.</p></div>
+  <div class="screen"><img src="../assets/img/cs/bus/ticket.jpg" alt="08 · Ticket details" loading="lazy" decoding="async"><b>08 · Ticket details</b><p>PNR, driver contact, boarding points, fare and rest stops. A boarding point is no longer a line of text; it is a location with a contact attached. Rest stops answer “when can I eat”.</p></div>
+</div>
+<div class="note note--dark">
+  <p class="note__t">Why the ticket is a screen and not a PDF</p>
+  <p>Travellers screenshot tickets because they don’t trust the app to produce one when the signal drops. A live screen with the driver’s number changes what it is for: from proof of purchase to the thing you use at the boarding point.</p>
+</div>
+</section>
+<section class="cs-sec" id="sec-ab" aria-labelledby="h-ab">
+  <p class="cs-sec__k">09 · A/B testing</p>
+  <h2 class="cs-sec__t" id="h-ab">Three questions I didn’t want to decide by opinion</h2>
+<div class="cs-two">
+<p class="cs-p">These ran during prototype evaluation, on decisions where the team had a preference but no evidence.</p>
+<table class="cs-table">
+  <thead><tr><th scope="col">What was tested</th><th scope="col">Variant A</th><th scope="col">Variant B</th><th scope="col">Result</th></tr></thead>
+  <tbody>
+    <tr><td>Primary CTA colour</td><td>Brand “Continue”</td><td>Green button</td><td>83% preferred the brand colour: clarity and consistency</td></tr>
+    <tr><td>Bus card layout</td><td>Single column, detailed</td><td>Compact two-column list</td><td>71% found single column more scannable</td></tr>
+    <tr><td>Payment default</td><td>Wallet pre-selected</td><td>UPI pre-selected</td><td>Wallet produced 1.3× faster completion</td></tr>
+  </tbody>
+</table>
+<div class="note note--move">
+  <p class="note__t">The takeaway</p>
+  <p>Users favoured visual hierarchy and simplicity over dense layouts every time. The compact list fits more buses on screen and was rejected anyway: density is not usefulness when the user is tired.</p>
+</div>
+</div>
+<div class="cs-cards cs-cards--3">
+  <div class="cs-card"><h3>Why these three</h3><p>Each was a decision where a reasonable designer could argue either way, and where getting it wrong would be expensive to reverse after build. Green reads as success; this flow has eight steps.</p></div>
+  <div class="cs-card"><h3>What the results did not settle</h3><p>A preference test tells you what people choose side by side, not how either performs under time pressure. I’d treat these as directional and confirm with live data.</p></div>
+  <div class="cs-card"><h3>The one I’d re-run</h3><p>The wallet default. A 1.3× gain is real, but defaulting to the method that favours the business needs checking against whether users felt nudged.</p></div>
+</div>
+</section>
+<section class="cs-sec" id="sec-learn" aria-labelledby="h-learn">
+  <p class="cs-sec__k">10 · What I took from it</p>
+  <h2 class="cs-sec__t" id="h-learn">Four things this project taught me</h2>
+<div class="cs-cards">
+  <div class="cs-card"><h3>Micro-trust moments matter</h3><p>SOS, map links and seat colours increase confidence out of all proportion to the effort they take. Together they make the product feel safe to a solo traveller at night.</p></div>
+  <div class="cs-card"><h3>Emotional tone matters</h3><p>Friendly microcopy improved engagement at every step. It makes a transactional category feel like it was made by people.</p></div>
+  <div class="cs-card"><h3>Predictability is comfort</h3><p>Consistent patterns reduced cognitive load. The traveller stops learning the interface after the second screen and thinks about the journey instead.</p></div>
+  <div class="cs-card"><h3>Speed is satisfaction</h3><p>The wallet default made the flow feel fast before it measurably was: the user’s experience of speed is a design material.</p></div>
+</div>
+<div class="cs-two">
+<div class="note note--move">
+  <p class="note__t">What I’d do differently</p>
+  <p>Test the seat map with people who have never used one. It is the most information-dense screen in the flow and the one I was most confident about, which is exactly the combination that warrants scrutiny.</p>
+</div>
+</div>
+<div class="cs-cards">
+
+</div>
+<div class="note note--line">
+  <p class="note__t">The thread through all four</p>
+  <p>Every one of these is about reducing what the traveller has to hold in their head. In a category defined by uncertainty, the advantage was being the app that tells you what happens next.</p>
+</div>
+</section>
+    <div class="cs-foot">
+      <p class="cs-foot__note">Voltastic Intercity · Bus Ticketing · Volta, Hyderabad · 2025.</p>
+<div class="cs-next">
+  <div><span class="cs-next__f">Previous</span><a class="cs-next__t" href="volta-apps.html">Volta driver &amp; rider apps</a></div>
+  <div style="text-align:right"><span class="cs-next__f">Next</span><a class="cs-next__t" href="first-mile-last-mile.html">First mile to last mile</a></div>
+</div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <p class="hero__eyebrow">Open to senior product &amp; design-system roles</p>
+    <p class="foot__big">Let's make something people love using.</p>
+    <a class="foot__mail" href="mailto:giribenna@gmail.com">giribenna@gmail.com</a>
+    <p style="margin-top:var(--sp-3)"><button class="copybtn" id="copymail" type="button" data-mail="giribenna@gmail.com">Copy email</button></p>
+    <div class="foot__row">
+      <p>Based in Hyderabad, India · © 2026 Girish Benna</p>
+      <nav class="foot__links" aria-label="Elsewhere">
+        <a href="https://www.linkedin.com/in/girish-benna-27962329/" rel="noopener">LinkedIn</a>
+        <a href="https://www.behance.net/girishbenna" rel="noopener">Behance</a>
+        <a href="https://github.com/giribenna" rel="noopener">GitHub</a>
+        <a href="../Girish-Benna-Resume.pdf">Résumé</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

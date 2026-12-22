@@ -1,0 +1,3340 @@
+{
+ "apps": {
+  "img": "cs/volta-apps/",
+  "kick": "Mobile · ride-hailing and parcel delivery",
+  "title": "Cutting the wait at both ends of the ride",
+  "lede": "Redesigning Volta's driver and consumer apps so drivers stop hunting for pickup points and riders stop guessing when the car will arrive.",
+  "tags": [
+   "Ride-hailing",
+   "Parcel delivery",
+   "iOS & Android",
+   "Two apps, one system"
+  ],
+  "meta": [
+   [
+    "Client",
+    "Your Volta Services",
+    "Hyderabad, India"
+   ],
+   [
+    "Timeline",
+    "2025",
+    ""
+   ],
+   [
+    "My role",
+    "Senior UX/UI Designer",
+    "Research → UI"
+   ],
+   [
+    "Team",
+    "Product owner, lead designer",
+    "Junior designer, engineering"
+   ]
+  ],
+  "hero": [
+   "hero",
+   "Volta driver and consumer apps, final design."
+  ],
+  "foot": "Volta · Driver & Consumer Apps · Your Volta Services, Hyderabad · 2025.",
+  "secs": [
+   [
+    "glance",
+    "Outcome",
+    "01 · Outcome",
+    "What shipped, and what it moved",
+    [
+     [
+      "p",
+      "Volta's driver and consumer apps were rebuilt around one thirty-second problem: the handover between a driver hunting for a passenger and a rider watching an ETA slip. Both shipped. Here is what moved, and how much weight each number carries."
+     ],
+     [
+      "kpis",
+      [
+       [
+        "21%",
+        "increase in user satisfaction after release"
+       ],
+       [
+        "30%",
+        "faster for drivers to locate a pickup point",
+        "Tested, 24 drivers"
+       ],
+       [
+        "25%",
+        "better consumer satisfaction with ETA accuracy",
+        "Tested, 42 consumers"
+       ],
+       [
+        "100%",
+        "of staged emergencies reached SOS, ~1 min",
+        "Simulated scenarios"
+       ]
+      ]
+     ],
+     [
+      "two",
+      [
+       [
+        "dark",
+        "How to read these numbers",
+        "One of the four is a production figure. The other three come from moderated, unmoderated and staged testing at the sample sizes shown. I did not capture baselines before the first prototype, so I would rather label each number by where it came from than present all four as the same kind of evidence."
+       ],
+       [
+        "move",
+        "The constraint that shaped everything",
+        "Drivers use the app while driving, one-handed, in traffic. Every decision had to survive a glance, which is why status became colour and shape rather than text, why the driver's home screen lost most of its controls, and why the SOS button ended up draggable."
+       ],
+       [
+        "move",
+        "Why this problem was worth the quarter",
+        "Volta takes zero commission, so a driver's minute is the platform's unit of value, and that same minute is a rider deciding whether to cancel. One piece of work could move driver earnings, rider satisfaction and cancellation rate at once, which is how it beat a broader redesign to the top of the backlog."
+       ]
+      ],
+      [
+       [
+        "What I owned",
+        "Research across both apps, information architecture, wireframes, high-fidelity UI, and four documented iteration rounds."
+       ],
+       [
+        "Who I worked with",
+        "A product owner, a lead designer, a junior UX/UI designer I guided, and engineering."
+       ],
+       [
+        "Decisions I did not make alone",
+        "The three success targets were agreed with the product owner before design started, and the What3Words integration needed engineering to accept a dependency."
+       ],
+       [
+        "Out of scope",
+        "The fleet admin dashboard (a separate project) and payments infrastructure."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "context",
+    "Context",
+    "02 · Context",
+    "A platform built to be on the driver's side",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "Volta competes with Uber, Ola and Rapido in Hyderabad on a simple promise: the driver keeps the fare.",
+        "That promise is the company's whole position, and it changes what the product has to do. When you take no commission, driver earnings per hour become the metric that matters, so every minute a driver spends circling a block looking for a passenger is money leaving the platform, not just an annoyance.",
+        "The same minute, seen from the other side of the windscreen, is a rider watching an ETA slip and deciding whether to cancel. One problem, two apps, two very different users."
+       ],
+       [
+        "cards",
+        [
+         [
+          "Who drives",
+          "Auto, bike and cab drivers across Hyderabad. Mixed literacy with apps, high familiarity with maps, working long shifts where every unpaid minute counts."
+         ],
+         [
+          "Who rides",
+          "Daily commuters and occasional riders who judge the service almost entirely on whether the car arrives when the app said it would."
+         ]
+        ]
+       ]
+      ],
+      [
+       [
+        "Four promises the apps had to carry",
+        "Zero commission: the driver keeps the fare. Instant earnings: paid out after every trip. ₹10 lakh insurance: cover for drivers and riders. SOS: a safety control on both sides of the trip."
+       ],
+       [
+        "Why that mattered to the design",
+        "These four were the reason drivers chose Volta over better-funded competitors, and research found they were barely visible in the app. Making them legible became a design objective in its own right."
+       ],
+       [
+        "Market opportunity",
+        "Ride demand drops off-peak while drivers stay on the road. On-demand parcel delivery in those hours would pay drivers for time they were already giving, but the app could not support it."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "problem",
+    "The problem",
+    "03 · The problem",
+    "Three pressures pointing at the same fix",
+    [
+     [
+      "cards",
+      [
+       [
+        "What users said",
+        "Drivers were spending too long navigating to pickup points: frustration, lost earnings, and falling satisfaction. Consumers faced long waits and unreliable ETAs, which drove cancellations."
+       ],
+       [
+        "What the business faced",
+        "Driver retention sat below the industry average, which made demand hard to cover. Consumers were leaving over poor experiences, and that had started to show up in revenue."
+       ],
+       [
+        "What the market offered",
+        "Off-peak parcel delivery could pay drivers for hours that currently earn nothing and open a second revenue line. The platform wasn’t built to support it."
+       ]
+      ]
+     ],
+     [
+      "kpis",
+      [
+       [
+        "60%",
+        "of drivers reported spending too much time finding pickup locations"
+       ],
+       [
+        "20%",
+        "rise in consumer complaints about inaccurate ETAs"
+       ],
+       [
+        "5%",
+        "more consumers left the platform over the last quarter"
+       ]
+      ]
+     ],
+     [
+      "band",
+      [
+       "How I framed it",
+       "How might we make the pickup moment predictable, so a driver knows exactly where to go and a rider knows exactly when they’ll be collected?"
+      ],
+      [
+       "Why the pickup moment",
+       "Both the driver's biggest complaint and the consumer's biggest complaint resolve to the same thirty seconds of the trip. Fixing the handover meant one piece of work could move driver earnings, rider satisfaction and cancellation rate at once."
+      ]
+     ]
+    ]
+   ],
+   [
+    "goals",
+    "Goals and process",
+    "04 · Goals and process",
+    "What we agreed to move",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "Targets were set with the product owner before design started, so the work could be judged against something rather than admired."
+       ],
+       [
+        "kpis",
+        [
+         [
+          "+15%",
+          "driver retention, within Q2"
+         ],
+         [
+          "+20%",
+          "CSAT, as a measure of overall satisfaction"
+         ],
+         [
+          "−10%",
+          "consumer cancellations caused by ETA problems, within Q1"
+         ]
+        ]
+       ]
+      ],
+      [
+       [
+        "Stakeholder alignment",
+        "The VP of Product, Head of Engineering, Director of Marketing and Driver Operations Manager each had a stake in a different promise. Agreeing the three numbers above kept those interests pointed the same way."
+       ]
+      ]
+     ],
+     [
+      "img",
+      "process",
+      "The five phases as applied on this project."
+     ],
+     [
+      "phases",
+      [
+       [
+        "Empathise",
+        "25 driver interviews on the road; 50 consumer surveys."
+       ],
+       [
+        "Define",
+        "Findings sorted into driver, consumer and shared problems."
+       ],
+       [
+        "Ideate",
+        "Cross-functional sessions on pickup precision and SOS."
+       ],
+       [
+        "Prototype",
+        "Rapid concepts, then high fidelity for both apps."
+       ],
+       [
+        "Test",
+        "Moderated, unmoderated and simulated-emergency rounds."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "research",
+    "Research",
+    "05 · Research",
+    "I went out to where the drivers were",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "Auto, bike and cab drivers don't fill in surveys between fares. The interviews happened outdoors, at stands and junctions across Hyderabad.",
+        "A mixed-methods approach gave both the texture and the volume: qualitative work with drivers where the problems actually occur, quantitative work with consumers where the sample needed to be wide enough to trust."
+       ],
+       [
+        "kpis",
+        [
+         [
+          "25",
+          "in-person driver interviews on navigation, pickup points, and how zero commission lands"
+         ],
+         [
+          "50",
+          "consumer survey responses on ETA satisfaction, wait times and safety features"
+         ]
+        ]
+       ],
+       [
+        "move",
+        "Also run",
+        "Usability testing on the existing app to locate friction in the key flows, and behavioural analysis of app usage data to find patterns in driver activity and consumer cancellations."
+       ]
+      ],
+      [
+       [
+        "Uber",
+        "Strong safety features (ride tracking, emergency button) but higher commission for drivers."
+       ],
+       [
+        "Rapido",
+        "Fast and affordable over short distances; thin on long-distance and parcel delivery."
+       ],
+       [
+        "Ola",
+        "Wide vehicle choice and strong local presence, but driver earnings are a known complaint."
+       ],
+       [
+        "What that told us",
+        "Safety is table stakes, so ours had to be findable, not merely present. Driver earnings is where competitors are weakest and where Volta's model already wins. The design job was to make that advantage visible."
+       ]
+      ],
+      "Competitive analysis"
+     ]
+    ]
+   ],
+   [
+    "found",
+    "What we found",
+    "06 · What we found",
+    "The same thirty seconds, from three directions",
+    [
+     [
+      "lists",
+      [
+       [
+        "Drivers",
+        [
+         "No clear instructions for the pickup location",
+         "Navigation breaks down in dense urban areas",
+         "Long waits at pickup, unpaid",
+         "Strong appreciation for zero commission and instant earnings"
+        ]
+       ],
+       [
+        "Consumers",
+        [
+         "Inaccurate ETAs causing missed appointments",
+         "Anxiety about where the driver is and when they’ll arrive",
+         "A want for more transparent communication",
+         "Positive view of SOS and the ₹10 lakh cover"
+        ]
+       ],
+       [
+        "Both sides",
+        [
+         "No coherent way to manage parcel deliveries in the current app",
+         "SOS was valued but not discoverable: the feature people named as reassuring was one most couldn’t locate under pressure"
+        ]
+       ]
+      ]
+     ],
+     [
+      "band",
+      [
+       "The finding that changed the most",
+       "A safety control nobody can find is not a safety control. Users rated SOS highly when asked and then failed to reach it in a simulated emergency."
+      ],
+      [
+       "The finding that was easiest to act on",
+       "Drivers didn’t need better maps. They needed the pin to mean something precise: a specific, buildable change rather than a vague request to “improve navigation”."
+      ]
+     ]
+    ]
+   ],
+   [
+    "decisions",
+    "Key decisions",
+    "07 · Key design decisions",
+    "Five decisions, each tied to a finding",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "Ideation ran as brainstorming sessions with engineering and product, then rapid prototyping of competing concepts, then iteration against feedback and technical reality."
+       ],
+       [
+        "feat",
+        [
+         [
+          "What3Words for pickup precision",
+          "Three words identify a three-metre square, so a driver gets a doorway rather than a street. This came directly out of the outdoor driver interviews."
+         ],
+         [
+          "Real-time ETA and live driver location",
+          "The consumer's anxiety was about not knowing, so the answer was continuous, visible truth rather than a single number at booking."
+         ],
+         [
+          "A dedicated parcel flow",
+          "A streamlined path for managing deliveries, so the off-peak revenue opportunity had somewhere to live."
+         ],
+         [
+          "SOS made prominent on both sides",
+          "Promoted out of a menu and onto the screen, in both apps, in the same place and the same colour."
+         ],
+         [
+          "The four promises stated plainly",
+          "Zero commission, instant earnings and insurance written into driver onboarding and consumer information, where they build trust at the moment of decision."
+         ]
+        ]
+       ]
+      ],
+      [
+       [
+        "The decision I’d defend hardest",
+        "What3Words over “better maps”. It was the more expensive option and added a third-party dependency, but a dropped pin in a dense Hyderabad neighbourhood is ambiguous by nature. Testing later showed drivers locating pickups 30% faster."
+       ],
+       [
+        "What I’d flag honestly",
+        "What3Words only helps if riders use it. The address field accepts both, with the three-word form offered rather than required: adoption over elegance."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "tradeoffs",
+    "Trade-offs",
+    "08 · Trade-offs",
+    "What each decision cost",
+    [
+     [
+      "p",
+      "Every decision in the previous section had a price. These are the four I would defend in a design review, with the cost stated rather than left out."
+     ],
+     [
+      "judge",
+      [
+       [
+        "What3Words over “better maps”",
+        "Chose a three-word address identifying a three-metre square, so a driver gets a doorway rather than a street.",
+        "Integration cost, and a third-party dependency sitting in the critical path of every pickup.",
+        "A dropped pin in a dense Hyderabad neighbourhood is ambiguous by nature, and no amount of map polish fixes an imprecise input. The choice was to pay to remove the root cause rather than decorate it. Drivers located pickups 30% faster."
+       ],
+       [
+        "Three words offered, never required",
+        "Chose an address field that accepts a conventional address or the three-word form.",
+        "The precision only arrives when riders opt into it, so the benefit is uneven and the integration is paid for either way.",
+        "Requiring it would have put a learning curve between a rider and a cab. Adoption beat elegance: a feature some people use is worth more than a correct one that costs bookings."
+       ],
+       [
+        "An SOS button that covers the map",
+        "Chose a persistent, draggable control in a red used nowhere else in either app.",
+        "It obstructs map content and breaks an otherwise clean surface.",
+        "Staged emergencies showed a fixed position testing worse, for a reason no survey surfaced: the user’s thumb was not there. For a control used under stress, obstruction is the right price, and the drag gesture hands the map back."
+       ],
+       [
+        "A driver home screen with almost nothing on it",
+        "Chose map, duty state and the day’s numbers. Everything else behind the menu.",
+        "Tasks a driver does while stopped now take an extra tap.",
+        "The screen is read at a traffic light far more often than it is studied at rest. Optimising for the harder context and accepting friction in the easier one is the right direction for a work tool."
+       ]
+      ],
+      "tr"
+     ]
+    ]
+   ],
+   [
+    "ia",
+    "Information architecture",
+    "09 · Information architecture",
+    "The rider’s path and the driver’s path",
+    [
+     [
+      "p",
+      "Mapping the whole flow before drawing any screen made the dependencies visible: which states the app can be in, where a ride can fail, and where the rider is most likely to abandon."
+     ],
+     [
+      "img",
+      "ia-consumer",
+      "The consumer app's full flow, from first open through booking, the live ride, and completion."
+     ],
+     [
+      "cards",
+      [
+       [
+        "What this surfaced",
+        "The live-ride state carries the most anxiety and the least information. That is where the ETA and OTP iteration later concentrated."
+       ],
+       [
+        "Three services, one entry",
+        "Ride, Parcel and Bus share a single home screen, so the parcel opportunity is reachable without a separate app or a buried menu."
+       ]
+      ]
+     ],
+     [
+      "p",
+      "The driver app is a work tool, not a consumer app. The flow is shaped around a shift rather than a session: sign on, take trips, see what you’ve made, sign off."
+     ],
+     [
+      "img",
+      "ia-driver",
+      "The driver app's flow: onboarding and document verification, going on duty, running trips, and earnings."
+     ],
+     [
+      "dark",
+      "The design rule I set",
+      "If a driver can’t read it at a glance at a traffic light, it doesn’t belong on the working screen. Everything else moves behind the menu."
+     ],
+     [
+      "cards",
+      [
+       [
+        "Onboarding",
+        "Document upload and verification is the first thing a new driver meets, and the point where they’re most likely to give up."
+       ],
+       [
+        "On duty",
+        "The working state. Must be glanceable, one-handed, and honest about earnings so far."
+       ],
+       [
+        "Off shift",
+        "Earnings history and document status live here, where a driver has both hands and attention to spare."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "wire",
+    "Wireframes",
+    "10 · Wireframes",
+    "Structure first, in grey",
+    [
+     [
+      "p",
+      "Wireframes for both apps were resolved before any colour or brand was applied, so layout and hierarchy could be argued on their own terms, and so engineering could start reading the flows early."
+     ],
+     [
+      "imgs",
+      [
+       [
+        "wf-consumer",
+        "Consumer wireframes."
+       ],
+       [
+        "wf-driver",
+        "Driver wireframes."
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Why grey for this long",
+        "With two apps sharing one system, colour hides structural problems. Keeping the wireframes unstyled meant disagreements stayed about hierarchy rather than hue."
+       ],
+       [
+        "What changed at this stage",
+        "The driver home screen lost most of its controls. Everything that wasn’t needed while moving went behind the menu, leaving the map, duty state and the trip."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "iter",
+    "Iterations",
+    "11 · Iterations",
+    "Four rounds, each against a finding",
+    [
+     [
+      "iter",
+      "it1",
+      "Iteration 01 · Consumer",
+      "Making emergency access visible",
+      [
+       [
+        "The problem",
+        "Research found SOS was the feature riders named as most reassuring, and one they could not locate when it mattered. It was present, but it read as part of the furniture."
+       ],
+       [
+        "What I changed",
+        "Converted it into a floating action button in a far more prominent position, in a red that appears nowhere else in the app, and made it draggable so the rider can place it where their thumb naturally sits."
+       ],
+       [
+        "Why draggable",
+        "A fixed position is a compromise that suits nobody. Phone sizes and grips vary, and in a genuine emergency the control has to be where the hand already is."
+       ]
+      ],
+      [
+       "Result",
+       "SOS was reached in every simulated emergency, with an average response time of around one minute. 85% of consumers said knowing it was there made them feel more secure."
+      ]
+     ],
+     [
+      "iter",
+      "it2",
+      "Iteration 02 · Consumer",
+      "Giving the ride its hierarchy back",
+      [
+       [
+        "The problem",
+        "ETA updates were barely noticeable, so riders couldn’t track progress with any confidence. The OTP sat in a small outlined box competing with two addresses and a cancel link."
+       ],
+       [
+        "What I changed",
+        "Raised the visibility and update frequency of the ETA, drew the route on the map with a live distance marker, and gave the countdown a solid block of its own. The OTP became four large digit cells that can be read at arm’s length."
+       ],
+       [
+        "The principle",
+        "Anxiety is an information problem. The rider is asking where the car is and when it gets here."
+       ]
+      ],
+      [
+       "Result",
+       "Consumer satisfaction with ETA accuracy improved by 25% once real-time updates were in place: perceived accuracy from showing the truth more often, not from a better prediction model."
+      ]
+     ],
+     [
+      "iter",
+      "it3",
+      "Iteration 03 · Driver",
+      "Making the driver’s day goal-oriented",
+      [
+       [
+        "The problem",
+        "The old header carried a toggle and a filter icon and told the driver nothing. To see earnings, a driver had to leave the working screen."
+       ],
+       [
+        "What I changed",
+        "Added Quick Stats: today’s earnings, distance travelled, and trips completed out of trips assigned. The duty toggle became an explicit ON-DUTY state."
+       ],
+       [
+        "Why trips out of assigned",
+        "A bare count says how much work was done. A count against a target says how the day is going, which is the question drivers were actually asking."
+       ]
+      ],
+      [
+       "Result",
+       "90% of drivers found the zero-commission and instant-earnings information clear and motivating. A driver who can see earnings accumulating has a reason to stay on shift and on the platform."
+      ]
+     ],
+     [
+      "iter",
+      "it4",
+      "Iteration 04 · Driver",
+      "Letting drivers see where they stand",
+      [
+       [
+        "The problem",
+        "Drivers wanted to see their uploaded documents and track verification. The old screen was four identical rows with chevrons; it could not tell you whether you had been approved, rejected, or forgotten."
+       ],
+       [
+        "What I changed",
+        "A clear document status section: approved, pending, or needs attention, each with a description of what’s wanted and why."
+       ],
+       [
+        "The small thing that matters",
+        "Status is carried by colour and symbol (a tick, an exclamation, a cross) so it survives a glance, a cracked screen, and colour-blindness."
+       ]
+      ],
+      [
+       "Why this screen",
+       "It is the first thing a new driver meets and the last gate before they can earn. The support phone number survived the redesign: when verification stalls, a human is still the fastest resolution."
+      ]
+     ]
+    ]
+   ],
+   [
+    "test",
+    "Testing",
+    "12 · Prototype and testing",
+    "Tested three ways, including one we had to stage",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "High-fidelity prototypes carried both usability testing and stakeholder presentations, with particular attention to whether SOS held up under pressure."
+       ],
+       [
+        "feat",
+        [
+         [
+          "In-person with drivers",
+          "Moderated sessions on the pickup location flow and whether SOS could be reached while seated at the wheel."
+         ],
+         [
+          "Remote unmoderated with consumers",
+          "Ride tracking, ETA accuracy and SOS, tested at scale without a facilitator shaping behaviour."
+         ],
+         [
+          "Simulated emergency scenarios",
+          "To measure whether the safety feature works when someone is frightened rather than curious."
+         ]
+        ]
+       ],
+       [
+        "img",
+        "prototype",
+        "High-fidelity prototype used for testing and stakeholder review."
+       ]
+      ],
+      [
+       [
+        "Why we staged emergencies",
+        "You cannot validate a panic button by asking people whether they like it. The only honest test is whether it gets pressed, quickly, by someone not thinking about the interface."
+       ],
+       [
+        "Who we tested with",
+        "24 drivers in person on the pickup flow and SOS reachability, and 42 consumers remotely on tracking, ETA and SOS."
+       ],
+       [
+        "What testing changed",
+        "The staged emergencies justified the draggable SOS button. A fixed position tested worse for exactly the reason users couldn’t articulate in a survey: their thumb wasn’t there."
+       ]
+      ]
+     ],
+     [
+      "table",
+      [
+       "What testing returned",
+       "Result"
+      ],
+      [
+       [
+        "Pickup location",
+        "Drivers 30% faster to locate"
+       ],
+       [
+        "ETA accuracy",
+        "25% better consumer satisfaction"
+       ],
+       [
+        "SOS",
+        "Reached in 100% of simulated emergencies, ~1 min response"
+       ],
+       [
+        "Earnings clarity",
+        "90% of drivers found it clear and motivating"
+       ],
+       [
+        "Perceived safety",
+        "85% of consumers felt more secure"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "system",
+    "The system",
+    "13 · The system",
+    "One system, two apps",
+    [
+     [
+      "p",
+      "Two apps, one team, with Parcel and Bus still to come. That only works if the apps share a system, so a new service can land without a redesign, and a safety control cannot drift out of place between releases."
+     ],
+     [
+      "lists",
+      [
+       [
+        "Shared across both apps",
+        [
+         "One component set, one spacing scale, one type ramp",
+         "A single red, reserved for SOS and used for nothing else",
+         "Status carried by colour and symbol: tick, exclamation, cross",
+         "Shared controls in the same position on every screen that shows them"
+        ]
+       ],
+       [
+        "Where they deliberately diverge",
+        [
+         "Driver side: denser type, larger touch targets, less white space",
+         "Consumer side: more air, longer labels, room to read",
+         "A deeper blue chrome on the driver app, so the working state separates from a bright map seen through a windscreen",
+         "Driver screens assume motion; consumer screens assume attention"
+        ]
+       ],
+       [
+        "The rules that kept it honest",
+        [
+         "If a driver cannot read it at a glance at a traffic light, it does not belong on the working screen",
+         "Never carry meaning in colour alone: it has to survive a cracked screen and colour-blindness",
+         "A safety control is never found twice: same place, same colour, every time",
+         "New services extend the home screen rather than earning a separate app"
+        ]
+       ]
+      ]
+     ],
+     [
+      "band",
+      [
+       "Why a system, and not just two sets of screens",
+       "Parcel was the commercial reason this project existed: off-peak hours that pay drivers for time they are already giving. A second service that needs its own app, or its own visual language, is a service that arrives late and gets downloaded by nobody. Building Ride, Parcel and Bus onto one home screen made the next service a layout problem instead of a project."
+      ],
+      [
+       "What the system had to absorb",
+       "Two platforms, two audiences with opposite needs, four brand promises that had to stay legible, and a safety control that must behave identically whichever app you are holding when something goes wrong. The divergences are deliberate and bounded. Everything not on that short list is shared, which is what makes the two apps feel like one product rather than two projects that happen to share a logo."
+      ]
+     ]
+    ]
+   ],
+   [
+    "final",
+    "Final design",
+    "14 · Final design",
+    "The rider’s app and the driver’s app",
+    [
+     [
+      "img",
+      "final-consumer",
+      "Consumer app: home with Ride, Parcel and Bus, live tracking with OTP and route, fare breakdown, coupons, saved places and rating."
+     ],
+     [
+      "cards",
+      [
+       [
+        "Carried through every screen",
+        "SOS sits in the same place, in the same red, on every screen where a rider could need it, so it never has to be found twice."
+       ],
+       [
+        "Parcel, in the same place",
+        "The off-peak revenue opportunity lives beside Ride rather than behind a separate download: the cheapest possible route to adoption."
+       ]
+      ]
+     ],
+     [
+      "img",
+      "final-driver",
+      "Driver app: on-duty home with quick stats, trip requests, navigation to pickup, earnings and document verification."
+     ],
+     [
+      "cards",
+      [
+       [
+        "One system, two audiences",
+        "Both apps share components, spacing and the same red for SOS, diverging where context demands it: denser type and larger targets for drivers, more white space for consumers."
+       ],
+       [
+        "Darker chrome, deliberately",
+        "The driver header is a deeper shade than the consumer app’s, separating the working state from the map in bright daylight, through a windscreen."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "impact",
+    "Impact and reflection",
+    "15 · Impact and reflection",
+    "What shipped, and what I took from it",
+    [
+     [
+      "kpis",
+      [
+       [
+        "21%",
+        "increase in user satisfaction after release, alongside higher overall engagement"
+       ]
+      ],
+      "big"
+     ],
+     [
+      "two",
+      [
+       [
+        "p",
+        "The new version made the app easier to use and more reliable for both drivers and consumers: people found what they needed faster and understood it more clearly.",
+        "Working at Volta taught me how much rests on clear design and open communication, and how small changes in presentation alter whether people use and trust something."
+       ],
+       [
+        "move",
+        "On working across functions",
+        "The What3Words decision survived because engineering was in the room when the driver interviews were discussed, not because it was argued for afterwards."
+       ]
+      ],
+      [
+       [
+        "What I’d do differently",
+        "Capture baselines before the first prototype. The improvements were measured in testing, but a recorded starting point would let me state them with more precision."
+       ]
+      ]
+     ],
+     [
+      "line",
+      "The lesson I’d carry forward",
+      "A feature users say they value is not the same as a feature they can reach. Stated preference and observed behaviour are different measurements, and only one of them is worth designing against."
+     ]
+    ]
+   ]
+  ]
+ },
+ "bus": {
+  "img": "cs/bus/",
+  "kick": "Mobile · intercity travel",
+  "title": "Eight screens between a search and a seat",
+  "lede": "Designing Voltastic's intercity bus booking so travellers always know what's happening: the price, the seat, the boarding point, and who to call.",
+  "tags": [
+   "Intercity travel",
+   "Booking flow",
+   "Double Diamond",
+   "A/B tested"
+  ],
+  "meta": [
+   [
+    "Client",
+    "Volta",
+    "Hyderabad, India"
+   ],
+   [
+    "Timeline",
+    "Jun 2025",
+    ""
+   ],
+   [
+    "My role",
+    "Senior UX/UI Designer",
+    "Research → flow → UI"
+   ],
+   [
+    "Validated with",
+    "8 users",
+    "Hyderabad and Vizag"
+   ]
+  ],
+  "heroPhones": [
+   [
+    "home",
+    "Home"
+   ],
+   [
+    "seat",
+    "Seat selection"
+   ]
+  ],
+  "foot": "Voltastic Intercity · Bus Ticketing · Volta, Hyderabad · 2025.",
+  "secs": [
+   [
+    "glance",
+    "At a glance",
+    "01 · At a glance",
+    "A new category for a company that only did city rides",
+    [
+     [
+      "kpis",
+      [
+       [
+        "83%",
+        "preferred the blue primary CTA for clarity and brand consistency",
+        "Preference test, pre-release"
+       ],
+       [
+        "71%",
+        "found the single-column bus card more scannable than two columns",
+        "Preference test, pre-release"
+       ],
+       [
+        "1.3×",
+        "faster checkout when the wallet was the default payment method",
+        "Prototype test, pre-release"
+       ],
+       [
+        "8",
+        "screens from first search to a ticket you can travel on"
+       ]
+      ]
+     ],
+     [
+      "two",
+      [
+       [
+        "p",
+        "Voltastic decided to expand beyond city rides into intercity travel. In India that market is crowded and distrusted in equal measure: confusing schedules, unclear pick-up points, inconsistent service, and a fare that changes between the search and the payment screen.",
+        "My job was to redefine trust and convenience for a company with no track record in the category, borrowing the credibility it had already earned in city rides."
+       ],
+       [
+        "move",
+        "The thread running through every screen",
+        "A traveller books at night, tired, after work. Every decision assumed low attention and low patience, which is why nothing important is more than one screen away, and why the fare is visible on every one of them."
+       ]
+      ],
+      [
+       [
+        "What I owned",
+        "Discovery from existing ride feedback, the booking flow, low-fidelity wireframes, high-fidelity prototypes in Figma, and the A/B tests that settled the open questions."
+       ],
+       [
+        "How I worked",
+        "Double Diamond, with validation at the end of each half rather than only at the finish."
+       ],
+       [
+        "Design principles",
+        "Predictability: users know what’s happening at every step. Transparency: clear pricing, seat visibility, boarding points. Comfort: soft colours, familiar layout, visible trust signals."
+       ],
+       [
+        "Out of scope",
+        "Bus operator onboarding, fleet and route management, and the pricing engine behind the fares."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "problem",
+    "The problem",
+    "02 · The problem",
+    "Booking a bus means using four apps and trusting none of them",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "Most intercity travellers deal with fragmented booking: jumping between platforms, unclear boarding details, hidden costs, and last-minute confusion.",
+        "The friction isn’t in any single step. It’s that no step tells you what the next one will cost or require, so travellers keep a second app open to check they aren’t being overcharged, and screenshot the ticket in case the app loses it."
+       ],
+       [
+        "feat",
+        [
+         [
+          "Boarding points are vague",
+          "A street name and a landmark, with no map and no live update as departure approaches."
+         ],
+         [
+          "Costs appear late",
+          "Fees arrive at checkout, after the traveller has already committed attention to a seat."
+         ],
+         [
+          "Seat maps are unreadable",
+          "Occupied and available look alike, and the price of each seat is hidden behind a tap."
+         ],
+         [
+          "Refund rules are unclear",
+          "Uncertainty about cancellation makes travellers delay booking until the last moment."
+         ],
+         [
+          "Nothing reassures a solo traveller",
+          "No visible help, no emergency route, nobody to call once the bus has left."
+         ]
+        ]
+       ]
+      ],
+      [
+       [
+        "How I framed it",
+        "How might we design a unified intercity bus booking experience that builds trust, provides clarity at every step, and minimises effort from search to boarding?"
+       ],
+       [
+        "Why trust, not features",
+        "Every competitor can sell a seat. What the category lacks is a traveller who believes the screen, so the decisions that followed were about visibility and consistency rather than capability."
+       ],
+       [
+        "Where the insight came from",
+        "Voltastic’s city-ride customers already complained in writing. Reading those threads was cheaper and faster than fresh recruitment, and the complaints transferred almost intact."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "process",
+    "Process",
+    "03 · Process",
+    "Double Diamond, with validation in both halves",
+    [
+     [
+      "p",
+      "Empathy-driven research on the left, rapid validation on the right, to avoid discovering at the end that the flow everyone had agreed on was the wrong one."
+     ],
+     [
+      "phases",
+      [
+       [
+        "Discover",
+        "Studied 20+ user feedback threads from city rides: unclear bus stops, price confusion, seat comfort."
+       ],
+       [
+        "Define",
+        "Narrowed everything to “I want clarity,” “I want trust,” “I want control.” Each screen was checked against all three."
+       ],
+       [
+        "Develop",
+        "Low-fidelity wireframes to test navigation and where the primary call-to-action belongs."
+       ],
+       [
+        "Deliver",
+        "High-fidelity prototypes in Figma, validated with 8 users across Hyderabad and Vizag."
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Why those two cities",
+        "Hyderabad and Vizag are the two ends of an actual Voltastic route. Testing with people who travel it meant the feedback was about the journey they take, including boarding points they already know are hard to find."
+       ],
+       [
+        "What I’d strengthen",
+        "Eight users is enough to find obvious usability failures and not enough to settle preference questions with confidence. That is why the two open questions went to A/B tests."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "persona",
+    "Who we designed for",
+    "04 · Who we designed for",
+    "One traveller, three demands",
+    [
+     [
+      "persona",
+      "Ram Krishna",
+      "“Ram works a fast-paced IT job and travels intercity to visit family or attend project deployments.”",
+      [
+       [
+        "Age",
+        "34"
+       ],
+       [
+        "Occupation",
+        "IT professional"
+       ],
+       [
+        "Based in",
+        "Hyderabad"
+       ],
+       [
+        "Books",
+        "After work, tired, on a phone"
+       ]
+      ]
+     ],
+     [
+      "p",
+      "His typical booking happens post-work, when he’s tired and wants a quick, reliable and stress-free experience. That timing is the whole design constraint: he has no patience for a flow that asks him to think."
+     ],
+     [
+      "lists",
+      [
+       [
+        "Goals",
+        [
+         "Book without switching apps",
+         "Track boarding, timing and amenities",
+         "Reach support quickly if something goes wrong"
+        ]
+       ],
+       [
+        "Pain points",
+        [
+         "Confusion over boarding points and live bus updates",
+         "Unclear refund and cancellation policy",
+         "Offers and wallet balance hidden at checkout",
+         "Seat maps that don’t show occupied against available"
+        ]
+       ],
+       [
+        "What success looks like",
+        [
+         "One flow from search to confirmation",
+         "Transparent pricing and seat visibility",
+         "Fast payment with saved passenger details",
+         "SOS and help for safety in transit"
+        ]
+       ]
+      ]
+     ],
+     [
+      "move",
+      "The line I drew from persona to interface",
+      "Every one of Ram’s pain points maps to a screen decision: boarding points to the ticket detail screen, refund clarity to passenger details, hidden offers to contextual coupons, and the seat map to colour-coded, price-tagged seats."
+     ]
+    ]
+   ],
+   [
+    "flow",
+    "The flow",
+    "05 · The flow",
+    "Search to boarding, in eight steps",
+    [
+     [
+      "p",
+      "The flow was fixed before any screen was designed, so each screen had one job and the traveller never has to go backwards to find something they’ve already passed."
+     ],
+     [
+      "steps",
+      [
+       "Home",
+       "Location",
+       "Bus list",
+       "Seat selection",
+       "Passenger details",
+       "Payment",
+       "Confirmation",
+       "Ticket"
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Steps 01–03 · Decide",
+        "The traveller is comparing. Everything is about making options legible side by side (price, duration, amenities) so the choice can be made on one screen."
+       ],
+       [
+        "Steps 04–06 · Commit",
+        "The traveller is now spending money. The fare must never change unannounced, saved details reduce typing, and a visible wallet balance speeds the decision."
+       ],
+       [
+        "Steps 07–08 · Reassure",
+        "The transaction is done and needs change from choosing to turning up. The ticket becomes a travel document, not a receipt."
+       ]
+      ]
+     ],
+     [
+      "dark",
+      "The decision that shaped the flow",
+      "Seat selection sits before passenger details. It costs an extra step, but the traveller sees the real, final fare before being asked for any personal information. Asking for a name and phone number first would have improved the funnel and damaged the trust the whole brief was about."
+     ]
+    ]
+   ],
+   [
+    "decide",
+    "Screens: decide",
+    "06 · Screens 01–04 · Decide",
+    "Setting the tone, then making the comparison easy",
+    [
+     [
+      "screens",
+      [
+       [
+        "home",
+        "01 · Home",
+        "The hero banner sets an emotional tone with travel imagery and the line “From fresh to voltastic, where to next?”. The search is already open underneath, with upcoming trips, Rides and Parcels, and popular choices for travellers who haven’t decided where."
+       ],
+       [
+        "location",
+        "02 · Location selection",
+        "A card layout that recalls recent searches, so the most likely journey is one tap. The swap icon makes reversing a route intuitive, because the return leg is the most common second booking."
+       ],
+       [
+        "buslist",
+        "03 · Bus listings",
+        "Pricing, duration and amenities surfaced upfront. Icons for WiFi, charging and a clean bus are read faster than a feature list. SOS is persistent from this screen onward."
+       ],
+       [
+        "seat",
+        "04 · Seat selection",
+        "Colour-coded seats with gender indicators for comfort on overnight travel, and price tags on the seats themselves. The running total sits fixed at the foot, so the fare is never a surprise."
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "What these screens have in common",
+        "Neither of the first two asks for a decision the traveller hasn’t already made. For a tired user, recall beats recognition beats typing."
+       ],
+       [
+        "The legend earns its space",
+        "Five seat states is more than a seat map usually carries. Each one answers a question a traveller would otherwise ask support."
+       ],
+       [
+        "Transparency as a layout rule",
+        "From seat selection to payment, the fare is visible at all times. It was the most effective answer to hidden costs, and it cost nothing but a fixed footer."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "commit",
+    "Screens: commit",
+    "07 · Screens 05–06 · Commit",
+    "The bridge between decision and action",
+    [
+     [
+      "screens",
+      [
+       [
+        "passenger",
+        "05 · Passenger details",
+        "Auto-filled frequent passengers so repeat travellers aren’t retyping names and ages, and contextual coupon visibility so a discount appears where it affects the decision."
+       ],
+       [
+        "payment",
+        "06 · Payment method",
+        "Wallet, UPI and cards ordered by actual usage. The wallet shows its balance inline, which speeds the decision and quietly reinforces loyalty. A later A/B test showed a wallet default was faster."
+       ]
+      ]
+     ],
+     [
+      "move",
+      "What I’d flag honestly",
+      "Showing a coupon at checkout lifts conversion and also teaches travellers to go looking for one. Only post-launch data can say whether contextual coupons raise completion or train people to wait for a discount."
+     ]
+    ]
+   ],
+   [
+    "reassure",
+    "Screens: reassure",
+    "08 · Screens 07–08 · Reassure",
+    "The job changes once the money is spent",
+    [
+     [
+      "screens",
+      [
+       [
+        "confirm",
+        "07 · Confirmation",
+        "A calm green success state with deliberately cheerful copy: “Woohoo! Your bus ticket is confirmed.” Intercity booking carries low-level anxiety throughout; this is where it gets released."
+       ],
+       [
+        "ticket",
+        "08 · Ticket details",
+        "PNR, driver contact, boarding points, fare and rest stops. A boarding point is no longer a line of text; it is a location with a contact attached. Rest stops answer “when can I eat”."
+       ]
+      ]
+     ],
+     [
+      "dark",
+      "Why the ticket is a screen and not a PDF",
+      "Travellers screenshot tickets because they don’t trust the app to produce one when the signal drops. A live screen with the driver’s number changes what it is for: from proof of purchase to the thing you use at the boarding point."
+     ]
+    ]
+   ],
+   [
+    "ab",
+    "A/B testing",
+    "09 · A/B testing",
+    "Three questions I didn’t want to decide by opinion",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "These ran during prototype evaluation, on decisions where the team had a preference but no evidence."
+       ],
+       [
+        "table",
+        [
+         "What was tested",
+         "Variant A",
+         "Variant B",
+         "Result"
+        ],
+        [
+         [
+          "Primary CTA colour",
+          "Brand “Continue”",
+          "Green button",
+          "83% preferred the brand colour: clarity and consistency"
+         ],
+         [
+          "Bus card layout",
+          "Single column, detailed",
+          "Compact two-column list",
+          "71% found single column more scannable"
+         ],
+         [
+          "Payment default",
+          "Wallet pre-selected",
+          "UPI pre-selected",
+          "Wallet produced 1.3× faster completion"
+         ]
+        ]
+       ],
+       [
+        "move",
+        "The takeaway",
+        "Users favoured visual hierarchy and simplicity over dense layouts every time. The compact list fits more buses on screen and was rejected anyway: density is not usefulness when the user is tired."
+       ]
+      ],
+      [
+       [
+        "Why these three",
+        "Each was a decision where a reasonable designer could argue either way, and where getting it wrong would be expensive to reverse after build. Green reads as success; this flow has eight steps."
+       ],
+       [
+        "What the results did not settle",
+        "A preference test tells you what people choose side by side, not how either performs under time pressure. I’d treat these as directional and confirm with live data."
+       ],
+       [
+        "The one I’d re-run",
+        "The wallet default. A 1.3× gain is real, but defaulting to the method that favours the business needs checking against whether users felt nudged."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "learn",
+    "What I took from it",
+    "10 · What I took from it",
+    "Four things this project taught me",
+    [
+     [
+      "cards",
+      [
+       [
+        "Micro-trust moments matter",
+        "SOS, map links and seat colours increase confidence out of all proportion to the effort they take. Together they make the product feel safe to a solo traveller at night."
+       ],
+       [
+        "Emotional tone matters",
+        "Friendly microcopy improved engagement at every step. It makes a transactional category feel like it was made by people."
+       ],
+       [
+        "Predictability is comfort",
+        "Consistent patterns reduced cognitive load. The traveller stops learning the interface after the second screen and thinks about the journey instead."
+       ],
+       [
+        "Speed is satisfaction",
+        "The wallet default made the flow feel fast before it measurably was: the user’s experience of speed is a design material."
+       ]
+      ]
+     ],
+     [
+      "two",
+      [
+       [
+        "move",
+        "What I’d do differently",
+        "Test the seat map with people who have never used one. It is the most information-dense screen in the flow and the one I was most confident about, which is exactly the combination that warrants scrutiny."
+       ]
+      ],
+      []
+     ],
+     [
+      "line",
+      "The thread through all four",
+      "Every one of these is about reducing what the traveller has to hold in their head. In a category defined by uncertainty, the advantage was being the app that tells you what happens next."
+     ]
+    ]
+   ]
+  ]
+ },
+ "fmlm": {
+  "img": "cs/fmlm/",
+  "kick": "Concept and service design",
+  "title": "The two miles nobody owns",
+  "lede": "Public transport almost never stops outside your door. FMLM is Volta's plan for the gap at each end, booked as one journey and paid for once.",
+  "tags": [
+   "Service design",
+   "Multimodal travel",
+   "Field research",
+   "Concept"
+  ],
+  "meta": [
+   [
+    "Client",
+    "Volta",
+    "Internal project"
+   ],
+   [
+    "Timeline",
+    "Feb 2025",
+    ""
+   ],
+   [
+    "My role",
+    "Senior UX/UI Designer",
+    "Concept → flow → UI"
+   ],
+   [
+    "Phase one",
+    "Hyderabad Metro Rail",
+    "69.2 km, 57+ stations"
+   ],
+   [
+    "Field work",
+    "3 metro stations",
+    "Visited and surveyed"
+   ]
+  ],
+  "hero": [
+   "hero",
+   "First mile, metro, last mile: one journey."
+  ],
+  "foot": "First Mile to Last Mile · Volta internal concept · 2025.",
+  "secs": [
+   [
+    "glance",
+    "At a glance",
+    "01 · At a glance",
+    "A connected journey, not three separate bookings",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "FMLM envisions a mobility ecosystem that unites every stage of travel into one experience, reducing friction between transport modes through intuitive design, real-time visibility and smart route coordination.",
+        "Today a commuter books a cab, buys a metro ticket, and books another cab. Three apps, three payments, three points of failure, and nobody responsible for the join. The concept rests on one observation: the hard part of public transport isn’t the middle, it’s the ends."
+       ],
+       [
+        "quote",
+        "“A private initiative to connect every user to their doorstep through an integrated public transportation network.”",
+        "Volta's mission, in the team's words"
+       ]
+      ],
+      [
+       [
+        "What I owned",
+        "The concept definition, competitive analysis, field observation across three metro stations, the multimodal user flow, and the screens for planning, booking and riding a combined journey."
+       ],
+       [
+        "Why it’s a concept project",
+        "An internal exploration rather than a shipped product, built to answer whether Volta could credibly own the first and last mile around a metro network."
+       ],
+       [
+        "Phase one scope",
+        "Hyderabad Metro Rail as the middle mode. One city, one network, a defined set of corridors, deliberately narrow."
+       ],
+       [
+        "Out of scope",
+        "Ticketing integration contracts, fare settlement between operators, and the metro operator’s own systems."
+       ]
+      ]
+     ],
+     [
+      "dark",
+      "The reframe that made the project worth doing",
+      "It began as a driver-earnings problem: drivers losing income to rising fuel costs and fewer trips. The insight was that metro commuters are a standing source of short trips at predictable times. Solving the commuter’s broken journey and the driver’s empty hours turned out to be the same piece of work."
+     ]
+    ]
+   ],
+   [
+    "concept",
+    "The concept",
+    "02 · The concept",
+    "Two miles, two different problems",
+    [
+     [
+      "p",
+      "Whether it’s a trip to work, to the shops or home, public transport rarely stops directly in front of where you are or where you’re going."
+     ],
+     [
+      "lists",
+      [
+       [
+        "First mile",
+        [
+         "The opening stage: moving passengers or goods from origin to a central hub or station",
+         "In transport: a commuter travelling from home to the nearest station",
+         "In e-commerce: collecting a product from a seller or warehouse"
+        ]
+       ],
+       [
+        "Last mile",
+        [
+         "The final stage, from the hub to the actual destination",
+         "The most challenging and expensive leg, because of traffic congestion",
+         "Address variability between urban and rural areas",
+         "The expectation of fast, reliable, convenient service"
+        ]
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Why both ends matter equally",
+        "Both stages face the same obstacles: location accuracy, traffic and coordination. A commuter who can’t rely on either end won’t rely on the middle, which is why ridership stalls even where the network is good."
+       ],
+       [
+        "What this means commercially",
+        "Every metro trip is potentially two Volta trips. The network does the long haul; Volta owns the ends: short, repeatable, and at predictable times of day."
+       ]
+      ],
+      1
+     ]
+    ]
+   ],
+   [
+    "start",
+    "Where it started",
+    "03 · Where it started",
+    "A driver problem before it was a commuter problem",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "The cost of living is high and rising fuel costs eat into what drivers take home. Some receive fewer trips than they need, the result of ratings or of cancellations that weren’t their fault.",
+        "Companies can help drivers earn more with incentives. But an incentive paid out of the company’s margin is a subsidy, not a solution. The question was whether there was unserved demand that could fill those hours instead."
+       ]
+      ],
+      [
+       [
+        "The answer sitting in plain sight",
+        "Hyderabad Metro moves hundreds of thousands of people a day, every one of whom arrives at a station from somewhere and leaves for somewhere else: a continuous, predictable stream of short trips, the exact shape of the gap in a driver’s day."
+       ]
+      ]
+     ],
+     [
+      "band",
+      [
+       "From",
+       "How do we pay drivers more for the trips they already get?"
+      ],
+      [
+       "To",
+       "How do we give them more trips, at the times they’re currently idle, without taking a rupee from anyone else?"
+      ]
+     ]
+    ]
+   ],
+   [
+    "metro",
+    "Why Hyderabad Metro",
+    "04 · Why Hyderabad Metro",
+    "One city, one network, phase one",
+    [
+     [
+      "p",
+      "Hyderabad Metro Rail is the world’s largest public-private partnership project in the metro rail sector. Mass rapid transit is emerging as the answer to the transport problems of urban expansion, which makes it the right middle mode to build around."
+     ],
+     [
+      "kpis",
+      [
+       [
+        "9.7M",
+        "residents in Hyderabad"
+       ],
+       [
+        "650 km²",
+        "city area covered"
+       ],
+       [
+        "69.2 km",
+        "metro network"
+       ],
+       [
+        "57+",
+        "stations"
+       ],
+       [
+        "4.68 lakh",
+        "forecast daily riders"
+       ]
+      ]
+     ],
+     [
+      "two",
+      [
+       [
+        "lists",
+        [
+         [
+          "The three corridors",
+          [
+           "Red Line: Miyapur to LB Nagar",
+           "Green Line: JBS Parade Ground to MGBS",
+           "Blue Line: Nagole to Raidurg"
+          ]
+         ]
+        ]
+       ],
+       [
+        "img",
+        "news",
+        "HMRL ridership exceeding 4.75 lakh passengers a day (The New Indian Express)."
+       ]
+      ],
+      [
+       [
+        "Why these corridors",
+        "All three connect residential districts to IT and business areas. They carry commuters with a routine: the same trip, the same times, five days a week. Predictable demand is what makes first and last mile economics work at all."
+       ],
+       [
+        "Why it had to be one city first",
+        "Station layouts, pickup geography and local options differ enormously between networks. Proving the model on one line is cheaper than discovering those differences at scale."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "field",
+    "Field observation",
+    "05 · Field observation",
+    "We went and stood at the stations",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "Three stations across the city, looking at what actually happens when a commuter steps off the platform.",
+        "Desk research can tell you a network has 57 stations. It cannot tell you where the autos queue, whether there’s a footpath, or how long someone stands in the sun before giving up and walking."
+       ],
+       [
+        "lists",
+        [
+         [
+          "What we looked at, at each station",
+          [
+           "Transport modes available",
+           "Financial viability of each mode",
+           "Information available for every mode",
+           "Infrastructure for public mobility",
+           "Hot spots around the selected stops"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       [
+        "Why financial viability was on the list",
+        "A last-mile option that costs more than the metro fare it connects to will not be used, however well designed. Checking local prices set a hard ceiling on what Volta could charge, a constraint that shaped the fare display later."
+       ]
+      ]
+     ],
+     [
+      "img",
+      "stations",
+      "Station maps, platforms, approach roads and the street-level crush outside: the conditions the first and last mile actually happen in."
+     ]
+    ]
+   ],
+   [
+    "comp",
+    "Competitive analysis",
+    "06 · Competitive analysis",
+    "Few competitors are doing this at all",
+    [
+     [
+      "p",
+      "Very few providers offer last-mile connectivity tied to the Hyderabad Metro. I mapped who was in the space, whether they addressed it directly or incidentally, and what the metro operator’s own data said about rental and vehicle services at stations."
+     ],
+     [
+      "img",
+      "comp1",
+      "Competitive analysis: providers offering last-mile connectivity with HMRL."
+     ],
+     [
+      "imgs",
+      [
+       [
+        "comp2",
+        "Competitor booking flows."
+       ],
+       [
+        "comp3",
+        "Metro ticket and QR flows."
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Who was in the market",
+        "Rapido, OLA and Uber addressing it directly, HALA Mobility indirectly, each sourced and dated, alongside HMRL’s own figures on vehicles and stations served."
+       ],
+       [
+        "What I took from their flows",
+        "Competitors already sell metro tickets and issue QR codes, so the pattern is familiar. None of them schedule the cab at the other end against the train’s arrival. That gap is the product."
+       ]
+      ],
+      1
+     ]
+    ]
+   ],
+   [
+    "needs",
+    "What each mile demands",
+    "07 · What each mile demands",
+    "The same journey, four points of view",
+    [
+     [
+      "lists",
+      [
+       [
+        "First mile · rider needs",
+        [
+         "Accurate location selection: pin drop and address",
+         "Live driver tracking with ETA",
+         "Chat or call the driver to coordinate"
+        ]
+       ],
+       [
+        "First mile · driver needs",
+        [
+         "Turn-by-turn navigation built for drivers",
+         "Route optimisation around high-traffic zones",
+         "Notification of special instructions: landmarks, gate codes"
+        ]
+       ],
+       [
+        "Last mile · rider needs",
+        [
+         "Drop-off point confirmed before the ride starts",
+         "Ability to change the drop-off mid-ride",
+         "A way to report an incorrect drop-off"
+        ]
+       ],
+       [
+        "Last mile · driver needs",
+        [
+         "Clear drop-off markers: “the main gate”",
+         "Geo-fencing for accurate destination tracking",
+         "Reminders for tolls or parking, and a clear vehicle type"
+        ]
+       ]
+      ]
+     ],
+     [
+      "move",
+      "The asymmetry worth noticing",
+      "On the first mile the rider is waiting and the driver is searching. On the last mile both are moving and the uncertainty shifts to the destination, which is why the two legs were designed separately rather than mirrored."
+     ]
+    ]
+   ],
+   [
+    "promise",
+    "What it promises",
+    "08 · What the service promises",
+    "Five things a combined journey can do that three bookings cannot",
+    [
+     [
+      "two",
+      [
+       [
+        "feat",
+        [
+         [
+          "Seamless travel experience",
+          "Book a cab to the station and the ride after the train in a single flow."
+         ],
+         [
+          "Time and cost efficiency",
+          "Optimised routes for timely pickups and drop-offs, with bundled fares for multimodal travel."
+         ],
+         [
+          "Accurate pickup and drop-off",
+          "Geo-fencing for precise cab locations near stations, and real-time tracking so coordination doesn’t rely on a phone call."
+         ],
+         [
+          "Automated scheduling and reminders",
+          "The last-mile cab is auto-scheduled against train arrival times, with notifications about both."
+         ],
+         [
+          "Enhanced safety and reliability",
+          "Trip-sharing with family or friends, emergency support, and real-time assistance throughout."
+         ]
+        ]
+       ]
+      ],
+      [
+       [
+        "The one that makes it a product",
+        "Number four. Anyone can sell three tickets in one basket; only a connected system can hold the second cab until the train actually arrives, and release it early when the train is late."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "board",
+    "Whiteboard to structure",
+    "09 · From whiteboard to structure",
+    "It started on a whiteboard, in two colours",
+    [
+     [
+      "p",
+      "Blue for the journey, red for the questions nobody could answer yet. Working this way kept the concept arguable while it was still cheap to change."
+     ],
+     [
+      "imgs",
+      [
+       [
+        "board1",
+        "The concept sketch: first mile, middle mode, last mile, with the transfer points marked."
+       ],
+       [
+        "board2",
+        "Screen-level wireframes on the same board: service type, location, station, vehicle and ticket."
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Why the sketch is in the case study",
+        "It shows the sequence was settled before the interface. Every screen in the final design traces back to a box on this board."
+       ],
+       [
+        "What the red marks were",
+        "Unknowns: where the metro ticket comes from, what happens when the train is late, who owns the fare. Writing them down rather than designing around them made this a research project first."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "journey",
+    "The journey",
+    "10 · The journey, step by step",
+    "Six steps, one booking",
+    [
+     [
+      "p",
+      "The route-selection logic allows the traveller to change the second mode of transport without restarting: the one branch that had to exist for the flow to survive contact with a real journey."
+     ],
+     [
+      "img",
+      "flow",
+      "Route-selection logic, including changing the second mode of transport."
+     ],
+     [
+      "nums",
+      [
+       [
+        "Login / sign-up",
+        "Single-click login with Google or Apple ID, or OTP-based mobile verification."
+       ],
+       [
+        "Plan the journey",
+        "A Smart Journey Planner suggests the multimodal trip with timeline and cost, and lets the traveller customise the modes."
+       ],
+       [
+        "First mile",
+        "Confirm the cab to the station. Driver details, ETA, navigation, and: “Your train departs in 45 minutes.”"
+       ],
+       [
+        "Train ticket",
+        "Schedules and ticket in-app. The e-ticket carries platform, coach and seat, with reminders and live train tracking."
+       ],
+       [
+        "Last mile",
+        "The final cab is scheduled against the train’s arrival: “Your cab will be at Gate 5 in 2 minutes.”"
+       ],
+       [
+        "Completion",
+        "Feedback for the whole journey, a fare summary split by segment, and rewards for a multimodal trip."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "story",
+    "Storyboard",
+    "11 · The journey as the traveller sees it",
+    "Point A to B, then C to D",
+    [
+     [
+      "p",
+      "The storyboard was the artefact that got the concept understood across the business. Two rows, ten moments, and no interface: just what happens to a person between their front door and their desk."
+     ],
+     [
+      "img",
+      "storyboard",
+      "Row one, to the station. Row two, after the train."
+     ],
+     [
+      "cards",
+      [
+       [
+        "Row one · to the station",
+        "Open the app, pick the destination, see nearby vehicles, confirm, watch the driver approach, verify them, travel."
+       ],
+       [
+        "Row two · after the train",
+        "Board with the QR code, check the route, reach the second pickup point, verify the next vehicle, pay once at the end."
+       ],
+       [
+        "Why a storyboard",
+        "A flow diagram proves the system works. A storyboard proves the journey is worth taking, which is the question actually being asked."
+       ]
+      ],
+      2
+     ]
+    ]
+   ],
+   [
+    "screens",
+    "Screens",
+    "12 · Screens",
+    "Adding the metro to a ride",
+    [
+     [
+      "img",
+      "screens-plan",
+      "Home with the service type, location selection, and metro selection with date, time slot and passenger count."
+     ],
+     [
+      "cards",
+      [
+       [
+        "The decision behind that chip",
+        "The home screen keeps Ride and Parcel and adds Add Metro alongside them. An existing Volta user meets FMLM with everything they know intact. Adoption cost is close to zero."
+       ],
+       [
+        "Why date and passengers come early",
+        "A metro leg has a timetable; a cab does not. Capturing the date and time slot lets the system schedule the last-mile cab against a real arrival."
+       ],
+       [
+        "Carried from the other apps",
+        "SOS sits in the same position as in Volta’s rider app, so safety never has to be relearned per service."
+       ]
+      ]
+     ],
+     [
+      "two",
+      [
+       [
+        "img",
+        "screens-book",
+        "Date picker, the journey summary checked before paying, and vehicle selection with per-vehicle fares and an electric fleet."
+       ]
+      ],
+      [
+       "img",
+       "screens-ride",
+       "Driver arriving and arrived: OTP, both metro stations, the return leg and the total fare."
+      ]
+     ],
+     [
+      "dark",
+      "Why the summary screen earns its place",
+      "A multimodal booking has more moving parts than a cab ride: two vehicles, a train, a date, a passenger count. Stating it all back on one screen before payment is the difference between confidence and a cancelled booking."
+     ]
+    ]
+   ],
+   [
+    "reflect",
+    "Reflection",
+    "13 · Reflection",
+    "What this project was really about",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "Volta is on a mission to make public transport so smooth that the whole population uses it. FMLM is the part of that mission nobody else wants to own: the walk at either end."
+       ],
+       [
+        "cards",
+        [
+         [
+          "What I’d claim for it",
+          "The concept is grounded: a real network with published numbers, three stations I stood in, a competitor landscape with a genuine gap, and a flow that survives the awkward cases. The screens go far enough to be costed."
+         ],
+         [
+          "What I’d claim honestly",
+          "This is a concept, not a shipped product. It hasn’t been tested with commuters and has no usage data. Field observation and competitive analysis justify a pilot, not a claim that it’s proven."
+         ]
+        ]
+       ]
+      ],
+      [
+       [
+        "Test the transfer, not the screens",
+        "The concept lives or dies on what happens when the train is late and the cab is waiting. That is the scenario I’d put in front of commuters first."
+       ],
+       [
+        "Price the bundle properly",
+        "A last-mile ride that costs more than the metro fare won’t be taken. The bundled pricing needs testing against what commuters already pay for an auto."
+       ]
+      ],
+      "What I’d do next"
+     ],
+     [
+      "line",
+      "The lesson I took",
+      "Reframing the brief was worth more than any screen I drew. It arrived as “help drivers earn more” and the useful version was “find the demand they’re already driving past”."
+     ]
+    ]
+   ]
+  ]
+ },
+ "dsg": {
+  "img": "",
+  "kick": "Design system governance",
+  "title": "When the design system disagrees with itself",
+  "lede": "A component library documented in three places had drifted apart. Auditing the gap, then rebuilding the documentation so it stops reopening.",
+  "tags": [
+   "Design system audit",
+   "Documentation",
+   "Design tokens",
+   "Governance"
+  ],
+  "meta": [
+   [
+    "Client",
+    "Enterprise product org",
+    "Anonymised"
+   ],
+   [
+    "Timeline",
+    "Oct 2026 – present",
+    "In progress"
+   ],
+   [
+    "My role",
+    "Senior UX/UI Designer",
+    "Audit → documentation"
+   ]
+  ],
+  "heroB": [
+   [
+    "srcs",
+    [
+     [
+      "Figma",
+      "The library designers draw"
+     ],
+     [
+      "Storybook",
+      "The components engineers ship"
+     ],
+     [
+      "Zeroheight",
+      "The site everyone reads"
+     ]
+    ]
+   ],
+   [
+    "nums",
+    [
+     [
+      "Broken links",
+      "References that no longer resolve."
+     ],
+     [
+      "Missing sections",
+      "Content present in one source and absent in another."
+     ],
+     [
+      "Mismatched measurements",
+      "Values that are wrong for the context they’re used in."
+     ]
+    ]
+   ]
+  ],
+  "foot": "Design System Governance · client, colleagues and internal tooling anonymised. This project is active, so it is written as work in progress rather than as a result.",
+  "secs": [
+   [
+    "glance",
+    "At a glance",
+    "01 · At a glance",
+    "A design system is only as good as its weakest source of truth",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "The same component existed in three places: the Figma library, the built components in Storybook, and the public documentation site. Recent improvements had landed in some and not others, so the three no longer agreed.",
+        "That is an ordinary failure mode and a corrosive one. A designer specifies from Figma, an engineer builds from Storybook, and a reader checks the documentation site, and all three can be acting correctly while producing three different buttons. With a stable release approaching, the gap had to be measured before it could be closed."
+       ],
+       [
+        "move",
+        "What I’m doing about it",
+        "Audit all three sources against each other, then rebuild the documentation structure one component at a time, starting with the button as the template."
+       ]
+      ],
+      [
+       [
+        "My role",
+        "Senior UX/UI Designer on the design system team. I ran the three-way audit with a second designer and designed the new documentation structure."
+       ],
+       [
+        "Who else",
+        "A design system lead who approves structural changes, a design manager who reviews documentation, and the engineers who consume the tokens and components."
+       ],
+       [
+        "Status",
+        "Audit complete and documented. The button documentation page is built and awaiting approval before the pattern rolls out to the remaining components."
+       ],
+       [
+        "What this page does not claim",
+        "No outcome metrics. The work is mid-flight and several decisions are still open. Where something is unresolved, this case study says so."
+       ]
+      ]
+     ],
+     [
+      "dark",
+      "Why a senior designer owns this rather than a writer",
+      "The audit is not a proofreading pass. Deciding that a measurement “does not match the context” requires knowing which of the three sources should win, and that is a design judgement about intent, not a diff. The same applies to deciding what a documentation page should contain at all."
+     ]
+    ]
+   ],
+   [
+    "problem",
+    "The problem",
+    "02 · The problem",
+    "Three sources of truth, kept in step by nothing",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "Each of the three has a legitimate claim to be authoritative, and each serves a different reader. Nothing in the workflow forced them to agree."
+       ],
+       [
+        "table",
+        [
+         "Source",
+         "What it is for"
+        ],
+        [
+         [
+          "Figma library",
+          "What designers pull components from when they compose a screen. Changes here are immediate and invisible to everyone outside the file."
+         ],
+         [
+          "Storybook",
+          "The components as actually built. Closest to what a user receives, and the natural home for the new documentation sections."
+         ],
+         [
+          "Zeroheight",
+          "The public documentation site. The one most people will open once the stable release ships, and the furthest from where the work happens."
+         ]
+        ]
+       ],
+       [
+        "move",
+        "The trigger",
+        "A stable release was approaching. Improvements had landed unevenly across the three, so a discrepancy that had been tolerable internally was about to become the first thing an external reader saw."
+       ]
+      ],
+      [
+       [
+        "The question the audit had to answer",
+        "Not “are these different?” (they obviously were) but where, how badly, and which one is right. Without that, any fix is guesswork and the drift returns on the next release."
+       ],
+       [
+        "A deliberate difference, not a bug",
+        "Storybook and the documentation site are not meant to be identical. They serve different readers at different depths. The goal was never to make three copies of one page."
+       ],
+       [
+        "Which makes it harder",
+        "If the three were meant to be identical, this would be a sync problem with an engineering fix. Because they are not, somebody has to decide for every section which source owns it. That is the actual work."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "work",
+    "The work",
+    "03 · The work",
+    "Four workstreams running at once",
+    [
+     [
+      "p",
+      "Design system work is rarely one project. These four are live simultaneously. The audit and the documentation are the subject of this case study; the other two set the constraints."
+     ],
+     [
+      "nums",
+      [
+       [
+        "Design system audit",
+        "Live, and the focus here. Compare Figma, Storybook and the documentation site component by component, and record every divergence in a form the team can work through."
+       ],
+       [
+        "Documentation structure",
+        "Live, and the focus here. Decide what a component page should contain, build it once on the button, and roll it out once approved."
+       ],
+       [
+        "Degraded experience patterns",
+        "Research in progress. What the system should do when something fails: patterns the library does not yet cover."
+       ],
+       [
+        "Offline",
+        "Research in progress. What the product does with no connection at all. It shares most of its reasoning with degraded experience but has its own patterns."
+       ]
+      ]
+     ],
+     [
+      "move",
+      "Why these four sit together",
+      "The first two are about the system describing itself accurately. The second two are about the system behaving well when conditions are bad. Both are governance problems: the cases nobody owns until someone writes them down, and where a design system quietly stops being trusted."
+     ]
+    ]
+   ],
+   [
+    "method",
+    "The audit",
+    "04 · The audit, method",
+    "Compare everything against everything, and write it down",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "With a second designer, I worked through the three sources side by side rather than checking each against an assumed master. A three-way comparison is slower, but it is the only way to catch the case where the two you trust are both wrong.",
+        "Every divergence went into a single shared sheet, so the output is a worklist rather than an opinion: something the team can assign, argue with, and close."
+       ],
+       [
+        "feat",
+        [
+         [
+          "Broken links",
+          "References that no longer resolve: the cheapest damage to fix and the fastest to destroy confidence in a documentation site."
+         ],
+         [
+          "Missing sections",
+          "Content present in one source and absent in another. These are the gaps that send a reader to ask a person instead."
+         ],
+         [
+          "Measurements that don’t match the context",
+          "Values that are internally consistent but wrong for where they are used: the category that needs design judgement rather than a diff."
+         ]
+        ]
+       ]
+      ],
+      [
+       [
+        "Why a spreadsheet and not a document",
+        "A prose write-up gets read once. A sheet with a row per divergence can be filtered, assigned and burnt down, and it survives the handover to people who were not in the audit."
+       ],
+       [
+        "Why two people, not one",
+        "Two designers disagree about what counts as a divergence, and the disagreements are the valuable part. They are where the implicit rules of the system get stated out loud for the first time."
+       ],
+       [
+        "The limit of the method",
+        "A manual comparison does not scale or stay current. It establishes the baseline; keeping it true needs tooling, which is why the token pipeline matters."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "output",
+    "Audit output",
+    "05 · The audit, output",
+    "What came out of it",
+    [
+     [
+      "p",
+      "The sheet captures broken links, missing sections, and mismatched measurements across all three sources, for every component reviewed."
+     ],
+     [
+      "band",
+      [
+       "The finding that mattered most",
+       "Not any single divergence, but the realisation that the documentation site needed its content substantially redone rather than patched. Past a threshold, correcting gaps one at a time costs more than rebuilding to a structure that prevents them."
+      ],
+      [
+       "Which turned the audit into a design brief",
+       "The audit was commissioned as a measurement exercise. Its real output was a specification for what a component page should contain."
+      ]
+     ],
+     [
+      "move",
+      "Shared, not filed",
+      "The audit and the documentation links went to the design manager for review of the structure. An audit nobody is asked to respond to is an audit that changes nothing."
+     ]
+    ]
+   ],
+   [
+    "docs",
+    "Documentation",
+    "06 · Rebuilding the documentation",
+    "One component first, as the template for every other",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "Rather than redesign the documentation for forty components and discover the structure was wrong, I built the new sections and layout once, on the button, and put it up for approval before touching anything else."
+       ],
+       [
+        "cards",
+        [
+         [
+          "Approval before rollout, deliberately",
+          "The structure goes to the remaining components only once the lead approves the button page. Rolling out an unapproved structure across a library is how you do the work twice."
+         ],
+         [
+          "Working safely in a live library",
+          "A hidden duplicate of the button was used while the new documentation was built, so nothing in the live library moved under anyone’s feet."
+         ],
+         [
+          "Storybook as the source",
+          "The new sections are authored against Storybook, since it reflects what is built, while preserving the intended difference from the public site."
+         ]
+        ]
+       ]
+      ],
+      [
+       [
+        "Why the button",
+        "It has the most variants, the most consumers and the most existing documentation. A structure that survives the button will survive anything simpler, and problems show up immediately rather than three components later."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "library",
+    "Library and migration",
+    "07 · Library and migration work",
+    "Templates and a typography migration",
+    [
+     [
+      "cards",
+      [
+       [
+        "Figma templates",
+        "A templates file so that new work starts from the system rather than arriving at it. Design complete; once reviewed, the whole file publishes as a library."
+       ],
+       [
+        "Typography and icon migration",
+        "Moving typography and icons onto the current system, raised as a pull request with a visual-regression build for the lead to check before merge."
+       ]
+      ]
+     ],
+     [
+      "two",
+      [
+       [
+        "cards",
+        [
+         [
+          "Why this is a design task",
+          "Every place the old values don’t map cleanly onto the new scale is a place the scale is missing a step, or the usage was wrong. Both need a designer to decide, not a find-and-replace."
+         ],
+         [
+          "Why templates are governance",
+          "Adherence is far more about what is easy at the start of a file than what is enforced at the end of one. A good template prevents the divergence an audit would otherwise catch."
+         ]
+        ]
+       ]
+      ],
+      [
+       [
+        "Review as the unit of progress",
+        "Nearly every item is gated on someone else’s review: the templates, the button page, the migration. That is correct for a shared system. Sequencing work so reviews can run in parallel matters more than working faster."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "judge",
+    "Judgement calls",
+    "08 · Judgement calls",
+    "Four decisions, and what each one cost",
+    [
+     [
+      "p",
+      "None of these were obvious at the time and each gave something up. They are collected here because in design system work the reasoning transfers further than the outcome does."
+     ],
+     [
+      "judge",
+      [
+       [
+        "Compared all three sources against each other",
+        "Rather than checking two against an assumed master.",
+        "Roughly three times the reading, and a second designer’s time alongside mine.",
+        "A master comparison cannot catch the case where the source you trust is itself the wrong one, and “measurements that don’t match the context” is precisely that category."
+       ],
+       [
+        "Recorded it as a sheet, not a report",
+        "Rather than a written audit with findings and recommendations.",
+        "No narrative, so the argument for each finding has to be carried by the row itself.",
+        "A row per divergence can be filtered, assigned and burnt down by people who were not in the audit. A prose write-up gets read once and then stops working."
+       ],
+       [
+        "Built the new structure on one component",
+        "Rather than designing the documentation for the whole library at once.",
+        "The entire rollout now waits on a single approval, and that approval is not mine to give.",
+        "The button has the most variants and the most consumers. A structure that survives it survives anything simpler, and the alternative is discovering the structure is wrong on the fortieth component."
+       ],
+       [
+        "Preserved the token output exactly",
+        "Rather than designing a better token format while replacing the tooling that produces it.",
+        "A format I would otherwise improve stays as it is, and that improvement becomes a separate argument for later.",
+        "Changing the producer and the output together means any breakage downstream has two possible causes. Keeping the output fixed is what makes the migration shippable at all."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "skeleton",
+    "An open decision",
+    "09 · An open decision",
+    "Skeleton: a component, or a state?",
+    [
+     [
+      "p",
+      "Loading placeholders need to exist in the system. There are two ways to add them, they are not equivalent, and the choice is not finally mine: it depends on how engineers prefer to consume it. It is unresolved, and included because the reasoning is the interesting part."
+     ],
+     [
+      "cards",
+      [
+       [
+        "Option 01 · A standalone component",
+        "A simple component applied to a single shape, using the semantic radius tokens. For: one thing to maintain, trivially composable, inherits radius decisions. Against: the loading state of a card is not the shape of a card, so people rebuild layouts by hand, inconsistently."
+       ],
+       [
+        "Option 02 · A state on existing components",
+        "Every component knows how to render its own skeleton. For: loading appearance is correct by construction and stays correct. Against: a change to every component, and a rendering concern in components that otherwise don’t have one."
+       ]
+      ]
+     ],
+     [
+      "band",
+      [
+       "Why it is still open",
+       "The cost lands on engineering, not design, so both approaches are being discussed with development before either is built. Choosing quickly would have been easy and worse."
+      ],
+      [
+       "Why an unresolved decision is in a case study",
+       "The reasoning before a choice is the part that transfers. In a design system, a choice made for the wrong reason stays expensive for years."
+      ]
+     ]
+    ]
+   ],
+   [
+    "tokens",
+    "Tokens",
+    "10 · Tokens",
+    "Moving the tokens off a plugin without changing their output",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "Design tokens were managed through Token Studio. The goal is to move away from it while preserving the existing token JSON output exactly, so nothing downstream has to change while the thing producing it does."
+       ],
+       [
+        "feat",
+        [
+         [
+          "Manually triggered",
+          "A pipeline a person runs, so a person decides when tokens move rather than a file save doing it."
+         ],
+         [
+          "Fetched from Figma",
+          "It reads the token variables directly from Figma, where designers already change them."
+         ],
+         [
+          "Same JSON out",
+          "It converts them into the same token JSON files the system already consumes."
+         ],
+         [
+          "A pull request",
+          "Every token change arrives as a reviewable diff rather than a silent update."
+         ]
+        ]
+       ],
+       [
+        "p",
+        "Not yet implemented: the approach needed agreement with the design system lead before any of it was built."
+       ]
+      ],
+      [
+       [
+        "Why the pull request is the point",
+        "A token is a value hundreds of screens depend on. Making a change arrive as a diff turns the most dangerous edit in the system into the most visible one."
+       ],
+       [
+        "Preserving the output is the hard constraint",
+        "It would be easier to design a better token format while replacing the tooling. Refusing to is what makes the migration shippable."
+       ],
+       [
+        "How this connects to the audit",
+        "A pipeline that derives tokens from a single origin is the structural fix for a whole category of findings. Drift stops being something to catch and becomes something that cannot happen."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "degraded",
+    "Degraded experience",
+    "11 · Degraded experience patterns",
+    "Designing for the system working badly, not for it failing",
+    [
+     [
+      "quote",
+      "“A degraded experience is not about preventing failures. It’s about reducing the impact of failures while keeping the primary experience available.”",
+      "The framing this workstream starts from"
+     ],
+     [
+      "two",
+      [
+       [
+        "p",
+        "Most component libraries cover the happy path and an error state, and nothing in between. The interesting case is where part of the page cannot load and the rest still can."
+       ],
+       [
+        "band",
+        [
+         "Not",
+         "“How do I show the error?”"
+        ],
+        [
+         "Instead",
+         "“Can the user still achieve their main goal?”"
+        ]
+       ],
+       [
+        "move",
+        "The fourth state",
+        "Libraries usually ship default, loading and error. Degraded is the fourth: the component works, but with less than it needs. It decides whether a bad day looks broken or merely reduced."
+       ]
+      ],
+      [
+       [
+        "Why the order of those questions decides the design",
+        "Starting from the error produces a component that announces a failure. Starting from the goal produces a page that still works, with one part diminished. That is a pattern decision, which is why it belongs in the system."
+       ],
+       [
+        "Where this sits",
+        "Alongside the offline workstream, which asks the same question with no connection at all."
+       ],
+       [
+        "Status",
+        "Research stage. The framing is settled; the patterns are not yet drafted."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "automate",
+    "Automating governance",
+    "12 · Automating the governance",
+    "The mechanical two-thirds of an audit should not be done by hand",
+    [
+     [
+      "p",
+      "A three-way comparison done manually establishes a baseline and then begins going stale the moment it is finished. Keeping a system honest needs that comparison to run continuously rather than once, which means tooling, so I have been working through what is now available for exactly this problem."
+     ],
+     [
+      "dark",
+      "Evaluated, not adopted",
+      "This page describes tooling assessed against the audit above, from a vendor workshop on design system adherence. None of it has been run against the production library, and nothing here is a claim about results. It is included because deciding where this tooling does and does not belong is now part of the job."
+     ],
+     [
+      "cards",
+      [
+       [
+        "Drift audit",
+        "An agent skill that checks a design against its system and reports what is missing, deliberately without changing anything.",
+        "Broken links and missing sections: the two finding categories that are pure comparison."
+       ],
+       [
+        "Usage documentation",
+        "A skill that generates designer-facing usage documentation for a component and its variants and builds it onto the canvas as a documentation frame.",
+        "The rollout from the button to the remaining components, which is structure-copying rather than design."
+       ],
+       [
+        "Component migration",
+        "A skill that swaps an instance for a replacement component and carries the existing content across, which a plain component update does not.",
+        "Migrations like the typography and icon work, where the risk is losing content rather than mis-swapping."
+       ]
+      ]
+     ],
+     [
+      "band",
+      [
+       "The part it would not touch",
+       "The third finding category, values that are internally consistent but wrong for where they are used, is a judgement about intent. An agent can report that two sources differ. Deciding which of them should win means knowing what the component is for, and that is the reason this audit needed a designer rather than a diff in the first place. So the useful question is not whether the tooling is good, but which two-thirds of the work it can take, and whether the remaining third then gets the attention it deserves."
+      ],
+      [
+       "Why this matters more than the hours saved",
+       "A manual audit is an event. Something that runs on every change is a control. The difference is not speed; it is whether drift is a thing the team periodically discovers or a thing the system stops producing."
+      ]
+     ],
+     [
+      "move",
+      "Same argument as the token pipeline",
+      "Move the fix upstream of the failure. Both turn governance from a clean-up into a property of the workflow, which is the only version of it that survives a busy quarter."
+     ]
+    ]
+   ],
+   [
+    "stands",
+    "Where it stands",
+    "13 · Where it stands",
+    "What is done, and what isn’t",
+    [
+     [
+      "lists",
+      [
+       [
+        "Done",
+        [
+         "Three-way audit of Figma, Storybook and the documentation site, every divergence in a shared sheet",
+         "New documentation sections and layout built on the button",
+         "Figma templates file ready to publish as a library",
+         "Typography and icon migration raised for review"
+        ]
+       ],
+       [
+        "Not done",
+        [
+         "Documentation rollout beyond the button (gated on approval)",
+         "The skeleton decision (gated on an engineering conversation)",
+         "The token pipeline (proposed, not built)",
+         "Degraded experience and offline patterns (framed, not drafted)"
+        ]
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Audit before the release is in sight",
+        "The drift became urgent only because an external audience was about to see it. A standing quarterly comparison would have caught each finding while it was a single row rather than a rebuild."
+       ],
+       [
+        "Automate the comparison",
+        "Covered in the previous section: an agent that reports drift without changing anything, and one that generates usage documentation onto the canvas. Neither replaces the judgement calls, but together they would make the mechanical two-thirds of this audit repeatable rather than annual."
+       ],
+       [
+        "And no outcome numbers",
+        "The release this work feeds into has not shipped. Any figure quoted here would be invented, so there isn’t one."
+       ]
+      ]
+     ],
+     [
+      "line",
+      "The lesson",
+      "A design system fails quietly. Nobody files a ticket saying the documentation disagrees with the library; they just stop trusting it and ask a person instead. Governance is the product, not an overhead on it."
+     ]
+    ]
+   ]
+  ]
+ },
+ "nho": {
+  "img": "cs/new-hire/",
+  "kick": "Design assessment · web app",
+  "title": "Your first week, without the email thread",
+  "lede": "A single place that tells a new hire what to do next, instead of making them reconstruct it from HR replies.",
+  "tags": [
+   "User research",
+   "Persona",
+   "Wireframes",
+   "Dashboard UI"
+  ],
+  "meta": [
+   [
+    "Brief",
+    "Design assessment",
+    "Self-directed"
+   ],
+   [
+    "Timeline",
+    "Oct 2023",
+    ""
+   ],
+   [
+    "My role",
+    "Senior UX/UI Designer",
+    "Research → UI"
+   ],
+   [
+    "Platform",
+    "Web application",
+    "Desktop and laptop"
+   ],
+   [
+    "Status",
+    "Completed",
+    "Concept, not shipped"
+   ]
+  ],
+  "hero": [
+   "hero",
+   "The new hire dashboard."
+  ],
+  "foot": "New Hire Onboarding · Design assessment · 2023. A self-directed exercise, not client work.",
+  "secs": [
+   [
+    "glance",
+    "At a glance",
+    "01 · At a glance",
+    "Onboarding is a process that nobody owns a view of",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "The current onboarding process for new employees lacks clarity and efficiency. It requires constant communication with HR and navigating multiple emails just to work out what comes next.",
+        "Every organisation has the steps written down somewhere. The problem is that they reach the new hire as a scatter of messages across a fortnight, so the person least equipped to assemble them is the one doing the assembling, in their first week, while trying to make a good impression."
+       ],
+       [
+        "quote",
+        "One place that guides every newly hired employee through the steps they need to complete.",
+        "The solution in one line"
+       ]
+      ],
+      [
+       [
+        "What this project is",
+        "A design assessment: a self-directed exercise rather than client work. The reasoning is worth showing, and it is labelled honestly for the same reason."
+       ],
+       [
+        "What I produced",
+        "Secondary research into onboarding platforms, a user profile and environment definition, a persona, low-fidelity wireframes, and a high-fidelity dashboard."
+       ],
+       [
+        "How I worked",
+        "Design thinking across five phases, grouped into three stages: understanding the user, starting the design, refining the design."
+       ],
+       [
+        "What it doesn’t have",
+        "Usability testing or live data. The design is argued from research and reasoning, not validated with new hires."
+       ]
+      ]
+     ],
+     [
+      "dark",
+      "Why this brief is harder than it looks",
+      "The new hire uses the product for roughly two weeks and then never again. There is no learning curve to amortise and no chance to build a habit, so the interface has to be legible on first contact to someone who is nervous and busy."
+     ]
+    ]
+   ],
+   [
+    "problem",
+    "Problem and solution",
+    "02 · Problem and solution",
+    "A scrambled cube, not a missing piece",
+    [
+     [
+      "imgs",
+      [
+       [
+        "problem",
+        "The problem."
+       ],
+       [
+        "solution",
+        "The solution."
+       ]
+      ],
+      "two"
+     ],
+     [
+      "cards",
+      [
+       [
+        "The problem",
+        "The current onboarding process lacks clarity and efficiency. It requires constant communication with HR and navigating multiple emails to determine the next steps."
+       ],
+       [
+        "The solution",
+        "A one-stop information place that helps and guides all newly hired employees through the various steps they need to complete."
+       ],
+       [
+        "Why the cube",
+        "The pieces of onboarding are all present from day one: documents, training, introductions, equipment. Only the order and the visibility are wrong, which is exactly what a scrambled cube is: complete, and useless until arranged."
+       ]
+      ],
+      2
+     ],
+     [
+      "lists",
+      [
+       [
+        "What that costs",
+        [
+         "The new hire can’t see the order things must happen in",
+         "HR answers the same questions for every joiner"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "process",
+    "Design process",
+    "03 · Design process",
+    "Five phases, grouped into three stages",
+    [
+     [
+      "p",
+      "I applied design thinking to the product design, with the UX research process following five key phases, then grouped them into the three stages the work actually ran in."
+     ],
+     [
+      "img",
+      "process",
+      "Product definition, research, analysis, design, validation."
+     ],
+     [
+      "phases",
+      [
+       [
+        "Understanding the user",
+        "User research into how onboarding works and what a platform is for, then a persona to hold the findings."
+       ],
+       [
+        "Starting the design",
+        "The user journey mapped end to end, then low-fidelity wireframes to settle structure before any visual decisions."
+       ],
+       [
+        "Refining the design",
+        "High-fidelity design of the dashboard: the single screen that carries most of the product’s value."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "research",
+    "Research",
+    "04 · Research",
+    "Why a business needs an onboarding platform at all",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "An onboarding platform doesn’t only help manage new hires better. It lets recruiting and HR teams automate tasks and deadlines and assign them, which is what actually speeds onboarding up.",
+        "The software handles the transition from candidate to employee. With a digital dashboard, HR teams can track, communicate with and monitor employees in one place rather than in a mail client."
+       ],
+       [
+        "chips",
+        [
+         "Simulations",
+         "Infographics",
+         "Videos",
+         "Interactive PDFs"
+        ],
+        "How platforms enhance the experience"
+       ],
+       [
+        "move",
+        "The distinction that shaped the product",
+        "Preboarding and onboarding are not the same job. One happens to someone who has signed but hasn’t arrived; the other to someone who is now in the building. Treating them as one checklist is the mistake most email threads make."
+       ]
+      ],
+      [
+       [
+        "Preboarding",
+        "From accepting the offer to the first day. Gives the new hire all the relevant information they need before day one."
+       ],
+       [
+        "Onboarding",
+        "Integrating a new hire into the company: cultural and social integration, plus the information and skills to become productive. Starts on day one."
+       ],
+       [
+        "Design consequence",
+        "The dashboard has to be useful to someone who hasn’t started and to someone three weeks in, which is why it is organised by what’s outstanding rather than by week."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "benefits",
+    "Benefits",
+    "05 · Benefits",
+    "What the business gets back",
+    [
+     [
+      "p",
+      "Six benefits came out of the research, and they split cleanly into two groups, which is what made the case for building it."
+     ],
+     [
+      "two",
+      [
+       [
+        "lists",
+        [
+         [
+          "Felt by the new hire",
+          [
+           "Creates a great first impression",
+           "Provides a personalised experience",
+           "Develops a personal connection"
+          ]
+         ],
+         [
+          "Measured by the business",
+          [
+           "Improves employee retention",
+           "Improves time-to-productivity",
+           "Streamlines the entire process"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "img",
+       "benefits",
+       "The six benefits of an onboarding platform, as mapped during research."
+      ]
+     ],
+     [
+      "move",
+      "Why that split matters",
+      "The left column is why a new hire would use it. The right column is why anyone would pay for it. A design that serves only one either gets built and ignored, or never gets funded, and the dashboard had to carry both."
+     ]
+    ]
+   ],
+   [
+    "users",
+    "Who it’s for",
+    "06 · Who it’s for",
+    "Defining the user before designing for them",
+    [
+     [
+      "p",
+      "Three definitions set the boundaries: who uses it, what they’re like, and the conditions they’ll use it in. The third is the most often skipped and the most useful."
+     ],
+     [
+      "tables",
+      [
+       [
+        "Users",
+        [
+         [
+          "Primary user",
+          "Newly hired employees"
+         ],
+         [
+          "Secondary user",
+          "HR (admin)"
+         ],
+         [
+          "Target user",
+          "Newly hired employees"
+         ]
+        ]
+       ],
+       [
+        "User profile",
+        [
+         [
+          "Age",
+          "22–58 years"
+         ],
+         [
+          "Gender",
+          "Male / Female"
+         ],
+         [
+          "Education",
+          "Graduation"
+         ],
+         [
+          "Language",
+          "English, Hindi, native"
+         ],
+         [
+          "Expectations",
+          "Easy to understand, easy to navigate, useful"
+         ]
+        ]
+       ],
+       [
+        "Environment",
+        [
+         [
+          "Location",
+          "Indoor"
+         ],
+         [
+          "Workplace",
+          "Office / Home"
+         ],
+         [
+          "Hardware",
+          "Desktop / Laptop"
+         ],
+         [
+          "Browser",
+          "Chrome / Safari etc."
+         ],
+         [
+          "Internet speed",
+          "Medium to high"
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Why HR is secondary",
+        "HR uses it daily and the new hire uses it once. It would be easy to optimise for the frequent user, and wrong, because the product’s purpose is to stop HR being the interface."
+       ],
+       [
+        "The range is the point",
+        "22 to 58 is a 36-year span of digital confidence. It rules out anything that relies on convention or discoverability and argues for explicit labels."
+       ],
+       [
+        "What this settled",
+        "Desktop-first, indoors, on a decent connection. That justified a dense, information-rich dashboard rather than a mobile-style sequence of screens."
+       ]
+      ],
+      2
+     ],
+     [
+      "dark",
+      "What these three definitions bought me",
+      "Between them they rule out most of the design space before a single screen is drawn. What’s left is a dense, explicit, single-screen dashboard, which is what got built."
+     ]
+    ]
+   ],
+   [
+    "persona",
+    "Persona",
+    "07 · Persona",
+    "Krishna Rao",
+    [
+     [
+      "img",
+      "persona",
+      "Krishna Rao, 26: a UX designer who recently started at a new company, working from home, finding the virtual onboarding process hard to navigate."
+     ],
+     [
+      "two",
+      [
+       [
+        "quote",
+        "“When I start a new job I need to feel like I am a valuable part of the team from the beginning.”",
+        "Krishna Rao"
+       ],
+       [
+        "lists",
+        [
+         [
+          "Goals",
+          [
+           "Easily complete the necessary onboarding process",
+           "Complete all the steps without needing much HR help",
+           "Not forget any necessary details update"
+          ]
+         ],
+         [
+          "Frustrations",
+          [
+           "Multiple emails from HR about what to complete, and in what order",
+           "“I was supposed to fill out the insurance details within 5 days but I missed it”",
+           "“I was supposed to complete the assessment but missed out”"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       [
+        "The sentence that defines the product",
+        "He isn’t aware of which task to complete in what order, and he’s embarrassed to go to HR every time. The emotional cost is the design problem: he would rather miss a deadline than ask a fourth question."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "wire",
+    "Wireframes",
+    "08 · Wireframes",
+    "Structure before style",
+    [
+     [
+      "two",
+      [
+       [
+        "p",
+        "Low-fidelity wireframes settled what goes where, and in what priority, before a single colour decision was made."
+       ],
+       [
+        "lists",
+        [
+         [
+          "What the wireframes had to resolve",
+          [
+           "How much of the process is visible at once without overwhelming a first-time user",
+           "Where “what do I do next” lives relative to “what have I done”",
+           "How navigation serves both a two-week visitor and a daily HR user",
+           "Whether the calendar belongs on the dashboard or behind it"
+          ]
+         ]
+        ]
+       ],
+       [
+        "move",
+        "What survived to the final design",
+        "The three-column structure: navigation, main workspace, and a time-based right rail. It held because it matches how the user thinks: where am I, what am I doing, and what’s coming."
+       ]
+      ],
+      [
+       "img",
+       "wireframes",
+       "Low-fidelity wireframes."
+      ]
+     ]
+    ]
+   ],
+   [
+    "dash",
+    "The dashboard",
+    "09 · The dashboard",
+    "One screen, four questions",
+    [
+     [
+      "img",
+      "dashboard",
+      "A personal greeting, quick actions, progress at a glance, the task list with explicit status, and the week ahead."
+     ],
+     [
+      "two",
+      [
+       [
+        "feat",
+        [
+         [
+          "Who am I here?",
+          "The greeting, role, employee ID and contact details: the new hire’s own record, confirmed back to them."
+         ],
+         [
+          "What can I do?",
+          "Quick actions for the things people come back for: profile, leave, reminders, documents, meetings."
+         ],
+         [
+          "Where am I up to?",
+          "Assigned, completed, in progress and pending, as counts: the answer to “am I behind?” without reading a list."
+         ],
+         [
+          "What’s next?",
+          "The task table with deadline and an explicit status on every row, and the calendar beside it."
+         ]
+        ]
+       ]
+      ],
+      [
+       [
+        "Status carries the weight",
+        "Every row states In Progress, Pending, In Review, Completed or Overdue. Naming the overdue state plainly answers Krishna’s frustration: he no longer has to ask whether he’s missed something."
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Progress as counts, not a bar",
+        "A progress bar would be prettier and would hide the one number that matters: how many items are still waiting on the new hire."
+       ],
+       [
+        "The calendar stays on the dashboard",
+        "Onboarding tasks have deadlines attached to real days. Separating the two would make the user do the mapping."
+       ],
+       [
+        "Why a greeting by name",
+        "Krishna asks to feel like a valued part of the team. The cheapest honest answer is for the product to know who he is and show it first."
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "reflect",
+    "Reflection",
+    "10 · Reflection",
+    "What I’d claim for this, and what I wouldn’t",
+    [
+     [
+      "two",
+      [
+       [
+        "cards",
+        [
+         [
+          "What it does well",
+          "The reasoning chain holds end to end. Research established that preboarding and onboarding are different jobs; the persona showed the real cost is embarrassment rather than time; the environment justified a dense desktop dashboard; and the final screen answers the persona’s frustrations in order."
+         ],
+         [
+          "What it is missing",
+          "No usability testing, no new hires interviewed, no measurement. The persona is built from secondary research. The design is well-argued, not validated, and those are different claims."
+         ]
+        ]
+       ]
+      ],
+      [
+       [
+        "Talk to five recent joiners",
+        "Ask anyone who started in the last three months to reconstruct their first week from memory. The gaps in that retelling are the real information architecture."
+       ],
+       [
+        "Design the HR side properly",
+        "A product that automates deadlines and assigns tasks needs the screen where that assigning happens, and I didn’t draw it."
+       ]
+      ],
+      "What I’d do with more time"
+     ],
+     [
+      "line",
+      "The lesson I took",
+      "Defining the environment (indoor, desktop, decent connection) did more to settle layout arguments than the persona did. It’s the least glamorous research artefact and the one I now produce first."
+     ]
+    ]
+   ]
+  ]
+ }
+}
